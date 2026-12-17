@@ -25,14 +25,14 @@ export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 
 const FORBIDDEN_KEYS = new Set<string>(['__proto__', 'constructor', 'prototype']);
 
-const VALID_TRACK_IDS = new Set<string>(['a-level-math1', 'a-level-math2']);
+const VALID_TRACK_IDS = new Set<string>(['m4-all', 'm4-term1', 'm4-term2']);
 const VALID_TOPIC_IDS = new Set<string>([
   'sets',
+  'logic',
+  'real-numbers',
   'functions-quadratic',
-  'trig',
+  'exp-log',
   'conics',
-  'statistics',
-  'calculus',
 ]);
 const VALID_ATTEMPT_STATUSES = new Set<string>(['correct', 'wrong', 'revealed_only']);
 const VALID_CONFIDENCE_LEVELS = new Set<string>(['high', 'medium', 'low']);

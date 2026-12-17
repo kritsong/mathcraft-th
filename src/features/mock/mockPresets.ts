@@ -2,7 +2,7 @@ import type { Question, TopicId } from '../../types';
 import { ALL_QUESTIONS, matchesExamTrack } from '../../data/curriculum';
 
 export interface MockPresetDefinition {
-  id: 'math1-full' | 'math2-core' | 'mini-mock' | 'custom';
+  id: 'm4-full' | 'm4-term1' | 'm4-term2' | 'mini-mock' | 'custom';
   titleTh: string;
   subtitleTh: string;
   descriptionTh: string;
@@ -14,43 +14,54 @@ export interface MockPresetDefinition {
 
 export const MOCK_PRESETS: readonly MockPresetDefinition[] = [
   {
-    id: 'math1-full',
-    titleTh: 'A-Level คณิต 1 เต็มรูปแบบ (รหัส 61)',
-    subtitleTh: '30 ข้อ · 90 นาที · 100 คะแนน',
+    id: 'm4-full',
+    titleTh: 'จำลองสอบรวมทั้งปี ม.4 (ครบ 6 บท)',
+    subtitleTh: '24 ข้อ · 60 นาที · 80 คะแนน',
     descriptionTh:
-      'โครงสร้างเสมือนข้อสอบจริง MyTCAS: ปรนัย 5 ตัวเลือก 25 ข้อ (×3 คะแนน) + ระบายตัวเลข OMR 5 ข้อ (×5 คะแนน) ครบทุกสาระ',
-    mcqCount: 25,
-    numericCount: 5,
-    durationSec: 90 * 60,
-    maxScore: 100,
+      'ครอบคลุมครบทั้ง 6 บท ม.4 (เซต ตรรกศาสตร์ จำนวนจริง ฟังก์ชัน เอกซ์โพ-ลอก และภาคตัดกรวย): ปรนัย 20 ข้อ + เติมคำตอบ 4 ข้อ',
+    mcqCount: 20,
+    numericCount: 4,
+    durationSec: 60 * 60,
+    maxScore: 80,
   },
   {
-    id: 'math2-core',
-    titleTh: 'A-Level คณิต 2 ชุดแกนหลัก (รหัส 62)',
-    subtitleTh: '15 ข้อ · 45 นาที · 55 คะแนน',
+    id: 'm4-term1',
+    titleTh: 'จำลองสอบ ม.4 เทอม 1 (กลางภาค–ปลายภาค)',
+    subtitleTh: '15 ข้อ · 45 นาที · 51 คะแนน',
     descriptionTh:
-      'คัดเฉพาะ 3 บทหลักในหลักสูตรคณิตศาสตร์ประยุกต์ 2 (เซต ฟังก์ชันกำลังสอง และสถิติ) ครบทั้งปรนัย 5 ตัวเลือกและระบายตัวเลข OMR',
-    mcqCount: 10,
-    numericCount: 5,
+      'เน้นครบ 3 บท ม.4 เทอม 1 ได้แก่ เซต ตรรกศาสตร์ และจำนวนจริง (อสมการพหุนามและค่าสัมบูรณ์): ปรนัย 12 ข้อ + เติมคำตอบ 3 ข้อ',
+    mcqCount: 12,
+    numericCount: 3,
     durationSec: 45 * 60,
-    maxScore: 55,
+    maxScore: 51,
+  },
+  {
+    id: 'm4-term2',
+    titleTh: 'จำลองสอบ ม.4 เทอม 2 (กลางภาค–ปลายภาค)',
+    subtitleTh: '15 ข้อ · 45 นาที · 51 คะแนน',
+    descriptionTh:
+      'เน้นครบ 3 บท ม.4 เทอม 2 ได้แก่ ความสัมพันธ์และฟังก์ชัน เอกซ์โพเนนเชียล-ลอการิทึม และภาคตัดกรวย: ปรนัย 12 ข้อ + เติมคำตอบ 3 ข้อ',
+    mcqCount: 12,
+    numericCount: 3,
+    durationSec: 45 * 60,
+    maxScore: 51,
   },
   {
     id: 'mini-mock',
-    titleTh: 'Mini-Mock สอบย่อยจับเวลา',
-    subtitleTh: '10 ข้อ · 30 นาที · 34 คะแนน',
+    titleTh: 'สอบย่อยจับเวลาสั้น (Mini Quiz)',
+    subtitleTh: '10 ข้อ · 25 นาที · 34 คะแนน',
     descriptionTh:
-      'ชุดจำลองสอบกระชับสำหรับฝึกบริหารเวลา: ปรนัย 8 ข้อ (×3 คะแนน) + ระบายตัวเลข OMR 2 ข้อ (×5 คะแนน)',
+      'ชุดฝึกสปีดกระชับรวมทุกบท ม.4: ปรนัย 8 ข้อ (×3 คะแนน) + เติมคำตอบ 2 ข้อ (×5 คะแนน)',
     mcqCount: 8,
     numericCount: 2,
-    durationSec: 30 * 60,
+    durationSec: 25 * 60,
     maxScore: 34,
   },
   {
     id: 'custom',
-    titleTh: 'จำลองสอบกำหนดเอง (Custom Mock)',
+    titleTh: 'จำลองสอบกำหนดเอง',
     subtitleTh: 'กำหนดจำนวนข้อและเวลาเอง',
-    descriptionTh: 'เลือกจำนวนข้อและเวลาสอบที่ต้องการ เพื่อฝึกสปีดเทสต์หรือซ้อมสอบก่อนวันจริง',
+    descriptionTh: 'เลือกจำนวนข้อและเวลาสอบที่ต้องการ เพื่อฝึกสปีดหรือซ้อมสอบก่อนสอบจริงที่โรงเรียน',
     mcqCount: 8,
     numericCount: 2,
     durationSec: 25 * 60,
@@ -85,60 +96,42 @@ function pickBalancedByTopic(pool: readonly Question[], count: number): Question
   return chosen;
 }
 
-/** Assembles zero-duplicate question IDs matching a Mock Exam preset blueprint. */
+/** Assembles zero-duplicate question IDs matching a ม.4 Mock Exam preset blueprint. */
 export function assembleMockQuestions(
   presetId: MockPresetDefinition['id'],
   customCount = 10,
 ): Question[] {
-  if (presetId === 'math2-core') {
-    const math2Pool = ALL_QUESTIONS.filter((q) => matchesExamTrack(q.examTrack, 'a-level-math2'));
-    const mcqs = pickBalancedByTopic(
-      math2Pool.filter((q) => q.type === 'mcq5'),
-      10,
-    );
-    const nums = pickBalancedByTopic(
-      math2Pool.filter((q) => q.type === 'numeric_fill'),
-      5,
-    );
+  if (presetId === 'm4-term1') {
+    const pool = ALL_QUESTIONS.filter((q) => matchesExamTrack(q.examTrack, 'm4-term1'));
+    const mcqs = pickBalancedByTopic(pool.filter((q) => q.type === 'mcq5'), 12);
+    const nums = pickBalancedByTopic(pool.filter((q) => q.type === 'numeric_fill'), 3);
     return [...mcqs, ...nums];
   }
 
-  if (presetId === 'math1-full') {
-    const mcqs = pickBalancedByTopic(
-      ALL_QUESTIONS.filter((q) => q.type === 'mcq5'),
-      25,
-    );
-    const nums = pickBalancedByTopic(
-      ALL_QUESTIONS.filter((q) => q.type === 'numeric_fill'),
-      5,
-    );
+  if (presetId === 'm4-term2') {
+    const pool = ALL_QUESTIONS.filter((q) => matchesExamTrack(q.examTrack, 'm4-term2'));
+    const mcqs = pickBalancedByTopic(pool.filter((q) => q.type === 'mcq5'), 12);
+    const nums = pickBalancedByTopic(pool.filter((q) => q.type === 'numeric_fill'), 3);
+    return [...mcqs, ...nums];
+  }
+
+  if (presetId === 'm4-full') {
+    const mcqs = pickBalancedByTopic(ALL_QUESTIONS.filter((q) => q.type === 'mcq5'), 20);
+    const nums = pickBalancedByTopic(ALL_QUESTIONS.filter((q) => q.type === 'numeric_fill'), 4);
     return [...mcqs, ...nums];
   }
 
   if (presetId === 'mini-mock') {
-    const mcqs = pickBalancedByTopic(
-      ALL_QUESTIONS.filter((q) => q.type === 'mcq5'),
-      8,
-    );
-    const nums = pickBalancedByTopic(
-      ALL_QUESTIONS.filter((q) => q.type === 'numeric_fill'),
-      2,
-    );
+    const mcqs = pickBalancedByTopic(ALL_QUESTIONS.filter((q) => q.type === 'mcq5'), 8);
+    const nums = pickBalancedByTopic(ALL_QUESTIONS.filter((q) => q.type === 'numeric_fill'), 2);
     return [...mcqs, ...nums];
   }
 
-  // Custom: ~80% MCQ + ~20% Numeric (at least 1 numeric if total >= 5)
   const clampedTotal = Math.max(5, Math.min(30, Math.round(customCount)));
   const numTarget = Math.min(12, Math.max(1, Math.round(clampedTotal * 0.2)));
   const mcqTarget = clampedTotal - numTarget;
-  const mcqs = pickBalancedByTopic(
-    ALL_QUESTIONS.filter((q) => q.type === 'mcq5'),
-    mcqTarget,
-  );
-  const nums = pickBalancedByTopic(
-    ALL_QUESTIONS.filter((q) => q.type === 'numeric_fill'),
-    numTarget,
-  );
+  const mcqs = pickBalancedByTopic(ALL_QUESTIONS.filter((q) => q.type === 'mcq5'), mcqTarget);
+  const nums = pickBalancedByTopic(ALL_QUESTIONS.filter((q) => q.type === 'numeric_fill'), numTarget);
   return [...mcqs, ...nums];
 }
 

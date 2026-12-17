@@ -106,22 +106,22 @@ describe('Mulberry32 seeded PRNG (F05)', () => {
 });
 
 describe('Procedural Question Generators — All 6 Topics × 3 Difficulties × 25 Seeds (450 Questions)', () => {
-  const EXPECTED_TRACK: Record<TopicId, 'both' | 'math1'> = {
-    sets: 'both',
-    'functions-quadratic': 'both',
-    statistics: 'both',
-    trig: 'math1',
-    conics: 'math1',
-    calculus: 'math1',
+  const EXPECTED_TRACK: Record<TopicId, 'term1' | 'term2'> = {
+    sets: 'term1',
+    logic: 'term1',
+    'real-numbers': 'term1',
+    'functions-quadratic': 'term2',
+    'exp-log': 'term2',
+    conics: 'term2',
   };
 
   const EXPECTED_LAB: Record<TopicId, string> = {
     sets: 'lab-sets',
+    logic: 'lab-logic',
+    'real-numbers': 'lab-real-numbers',
     'functions-quadratic': 'lab-quadratic',
-    trig: 'lab-trig',
+    'exp-log': 'lab-exp-log',
     conics: 'lab-conics',
-    statistics: 'lab-stats',
-    calculus: 'lab-calculus',
   };
 
   it('throws RangeError for unknown runtime topicId or difficulty', () => {

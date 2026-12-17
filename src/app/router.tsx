@@ -88,7 +88,7 @@ function NotFoundPage() {
       <EmptyState
         icon={<Compass size={26} strokeWidth={1.85} />}
         title="เส้นทางนี้อาจถูกย้ายหรือสะกดไม่ถูกต้อง"
-        description="คุณสามารถกลับไปหน้าหลักเพื่อเลือกบทเรียน ห้องทดลองโต้ตอบ หรือคลังโจทย์ A-Level ได้ทันที"
+        description="คุณสามารถกลับไปหน้าหลักเพื่อเลือกบทเรียน ห้องทดลองโต้ตอบ หรือคลังโจทย์ ม.4 ได้ทันที"
         action={
           <Link to={ROUTES.HOME} className="btn btn--primary btn--md">
             กลับหน้าหลัก

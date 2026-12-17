@@ -178,8 +178,8 @@ export function SidebarNav({
               π
             </span>
             <span className="brand-text">
-              <span className="brand-title">MathCraft TH</span>
-              <span className="brand-subtitle">คณิตศาสตร์ A-Level</span>
+              <span className="brand-title">MathCraft ม.4</span>
+              <span className="brand-subtitle">คณิตศาสตร์ ม.4 · สสวท. 2560</span>
             </span>
           </Link>
 
@@ -241,7 +241,7 @@ export function SidebarNav({
         {sidebarTreeSlot ? <div className="sidebar-slot">{sidebarTreeSlot}</div> : null}
 
         <div className="sidebar-footer">
-          หลักสูตร สสวท. 2560 · คณิต 1 (61) &amp; คณิต 2 (62)
+          หลักสูตร สสวท. 2560 · คณิตศาสตร์ ม.4 (เทอม 1 &amp; 2)
         </div>
       </aside>
     </>

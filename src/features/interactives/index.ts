@@ -11,9 +11,9 @@ export {
 
 export { InteractiveLabsPage } from './InteractiveLabsPage';
 
-export { QuadraticLab } from './labs/QuadraticLab';
-export { TrigLab } from './labs/TrigLab';
-export { CalculusLab } from './labs/CalculusLab';
 export { SetsVennLab } from './labs/SetsVennLab';
+export { LogicLab } from './labs/LogicLab';
+export { RealNumbersLab } from './labs/RealNumbersLab';
+export { QuadraticLab } from './labs/QuadraticLab';
+export { ExpLogLab } from './labs/ExpLogLab';
 export { ConicsLab } from './labs/ConicsLab';
-export { StatsNormalLab } from './labs/StatsNormalLab';

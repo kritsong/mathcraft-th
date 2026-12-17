@@ -106,10 +106,10 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     expect(storedAgain.xpTotal).toBe(DAILY_CHALLENGE_XP_REWARD);
   });
 
-  it('supports both numeric-fill (2026-12-15 functions-quadratic) and mcq5 (2026-12-17 conics) procedural days in DailyChallengeCard', async () => {
+  it('supports both numeric-fill (2026-12-17 functions-quadratic) and mcq5 (2026-12-19 conics) procedural days in DailyChallengeCard', async () => {
     const user = userEvent.setup();
-    // 20261215 % 6 === 1 -> 'functions-quadratic' (numeric_fill exact_rational)
-    const numericDateKey = '2026-12-15';
+    // 20261217 % 6 === 3 -> 'functions-quadratic' (numeric_fill)
+    const numericDateKey = '2026-12-17';
     const numericSpec = getDailyChallengeSpec(numericDateKey);
     expect(numericSpec.topicId).toBe('functions-quadratic');
     expect(numericSpec.question.type).toBe('numeric_fill');
@@ -131,9 +131,9 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     expect(within(numericCard).getByTestId('daily-xp-badge')).toHaveTextContent('30 XP');
     unmount();
 
-    // 20261217 % 6 === 3 -> 'conics' (mcq5 clickable option button + input sync)
+    // 20261219 % 6 === 5 -> 'conics' (mcq5 clickable option button + input sync)
     window.localStorage.clear();
-    const mcqDateKey = '2026-12-17';
+    const mcqDateKey = '2026-12-19';
     const mcqSpec = getDailyChallengeSpec(mcqDateKey);
     expect(mcqSpec.topicId).toBe('conics');
     expect(mcqSpec.question.type).toBe('mcq5');
@@ -166,7 +166,7 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     const shareCard = screen.getByTestId('share-readiness-card');
     expect(shareCard).toBeInTheDocument();
     assertSequentialHeadings(container);
-    expect(shareCard).toHaveTextContent('MathCraft TH · mathcraft-th');
+    expect(shareCard).toHaveTextContent('MathCraft ม.4 · mathcraft-th');
 
     // Copy to LINE / Studygram confirmation
     const copyBtn = within(shareCard).getByTestId('share-copy-text-btn');
@@ -183,7 +183,7 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
 
   it('renders ShareReadinessCard inside /diagnostic results view with sequential headings and working viral actions', async () => {
     const user = userEvent.setup();
-    const math1Questions = getDiagnosticQuestions('a-level-math1');
+    const m4Questions = getDiagnosticQuestions('m4-all');
 
     const { container } = render(
       <MemoryRouter initialEntries={[ROUTES.DIAGNOSTIC]}>
@@ -195,7 +195,7 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     expect(screen.getByTestId('diagnostic-start-btn')).toHaveTextContent('เริ่มวัดระดับ 6 ข้อ (3 นาที)');
 
     await user.click(screen.getByTestId('diagnostic-start-btn'));
-    for (const q of math1Questions) {
+    for (const q of m4Questions) {
       await user.click(screen.getByTestId(`diagnostic-option-${q.correctOptionId ?? '1'}`));
       await user.click(screen.getByTestId('diagnostic-next-btn'));
     }
@@ -220,20 +220,20 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     );
 
     expect(screen.getByTestId('formulas-page')).toBeInTheDocument();
-    expect(ALL_FORMULAS).toHaveLength(25);
+    expect(ALL_FORMULAS).toHaveLength(28);
     expect(CRAM7_HIGH_ROI_FORMULA_IDS).toHaveLength(10);
 
-    // Default tab is 'all' showing all 25 formulas
+    // Default tab is 'all' showing all 28 ม.4 formulas
     const cramTab = screen.getByTestId('formulas-tab-cram7');
     expect(cramTab).toHaveAttribute('aria-selected', 'false');
-    expect(container.querySelectorAll('.formula-card')).toHaveLength(25);
+    expect(container.querySelectorAll('.formula-card')).toHaveLength(28);
 
-    // Switch to 7-Day Cram Mode
+    // Switch to Pre-Exam Must-Know 10 Formulas Tab
     await user.click(cramTab);
     expect(cramTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByTestId('formulas-cram7-callout')).toBeInTheDocument();
     expect(screen.getByTestId('formulas-cram7-callout')).toHaveTextContent(
-      'กติกาจำสูตร 7 วันสุดท้ายก่อนเข้าห้องสอบ A-Level',
+      'แนวทางทบทวน 10 สูตรหลักก่อนสอบ ม.4',
     );
     expect(container.querySelectorAll('.formula-card')).toHaveLength(10);
 
@@ -273,10 +273,10 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     expect(storedAfterReclick.xpTotal).toBe(20);
   });
 
-  it('preserves all frozen curriculum invariants and renders PricingPage mobile stacked cards + Early-Bird All-Pass roadmap', () => {
+  it('preserves all ม.4 curriculum invariants and renders honest PricingPage mobile stacked cards without unbuilt M.5–M.6 roadmap', () => {
     expect(TOPICS).toHaveLength(6);
     expect(ALL_NOTES).toHaveLength(18);
-    expect(ALL_FORMULAS).toHaveLength(25);
+    expect(ALL_FORMULAS).toHaveLength(28);
     expect(ALL_QUESTIONS).toHaveLength(60);
     expect(ALL_FLASHCARDS).toHaveLength(54);
     expect(NAV_ITEMS).toHaveLength(10);
@@ -288,13 +288,8 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     );
 
     assertSequentialHeadings(container);
-    expect(screen.getByTestId('pricing-allpass-roadmap')).toBeInTheDocument();
-    expect(screen.getByTestId('pricing-allpass-roadmap')).toHaveTextContent('เวกเตอร์ในสามมิติ');
-    expect(screen.getByTestId('pricing-allpass-roadmap')).toHaveTextContent('เมทริกซ์');
-    expect(screen.getByTestId('pricing-allpass-roadmap')).toHaveTextContent('จำนวนเชิงซ้อน');
-    expect(screen.getByTestId('pricing-allpass-roadmap')).toHaveTextContent('ลำดับและอนุกรม');
-    expect(screen.getByTestId('pricing-allpass-roadmap')).toHaveTextContent('หลักการนับและความน่าจะเป็น');
+    expect(screen.queryByTestId('pricing-allpass-roadmap')).not.toBeInTheDocument();
     expect(container.querySelectorAll('.growth-mobile-compare')).toHaveLength(2);
-    expect(screen.getByTestId('header-pro-cta')).toHaveTextContent('Pro · เริ่ม ฿166/ด.');
+    expect(screen.getByTestId('header-pro-cta')).toHaveTextContent('แพ็กเกจ ม.4');
   });
 });

@@ -10,7 +10,7 @@ import { MathFormula } from '../../components/math/MathFormula';
 import { RichMathText } from '../../components/math/RichMathText';
 import './practice.css';
 
-const SUBTOPIC_EXAM_HACKS: Record<
+const SUBTOPIC_SHORTCUTS: Record<
   string,
   {
     headlineTh: string;
@@ -18,147 +18,147 @@ const SUBTOPIC_EXAM_HACKS: Record<
   }
 > = {
   'sets-operations': {
-    headlineTh: 'ทริคตัดเวลาพาวเวอร์เซต & สับเซต: นับสมาชิก “ชั้นนอกสุด” ก่อนแยก ∈ กับ ⊂',
+    headlineTh: 'หลักคิดไวเรื่องพาวเวอร์เซตและสับเซต: นับสมาชิก “ชั้นนอกสุด” ก่อนแยก ∈ กับ ⊂',
     checklistTh: [
-      'จำนวนสมาชิกพาวเวอร์เซต $n(P(A)) = 2^{n(A)}$ — นับเซตซ้อนเช่น $\\{1, 2\\}$ เป็นเพียงสมาชิก 1 ตัว',
-      'กฎเหล็กแยกเครื่องหมาย: $x \\in A \\iff \\{x\\} \\subset A \\iff \\{x\\} \\in P(A)$',
-      'เจอผลต่างเซตให้แปลง $A - B = A \\cap B\'$ ทันทีเพื่อลดรูปด้วยกฎการแจกแจงได้เร็วขึ้น',
+      'จำนวนสมาชิกพาวเวอร์เซต $n(P(A)) = 2^{n(A)}$ — นับเซตซ้อนเช่น $\\{1, 2\\}$ เป็นสมาชิก $1$ ตัว',
+      'แยกเครื่องหมายให้ชัด: $x \\in A \\iff \\{x\\} \\subset A \\iff \\{x\\} \\in P(A)$',
+      'แปลงผลต่างเซต $A - B = A \\cap B\'$ เพื่อลดรูปด้วยสมบัติการแจกแจงได้เร็วขึ้น',
     ],
   },
   'sets-venn-demorgan': {
-    headlineTh: 'ทริคตัดเวลาแผนภาพเวนน์ & เดอมอร์แกน: กลับเครื่องหมายในวงเล็บทันที',
+    headlineTh: 'หลักคิดไวแผนภาพเวนน์และเดอมอร์แกน: กระจายคอมพลีเมนต์แล้วกลับเครื่องหมายทันที',
     checklistTh: [
-      'กฎเดอมอร์แกน: กระจายคอมพลีเมนต์เข้าไปแล้วสลับ $\\cup \\leftrightarrow \\cap$ ทันที $(A \\cup B)\' = A\' \\cap B\'$',
+      'กฎเดอมอร์แกน: กระจายคอมพลีเมนต์เข้าไปแล้วสลับ $\\cup \\leftrightarrow \\cap$ เช่น $(A \\cup B)\' = A\' \\cap B\'$',
       'ผลต่างสมมาตร $A \\triangle B = (A - B) \\cup (B - A)$ คือพื้นที่ในวงที่ไม่เอาส่วนซ้ำตรงกลาง',
-      'ถ้าโจทย์เช็กเอกลักษณ์ ลองใส่เลขประจำบริเวณ 1–4 บนแผนภาพเวนน์จะตัดช้อยส์ผิดได้ใน 15 วินาที',
+      'ลองใส่หมายเลขประจำบริเวณ $1$–$4$ บนแผนภาพเวนน์เพื่อตรวจความเท่ากันของเซตอย่างรวดเร็ว',
     ],
   },
   'sets-cardinality-problems': {
-    headlineTh: 'ทริคตัดเวลาโจทย์จำนวนสมาชิกเซต: กรอกแผนภาพเวนน์จาก “ส่วนซ้ำในสุด” ออกข้างนอก',
+    headlineTh: 'หลักคิดไวโจทย์จำนวนสมาชิกเซต: เติมแผนภาพเวนน์จาก “ส่วนซ้ำในสุด” ออกข้างนอก',
     checklistTh: [
-      'เริ่มกรอก $n(A \\cap B \\cap C)$ เป็นช่องแรกเสมอ เพื่อลดความเสี่ยงการนับซ้ำ',
-      'ถามหา $n(A - (B \\cup C))$ ใช้สูตรลัด $n(A) - n(A \\cap B) - n(A \\cap C) + n(A \\cap B \\cap C)$ โดยไม่ต้องหา $n(B), n(C)$',
-      'เช็กผลรวมทุกช่องในเอกภพสัมพัทธ์ต้องเท่ากับ $n(\\mathcal{U})$ พอดีใน 5 วินาทีสุดท้าย',
+      'เริ่มกรอก $n(A \\cap B \\cap C)$ เป็นช่องแรกเสมอ เพื่อไม่ให้นับซ้ำ',
+      'หาเฉพาะ $A$ อย่างเดียวด้วย $n(A) - n(A \\cap B) - n(A \\cap C) + n(A \\cap B \\cap C)$',
+      'ตรวจผลรวมทุกช่องในเอกภพสัมพัทธ์ต้องเท่ากับ $n(\\mathcal{U})$ พอดีก่อนตอบ',
+    ],
+  },
+  'logic-propositions-tables': {
+    headlineTh: 'หลักคิดไวตารางค่าความจริง: จำ “กรณีพิเศษเพียงกรณีเดียว” ของแต่ละตัวเชื่อม',
+    checklistTh: [
+      '$p \\land q$ เป็นจริงกรณีเดียวคือ $T \\land T$ · $p \\lor q$ เป็นเท็จกรณีเดียวคือ $F \\lor F$',
+      '$p \\to q$ เป็นเท็จกรณีเดียวคือ $T \\to F$ (ถ้าเหตุเป็น $F$ หรือผลเป็น $T$ ตอบ $T$ ได้ทันที)',
+      '$p \\leftrightarrow q$ เป็นจริงเมื่อค่าความจริงเหมือนกัน ($T \\leftrightarrow T$ หรือ $F \\leftrightarrow F$)',
+    ],
+  },
+  'logic-equivalence-tautology': {
+    headlineTh: 'หลักคิดไวสมมูลและสัจนิรันดร์: เปลี่ยน “ถ้า...แล้ว” เป็น “หรือ” แล้วจับเท็จหาข้อขัดแย้ง',
+    checklistTh: [
+      'แปลง $p \\to q \\equiv \\sim p \\lor q$ และนิเสธของ $p \\to q$ คือ $p \\land \\sim q$ (ไม่ต้องสร้างตารางเต็ม)',
+      'ตรวจสัจนิรันดร์ของรูป $A \\to B$ ให้สมมติทั้งก้อนเป็นเท็จ ($A \\equiv T, B \\equiv F$) ถ้าขัดแย้งแสดงว่าเป็นสัจนิรันดร์',
+      'ใช้กฎเดอมอร์แกนกระจายนิเสธ: $\\sim(p \\land q) \\equiv \\sim p \\lor \\sim q$ และ $\\sim(p \\lor q) \\equiv \\sim p \\land \\sim q$',
+    ],
+  },
+  'logic-quantifiers': {
+    headlineTh: 'หลักคิดไวตัวบ่งปริมาณ: หา “ตัวอย่างค้าน” สำหรับ ∀ และ “ตัวอย่างยืนยัน” สำหรับ ∃',
+    checklistTh: [
+      '$\\forall x [P(x)]$ เป็นเท็จทันทีถ้าหา $x$ ในเอกภพสัมพัทธ์เจอแค่ $1$ ตัวที่ทำให้ $P(x)$ เท็จ',
+      '$\\exists x [P(x)]$ เป็นจริงทันทีถ้าหา $x$ ในเอกภพสัมพัทธ์เจอแค่ $1$ ตัวที่ทำให้ $P(x)$ จริง',
+      'กระจายนิเสธผ่านตัวบ่งปริมาณให้สลับ $\\forall \\leftrightarrow \\exists$ แล้วใส่นิเสธที่ประโยคเปิดด้านใน',
+    ],
+  },
+  'real-polynomial-factoring': {
+    headlineTh: 'หลักคิดไวพหุนามและหารสังเคราะห์: เช็กผลบวกสัมประสิทธิ์เพื่อหาคำตอบ $x = 1$ หรือ $-1$ ก่อน',
+    checklistTh: [
+      'ถ้าผลบวกสัมประสิทธิ์ทุกพจน์เท่ากับ $0$ แสดงว่า $x - 1$ หารลงตัวแน่นอน ($P(1) = 0$)',
+      'ทฤษฎีบทเศษเหลือ: เศษจากการหาร $P(x)$ ด้วย $x - c$ เท่ากับ $P(c)$ ไม่ต้องตั้งหารยาว',
+      'ตอนตั้งหารสังเคราะห์อย่าลืมเติมสัมประสิทธิ์ $0$ ให้พจน์ที่หายไป (เช่น ไม่มี $x^2$ ต้องใส่ $0$)',
+    ],
+  },
+  'real-inequalities-sign-chart': {
+    headlineTh: 'หลักคิดไวอสมการเส้นจำนวน: จัดฝั่งขวาเป็น 0 สัมประสิทธิ์หน้า x เป็นบวก แล้วระวังกำลังคู่',
+    checklistTh: [
+      'ห้ามคูณไขว้ตัวแปรในอสมการเด็ดขาด ให้ย้ายข้างมาฝั่งเดียวกันแล้วรวมส่วนให้ฝั่งขวาเป็น $0$',
+      'วางจุดวิกฤตจากน้อยไปมาก ใส่ $+, -, +$ จากขวาไปซ้าย แต่ถ้าวงเล็บเป็น **กำลังคู่** เครื่องหมายจะไม่สลับ!',
+      'จุดวิกฤตที่มาจากตัวส่วนต้องเป็น **วงกลมโปร่ง** เสมอ แม้โจทย์จะเป็น $\\le$ หรือ $\\ge$',
+    ],
+  },
+  'real-absolute-value': {
+    headlineTh: 'หลักคิดไวค่าสัมบูรณ์: แปล $|x - a| < r$ เป็นระยะห่างรอบจุด $a$ และตรวจขอบเขต $k \\ge 0$',
+    checklistTh: [
+      '$|A| < k \\iff -k < A < k$ (อยู่ข้างใน) · $|A| > k \\iff A < -k$ หรือ $A > k$ (แยกออกสองข้าง)',
+      'เจอสมการ $|A| = B$ ต้องตรวจเงื่อนไข $B \\ge 0$ เสมอ หากแทนคำตอบแล้ว $B < 0$ ต้องตัดทิ้ง',
+      'เจอ $|A| = |B|$ ยกกำลังสองทั้งสองข้างแล้วแยกผลต่างกำลังสอง $(A - B)(A + B) = 0$ ได้ทันที',
     ],
   },
   'quadratic-vertex-form': {
-    headlineTh: 'ทริคตัดเวลาจุดยอดพาราโบลา: หาแกนสมมาตร h = -b/(2a) ใน 5 วินาที',
+    headlineTh: 'หลักคิดไวจุดยอดพาราโบลา: หาแกนสมมาตร $h = -b/(2a)$ แล้วแทนหา $k = f(h)$',
     checklistTh: [
-      'หา $h = -\\frac{b}{2a}$ ก่อนเสมอ แล้วแทนค่า $k = f(h)$ เพื่อได้ค่าสูงสุด–ต่ำสุดทันทีโดยไม่ต้องจัดรูปกำลังสองสมบูรณ์เต็ม',
+      'หา $h = -\\frac{b}{2a}$ ก่อนเสมอ แล้วแทนค่า $k = f(h)$ เพื่อได้ค่าสูงสุด–ต่ำสุดทันทีโดยไม่ต้องจัดรูปยาว',
       'เครื่องหมาย $a > 0$ กราฟหงาย (มีค่าต่ำสุด $k$), $a < 0$ กราฟคว่ำ (มีค่าสูงสุด $k$)',
-      'หากรู้ราก $r_1, r_2$ แกนสมมาตรอยู่กึ่งกลางพอดี $h = \\frac{r_1 + r_2}{2}$',
+      'หากรู้จุดตัดแกน $x$ ที่ $r_1, r_2$ แกนสมมาตรอยู่กึ่งกลางพอดี $h = \\frac{r_1 + r_2}{2}$',
     ],
   },
   'quadratic-discriminant-roots': {
-    headlineTh: 'ทริคตัดเวลาดิสคริมิแนนต์ & เวียต: ใช้ผลบวก-ผลคูณรากแทนการแก้หารากจริง',
+    headlineTh: 'หลักคิดไวดิสคริมิแนนต์และผลบวก-ผลคูณราก: ใช้สูตรลัดแทนการถอดรากทีละตัว',
     checklistTh: [
-      'เช็กจำนวนรากจริงด้วยเครื่องหมายของ $\\Delta = b^2 - 4ac$ ทันที ($>0$ สองราก, $=0$ รากซ้ำ, $<0$ ไม่มีรากจริง)',
-      'ใช้สูตรเวียต $\\alpha + \\beta = -\\frac{b}{a}$ และ $\\alpha\\beta = \\frac{c}{a}$ แทนการถอดรากหาทีละตัว',
-      'ระวังพหุนามเป็นบวกเสมอ ($ax^2+bx+c > 0$ ทุก $x$): ต้องเช็กทั้ง $a > 0$ และ $\\Delta < 0$ รวมถึงกรณี $a = 0$',
+      'เช็กจำนวนรากจริงด้วย $\\Delta = b^2 - 4ac$ ($>0$ สองราก, $=0$ รากซ้ำ, $<0$ ไม่มีรากจริง)',
+      'ใช้ผลบวกราก $\\alpha + \\beta = -\\frac{b}{a}$ และผลคูณราก $\\alpha\\beta = \\frac{c}{a}$ แทนการแก้หารากจริง',
+      'เงื่อนไข $ax^2+bx+c > 0$ ทุก $x \\in \\mathbb{R}$ ต้องตรวจทั้ง $a > 0$ และ $\\Delta < 0$ รวมถึงกรณี $a = 0$',
     ],
   },
   'quadratic-domain-range-apps': {
-    headlineTh: 'ทริคตัดเวลาช่วงจำกัด [p, q]: เช็กว่าจุดยอด h อยู่ในช่วงที่กำหนดหรือไม่ก่อน!',
+    headlineTh: 'หลักคิดไวโดเมน เรนจ์ และอินเวอร์ส: สลับ $x \\leftrightarrow y$ แล้วจัดรูป $y$ ใหม่',
     checklistTh: [
-      'หาก $h \\in [p, q]$ ให้เทียบค่า $f(p), f(h), f(q)$ เพื่อหาค่าสูงสุด–ต่ำสุดในบรรทัดเดียว',
-      'หาก $h \\notin [p, q]$ ฟังก์ชันจะเป็นฟังก์ชันเพิ่มหรือลดทางเดียว ดูแค่ปลายช่วง $f(p)$ กับ $f(q)$ พอ',
-      'โจทย์ประยุกต์รายได้/พื้นที่ ตั้งฟังก์ชันกำลังสองแล้วตอบ $x = h = -\\frac{b}{2a}$ ได้ทันที',
+      'หาช่วงค่าสูงสุด–ต่ำสุดบน $[p, q]$: เช็กก่อนว่าจุดยอด $h$ อยู่ในช่วงหรือไม่ ถ้าอยู่ให้เทียบ $f(p), f(h), f(q)$',
+      'หาอินเวอร์ส $f^{-1}(x)$ ให้สลับ $x$ กับ $y$ แล้วแก้หา $y$ พร้อมตรวจว่า $D_{f^{-1}} = R_f$ เสมอ',
+      'หาฟังก์ชันประกอบ $(f \\circ g)(x)$ ให้ทำจากด้านในออกนอกคือหา $g(x)$ ก่อนแล้วแทนลงใน $f$',
     ],
   },
-  'unit-circle-trig': {
-    headlineTh: 'ทริคตัดเวลาวงกลมหนึ่งหน่วย: เช็กจตุภาค ASTC ตัดช้อยส์ก่อนคำนวณ',
+  'exp-powers-graphs': {
+    headlineTh: 'หลักคิดไวเลขยกกำลังและกราฟเอกซ์โพเนนเชียล: แปลงเป็นฐานเฉพาะและเช็ก $a > 1$ เทียบ $0 < a < 1$',
     checklistTh: [
-      'ระบุจตุภาคของมุมก่อนเสมอ (Q1: All+, Q2: Sin+, Q3: Tan+, Q4: Cos+) เพื่อตัดช้อยส์เครื่องหมายผิดออก 2–3 ตัวเลือก',
-      'ยุบมุมเกิน $2\\pi$ หรือ $360^\\circ$ ก่อนแล้วใช้มุมอ้างอิง $30^\\circ, 45^\\circ, 60^\\circ$',
-      'จำความเชื่อมโยงพิกัด $(x, y) = (\\cos\\theta, \\sin\\theta)$ เพื่ออ่านค่าที่มุมแกน $0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}$ ใน 3 วินาที',
+      'แปลงทุกพจน์ให้เป็นฐานจำนวนเฉพาะเดียวกัน (เช่น $4 = 2^2, 8 = 2^3, 9 = 3^2$) ก่อนยุบเลขชี้กำลัง',
+      'กราฟ $y = a^x$ ผ่าน $(0, 1)$ เสมอและอยู่เหนือแกน $x$ ($a^x > 0$ ทุก $x \\in \\mathbb{R}$)',
+      'ฐาน $a > 1$ เป็นฟังก์ชันเพิ่ม (ค่ามากตาม $x$) · ฐาน $0 < a < 1$ เป็นฟังก์ชันลด (ต้องกลับเครื่องหมายอสมการ!)',
     ],
   },
-  'trig-identities-equations': {
-    headlineTh: 'ทริคตัดเวลาเอกลักษณ์ & สมการตรีโกณ: แปลงมุมสองเท่าและลองแทนมุมพิเศษตรวจคำตอบ',
+  'log-properties-graphs': {
+    headlineTh: 'หลักคิดไวสมบัติลอการิทึม: แปลงรูป $y = \\log_a x \\iff a^y = x$ และเช็กโดเมนหลังลอก $> 0$',
     checklistTh: [
-      'เจอ $\\cos 2A$ เลือกรูปที่ตัดตัวแปรอื่นออกได้ทันที ($2\\cos^2 A - 1$ หรือ $1 - 2\\sin^2 A$)',
-      'สำหรับเอกลักษณ์ ลองแทนมุมพิเศษเช่น $\\theta = 0^\\circ, 30^\\circ, 45^\\circ$ เพื่อตัดช้อยส์ผิดภายใน 15 วินาที',
-      'แก้สมการตรีโกณอย่าลืมตรวจช่วงคำตอบ $[0, 2\\pi)$ และระวังการหารด้วย $\\sin x$ หรือ $\\cos x$ ที่อาจเป็น 0',
+      'ผลบวกลอกฐานเดียวกันรวมเป็นผลคูณ $\\log_a M + \\log_a N = \\log_a(MN)$ และผลลบเป็นผลหาร',
+      'ตบเลขชี้กำลังได้ทั้งตัวหลังลอกและฐาน: $\\log_{a^n}(b^m) = \\frac{m}{n}\\log_a b$',
+      'เปลี่ยนฐานเร็วด้วย $\\log_a b = \\frac{\\log b}{\\log a}$ และ $\\log_a b \\cdot \\log_b c = \\log_a c$',
     ],
   },
-  'trig-graphs-sine-cosine-laws': {
-    headlineTh: 'ทริคตัดเวลากราฟคลื่น & กฎไซน์-โคไซน์: อ่านแอมพลิจูด |A| และคาบ 2π/|B| ทันที',
+  'exp-log-equations-inequalities': {
+    headlineTh: 'หลักคิดไวสมการ-อสมการเอกซ์โพและลอก: ตรวจคำตอบหลังลอก $> 0$ และระวังฐาน $0 < a < 1$',
     checklistTh: [
-      'จาก $y = A\\sin(Bx + C) + D$: ค่าสูงสุด $= D + |A|$, ต่ำสุด $= D - |A|$, คาบ $= \\frac{2\\pi}{|B|}$',
-      'รู้ 2 ด้าน + มุมระหว่างด้าน ใช้กฎโคไซน์ $c^2 = a^2 + b^2 - 2ab\\cos C$ ทันที',
-      'รู้คู่ด้าน–มุมตรงข้าม ใช้กฎไซน์ $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = 2R$',
+      'แทน $t = a^x$ ในสมการกำลังสอง อย่าลืมว่า $t > 0$ เสมอ — รากที่ $t \\le 0$ ใช้ไม่ได้',
+      'ทุกคำตอบที่ได้จากสมการลอการิทึมต้องนำไปตรวจว่า **หลังลอกทุกตัวต้องมากกว่า $0$** และฐาน $> 0, \\neq 1$',
+      'ปลดฐานในอสมการ: ถ้า $a > 1$ เครื่องหมายเหมือนเดิม แต่ถ้า $0 < a < 1$ ต้อง **กลับเครื่องหมายอสมการทันที**',
     ],
   },
   'analytic-line-circle': {
-    headlineTh: 'ทริคตัดเวลาระยะจุด-เส้นตรง & วงกลม: จัดรูป Ax + By + C = 0 และเช็กอัตราส่วน 3-4-5',
+    headlineTh: 'หลักคิดไวระยะจุด-เส้นตรงและวงกลม: จัดรูป $Ax + By + C = 0$ และสังเกตอัตราส่วน 3-4-5',
     checklistTh: [
-      'สูตรระยะห่าง $d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$ — ตัวส่วนมักลงตัวเป็นเลขพีทาโกรัส $3\\text{-}4\\text{-}5$ หรือ $5\\text{-}12\\text{-}13$',
+      'สูตรระยะห่าง $d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$ — ตัวส่วนมักลงตัวเป็น $3\\text{-}4\\text{-}5$ หรือ $5\\text{-}12\\text{-}13$',
       'เส้นตรงสัมผัสวงกลม $\\iff$ ระยะจากจุดศูนย์กลางถึงเส้นตรงเท่ากับรัศมี $r$ พอดี',
-      'อ่านจุดศูนย์กลางจากรูปทั่วไป $x^2+y^2+Dx+Ey+F=0$ ด้วย $(-\\frac{D}{2}, -\\frac{E}{2})$ ใน 3 วินาที',
+      'อ่านจุดศูนย์กลางจาก $x^2+y^2+Dx+Ey+F=0$ ด้วย $(-\\frac{D}{2}, -\\frac{E}{2})$ ได้ทันที',
     ],
   },
   'ellipse-hyperbola': {
-    headlineTh: 'ทริคตัดเวลาวงรี vs ไฮเพอร์โบลา: แยกสูตร c² ให้ขาดใน 3 วินาที',
+    headlineTh: 'หลักคิดไววงรีเทียบไฮเพอร์โบลา: แยกสูตร $c^2$ ให้ขาดจากเครื่องหมายตรงกลาง',
     checklistTh: [
-      'วงรี (เครื่องหมายบวก) ใช้ $c^2 = a^2 - b^2$ (โฟกัสอยู่ข้างใน) · ไฮเพอร์โบลา (เครื่องหมายลบ) ใช้ $c^2 = a^2 + b^2$',
+      'วงรี (เครื่องหมายบวก) ใช้ $c^2 = a^2 - b^2$ · ไฮเพอร์โบลา (เครื่องหมายลบ) ใช้ $c^2 = a^2 + b^2$',
       'วงรีดู $a^2$ จากตัวส่วนที่ใหญ่กว่า · ไฮเพอร์โบลาดู $a^2$ จากตัวส่วนใต้พจน์ที่เป็นบวกเสมอ',
-      'เช็กคำถามตอนท้ายว่าถามระยะโฟกัส $c$ หรือระยะห่างระหว่างโฟกัสทั้งสอง $2c$',
+      'อ่านโจทย์ตอนท้ายให้ดีว่าถามระยะโฟกัส $c$ หรือระยะห่างระหว่างโฟกัสทั้งสอง $2c$',
     ],
   },
   'conic-parabola-focal': {
-    headlineTh: 'ทริคตัดเวลาพาราโบลารูป 4c: อ่านทิศทางเปิดและระยะโฟกัส |c| จากพจน์กำลังหนึ่ง',
+    headlineTh: 'หลักคิดไวพาราโบลารูป 4c: อ่านทิศเปิดและระยะโฟกัส $|c|$ จากตัวแปรกำลังหนึ่ง',
     checklistTh: [
       'ดูตัวแปรกำลังหนึ่งเป็นหลัก: $(x-h)^2 = 4c(y-k)$ เปิดขึ้น/ลง · $(y-k)^2 = 4c(x-h)$ เปิดขวา/ซ้าย',
       'หารสัมประสิทธิ์หน้าพจน์กำลังหนึ่งด้วย $4$ ได้ค่า $c$ ทันที — โฟกัสและไดเรกตริกซ์ห่างจากจุดยอดเท่ากันคือ $|c|$',
       'ความยาวเลตัสเรกตัม (Latus Rectum) เท่ากับ $|4c|$ เสมอ',
-    ],
-  },
-  'stats-central-spread': {
-    headlineTh: 'ทริคตัดเวลาค่ากลาง & การกระจาย: แปลงเชิงเส้น y = ax + b บวก b ไม่เปลี่ยน SD!',
-    checklistTh: [
-      'เมื่อแปลง $y = ax + b$: ค่าเฉลี่ย $\\bar{y} = a\\bar{x} + b$ แต่ $s_y = |a|s_x$ และ $s_y^2 = a^2 s_x^2$ (ค่า $b$ ตัดทิ้งได้)',
-      'มาตรฐาน สสวท. 2560: ประชากรหาร $N$ ($\\sigma^2$) · กลุ่มตัวอย่างหาร $n - 1$ ($s^2$)',
-      'ค่าเฉลี่ยรวมคิดแบบถ่วงน้ำหนัก $\\frac{\\sum n_i \\bar{x}_i}{\\sum n_i}$ ได้ทันที',
-    ],
-  },
-  'stats-quartiles-boxplot-outliers': {
-    headlineTh: 'ทริคตัดเวลาควอร์ไทล์ & ค่านอกเกณฑ์: ใช้ตำแหน่ง สสวท. r(n+1)/4 และขอบ 1.5·IQR',
-    checklistTh: [
-      'เรียงข้อมูลจากน้อยไปมากก่อนเสมอ แล้วหาตำแหน่งควอร์ไทล์ $Q_r$ ที่ $\\frac{r(n+1)}{4}$',
-      'คำนวณ $\\mathrm{IQR} = Q_3 - Q_1$ แล้วเช็กค่านอกเกณฑ์ที่ขอบล่าง $Q_1 - 1.5\\,\\mathrm{IQR}$ และขอบบน $Q_3 + 1.5\\,\\mathrm{IQR}$',
-      'แผนภาพกล่องแบ่งข้อมูลออกเป็น 4 ส่วน ส่วนละ 25% ของจำนวนข้อมูลทั้งหมด',
-    ],
-  },
-  'normal-distribution-z': {
-    headlineTh: 'ทริคตัดเวลาโค้งปกติมาตรฐาน: แปลงเป็น Z แล้วใช้ความสมมาตร Φ(-z) = 1 - Φ(z)',
-    checklistTh: [
-      'แปลงทุกค่าเป็น $Z = \\frac{X - \\mu}{\\sigma}$ แล้ววาดเส้นโค้งคร่าวๆ แรเงาพื้นที่เพื่อไม่สับสนซ้าย-ขวา',
-      'ใช้ความสมมาตร $\\Phi(-z) = 1 - \\Phi(z)$ และกฎ $68\\text{–}95\\text{–}99.7\\%$ ตรวจขนาดคำตอบใน 5 วินาที',
-      'จำให้แม่นว่าตาราง สสวท. 2560 ให้พื้นที่สะสมจากซ้ายสุด ($-\\infty$ ถึง $z$) ไม่ใช่ครึ่งซ้ายจาก 0',
-    ],
-  },
-  'calculus-limits-continuity': {
-    headlineTh: 'ทริคตัดเวลาลิมิต 0/0 & ความต่อเนื่อง: แยกตัวประกอบตัดพจน์ศูนย์หรือคอนจูเกตทันที',
-    checklistTh: [
-      'แทนค่า $x = a$ เช็กก่อนเสมอ — หากได้ $\\frac{0}{0}$ ให้แยกตัวประกอบตัด $(x - a)$ หรือคูณคอนจูเกตถ้ามีรากที่สอง',
-      'เช็กความต่อเนื่องที่ $x = a$ ครบ 3 ขั้น: $f(a)$ หาค่าได้, ลิมิตซ้าย = ลิมิตขวา, และลิมิตเท่ากับ $f(a)$',
-      'ถ้าโจทย์มีฟังก์ชันแยกเงื่อนไข จับลิมิตซ้ายเท่ากับลิมิตขวาที่จุดรอยต่อเพื่อหาค่าพารามิเตอร์ทันที',
-    ],
-  },
-  'derivatives-tangent': {
-    headlineTh: 'ทริคตัดเวลาอนุพันธ์ & ค่าสุดขีด: ดิฟหาความชัน f\'(a) แล้วเช็กเครื่องหมายซ้าย-ขวา',
-    checklistTh: [
-      'ความชันเส้นสัมผัสที่ $x = a$ คือ $f\'(a)$ ทันที — เส้นตั้งฉากให้กลับเศษส่วนแล้วสลับเครื่องหมาย',
-      'หาค่าสุดขีดสัมพัทธ์เร็วด้วยอนุพันธ์อันดับสอง: $f\'(c) = 0$ และ $f\'\'(c) > 0$ ได้ต่ำสุด, $f\'\'(c) < 0$ ได้สูงสุด',
-      'หากถามค่าสุดขีดสัมบูรณ์บนช่วงปิด $[a, b]$ ต้องเทียบค่าที่จุดวิกฤตกับปลายช่วง $f(a), f(b)$ ด้วยเสมอ',
-    ],
-  },
-  'definite-integrals-area': {
-    headlineTh: 'ทริคตัดเวลาอินทิกรัล & พื้นที่: เช็กจุดตัดแกน x ก่อนคำนวณพื้นที่ปิดล้อม!',
-    checklistTh: [
-      'โจทย์ถาม “ค่าปริพันธ์จำกัดเขต” คำนวณ $F(b) - F(a)$ ตรงๆ (พื้นที่ใต้แกน $x$ ติดลบหักล้างได้)',
-      'โจทย์ถาม “พื้นที่ปิดล้อม” ต้องแยกช่วงที่จุดตัดแกน $x$ แล้วนำขนาดมาบวกกัน $\\int |f(x)|\\,dx$',
-      'เช็กคำตอบปฏิยานุพันธ์เร็วๆ ด้วยการดิฟย้อนกลับ $F\'(x) = f(x)$ ภายใน 5 วินาที',
     ],
   },
 };
@@ -171,8 +171,7 @@ export interface MarkSchemePanelProps {
 }
 
 /**
- * Expandable SaveMyExams-style Thai Mark Scheme (`[M1]`/`[B1]`/`[A1]`) & 30-Second Subtopic Exam Hack Panel
- * (`เฉลยวิธีตรง สสวท.` vs `วิธีลัดห้องสอบ 30 วิ`).
+ * Expandable Step-by-Step Solution & Quick-Thinking Tip Panel (`วิธีทำทีละขั้น` / `ทางลัดคิดไว`).
  */
 export function MarkSchemePanel({
   question,
@@ -182,16 +181,16 @@ export function MarkSchemePanel({
 }: MarkSchemePanelProps) {
   const [solutionMode, setSolutionMode] = useState<'ipst' | 'shortcut'>(defaultTab);
   const subtopicHack =
-    SUBTOPIC_EXAM_HACKS[question.subtopicId] ??
-    SUBTOPIC_EXAM_HACKS['sets-operations'];
+    SUBTOPIC_SHORTCUTS[question.subtopicId] ??
+    SUBTOPIC_SHORTCUTS['sets-operations'];
 
   const firstHintTh = question.hintsTh[0] ?? null;
 
   const formatHackTh =
     question.type === 'mcq5' && question.statementsTh && question.statementsTh.length > 0
-      ? 'กลยุทธ์ข้อสอบ ก./ข./ค.: เริ่มตรวจข้อความที่คิดเลขสั้นที่สุดก่อน — หากรู้ว่าเท็จเพียง 1 ข้อ จะตัดตัวเลือกผิดออกได้ทันที 2–3 ข้อ'
+      ? 'แนวทางโจทย์ ก./ข./ค.: เริ่มตรวจข้อความที่คิดเลขสั้นที่สุดก่อน — หากรู้ว่าเท็จเพียง 1 ข้อ จะตัดตัวเลือกผิดออกได้ทันที'
       : question.type === 'numeric_fill'
-        ? 'กลยุทธ์ OMR 0000.00–9999.99: คำตอบต้องไม่ติดลบและปัดทศนิยม 2 ตำแหน่งเสมอ — เช็กขนาดคำตอบว่าสมเหตุสมผลก่อนระบายทุกหลัก'
+        ? 'ข้อเติมตัวเลข: ตรวจเครื่องหมายและทศนิยมให้ครบก่อนส่งคำตอบทุกครั้ง'
         : null;
 
   return (
@@ -205,7 +204,7 @@ export function MarkSchemePanel({
           rightIcon={isOpen ? <ChevronUp size={15} aria-hidden="true" /> : <ChevronDown size={15} aria-hidden="true" />}
           onClick={onToggle}
         >
-          {isOpen ? 'ซ่อนเฉลยละเอียดและวิธีลัด' : 'ดูเฉลยละเอียด (วิธีตรง สสวท. & วิธีลัด 30 วิ)'}
+          {isOpen ? 'ซ่อนเฉลยละเอียด' : 'ดูเฉลยทีละขั้นและทางลัดคิดไว'}
         </Button>
       </div>
 
@@ -213,10 +212,10 @@ export function MarkSchemePanel({
         <section
           className="mark-scheme-panel"
           data-testid="practice-mark-scheme"
-          aria-label="เฉลยละเอียดและเกณฑ์ให้คะแนน"
+          aria-label="เฉลยละเอียดและแนวทางคิดไว"
         >
           <div className="mark-scheme-header">
-            <strong>เฉลยละเอียดและเกณฑ์ให้คะแนน ({question.points} คะแนน)</strong>
+            <strong>เฉลยละเอียด ({question.points} คะแนน)</strong>
             <Badge variant="emerald" size="sm">
               {question.type === 'mcq5'
                 ? `คำตอบที่ถูกต้อง: ตัวเลือกที่ ${question.correctOptionId}`
@@ -234,7 +233,7 @@ export function MarkSchemePanel({
               onClick={() => setSolutionMode('ipst')}
             >
               <ListChecks size={14} aria-hidden="true" />
-              <span>วิธีตรงตาม สสวท. (Mark Scheme)</span>
+              <span>วิธีทำทีละขั้น</span>
             </button>
             <button
               type="button"
@@ -245,56 +244,29 @@ export function MarkSchemePanel({
               onClick={() => setSolutionMode('shortcut')}
             >
               <Zap size={14} aria-hidden="true" />
-              <span>วิธีลัดห้องสอบ (Exam Hack · 30 วิ)</span>
+              <span>ทางลัดคิดไว</span>
             </button>
           </div>
 
           {solutionMode === 'ipst' ? (
             <>
-              <div className="mark-scheme-legend" aria-label="คำอธิบายรหัสเกณฑ์ให้คะแนน">
-                <span className="mark-code-tag mark-code-tag--method">[M] วิธีทำ/ตั้งสมการ</span>
-                <span className="mark-code-tag mark-code-tag--independent">[B] ขั้นตอน/ค่าอิสระ</span>
-                <span className="mark-code-tag mark-code-tag--accuracy">[A] คำตอบถูกต้องแม่นยำ</span>
-              </div>
-
               <ol className="mark-scheme-steps">
-                {question.markScheme.map((step, idx) => {
-                  const totalSteps = question.markScheme.length;
-                  const codeType: 'method' | 'independent' | 'accuracy' =
-                    idx === totalSteps - 1
-                      ? 'accuracy'
-                      : idx === 0
-                        ? 'method'
-                        : idx % 2 === 1
-                          ? 'independent'
-                          : 'method';
-                  const codePrefix =
-                    codeType === 'accuracy' ? 'A' : codeType === 'independent' ? 'B' : 'M';
-                  const markCode = `[${codePrefix}${step.marks}]`;
-
-                  return (
-                    <li key={idx} className="mark-scheme-step">
-                      <div className="mark-scheme-step__badges">
-                        <span
-                          className={`mark-code-tag mark-code-tag--${codeType} tabular-nums`}
-                          data-testid={`mark-scheme-code-${idx}`}
-                        >
-                          {markCode}
-                        </span>
-                        <Badge variant="cobalt" size="sm">
-                          +{step.marks} คะแนน
-                        </Badge>
-                      </div>
-                      <div className="editorial-stack" style={{ gap: 'var(--space-2)' }}>
-                        <RichMathText text={`ขั้นที่ ${idx + 1}: ${step.criterionTh}`} />
-                        {step.mathLatex ? <MathFormula latex={step.mathLatex} displayMode /> : null}
-                        {step.explanationTh ? (
-                          <RichMathText as="p" text={step.explanationTh} className="mcq-option__distractor" />
-                        ) : null}
-                      </div>
-                    </li>
-                  );
-                })}
+                {question.markScheme.map((step, idx) => (
+                  <li key={idx} className="mark-scheme-step">
+                    <div className="mark-scheme-step__badges">
+                      <Badge variant="cobalt" size="sm">
+                        ขั้นที่ {idx + 1} · +{step.marks} คะแนน
+                      </Badge>
+                    </div>
+                    <div className="editorial-stack" style={{ gap: 'var(--space-2)' }}>
+                      <RichMathText text={step.criterionTh} />
+                      {step.mathLatex ? <MathFormula latex={step.mathLatex} displayMode /> : null}
+                      {step.explanationTh ? (
+                        <RichMathText as="p" text={step.explanationTh} className="mcq-option__distractor" />
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
               </ol>
 
               <p className="note-prose-p" style={{ fontSize: 'var(--text-sm)' }}>
@@ -303,7 +275,7 @@ export function MarkSchemePanel({
               </p>
 
               {question.examinerTipTh ? (
-                <Callout variant="tip" title="ทริคจากแนวข้อสอบ (Examiner Tip)">
+                <Callout variant="tip" title="ข้อควรระวังในห้องสอบ">
                   <RichMathText text={question.examinerTipTh} />
                 </Callout>
               ) : null}
@@ -317,13 +289,13 @@ export function MarkSchemePanel({
 
               {firstHintTh ? (
                 <div className="exam-hack-box__summary">
-                  <span className="exam-hack-box__label">จุดสตาร์ทข้อนี้ใน 10 วิ (First-Step Trigger)</span>
+                  <span className="exam-hack-box__label">จุดเริ่มคิดข้อนี้</span>
                   <RichMathText as="p" text={firstHintTh} />
                 </div>
               ) : null}
 
               <div className="exam-hack-box__summary">
-                <span className="exam-hack-box__label">แก่นคำตอบเร็วของข้อนี้ (Fast-Track Summary)</span>
+                <span className="exam-hack-box__label">สรุปคำตอบเร็ว</span>
                 <RichMathText as="p" text={question.workedSolutionSummaryTh} />
               </div>
 
@@ -341,7 +313,7 @@ export function MarkSchemePanel({
               </ul>
 
               {question.examinerTipTh ? (
-                <Callout variant="warning" title="กับดักที่ผู้เข้าสอบพลาดบ่อยในข้อนี้">
+                <Callout variant="warning" title="จุดที่มักพลาดบ่อย">
                   <RichMathText text={question.examinerTipTh} />
                 </Callout>
               ) : null}
@@ -354,12 +326,12 @@ export function MarkSchemePanel({
               className="btn btn--ghost btn--sm"
             >
               <BookOpen size={14} aria-hidden="true" />
-              <span>ทบทวนสรุปเนื้อหาหัวข้อนี้</span>
+              <span>ทบทวนบทเรียนหัวข้อนี้</span>
             </Link>
             {question.relatedLabId ? (
               <Link to={buildLabPath(question.relatedLabId)} className="btn btn--ghost btn--sm">
                 <FlaskConical size={14} aria-hidden="true" />
-                <span>ทดลองในแล็บที่เกี่ยวข้อง</span>
+                <span>เปิดห้องทดลองที่เกี่ยวข้อง</span>
               </Link>
             ) : null}
           </div>

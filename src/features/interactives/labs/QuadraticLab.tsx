@@ -746,7 +746,7 @@ export function QuadraticLab({ initialPresetId, compact = false }: InteractiveLa
       titleTh="ห้องทดลองฟังก์ชันกำลังสองและพาราโบลา"
       subtitleTh="เชื่อมโยงรูปแบบมาตรฐานกับรูปแบบจุดยอดแบบเรียลไทม์ พร้อมลากจุดยอดและตรวจสอบดิสคริมิแนนต์"
       gradeLabel="ม.4"
-      trackLabel="A-Level คณิต 1 & 2"
+      trackLabel="ม.4 เทอม 2"
       presets={LAB_PRESETS_BY_ID['lab-quadratic']}
       activePresetId={state.activePresetId}
       onSelectPreset={handleSelectPreset}
@@ -758,7 +758,7 @@ export function QuadraticLab({ initialPresetId, compact = false }: InteractiveLa
       controls={controls}
       readouts={readouts}
       footerNote={
-        <Callout variant="tip" title="ทริคทำข้อสอบ A-Level">
+        <Callout variant="tip" title="ทริคทำโจทย์พาราโบลา ม.4">
           จัดรูปกำลังสองสมบูรณ์เป็น <MathFormula latex="f(x) = a(x-h)^2 + k" /> จะอ่านจุดยอด{' '}
           <MathFormula latex="(h, k)" /> และค่าสูงสุด/ต่ำสุดได้ทันที โดย{' '}
           <MathFormula latex="h = -\frac{b}{2a}" /> และตรวจสอบจำนวนจุดตัดแกน x จาก{' '}

@@ -14,27 +14,26 @@ import './notes.css';
 type FormulaTab = 'all' | 'pinned' | 'cram7';
 
 /**
- * Curated Top 10 Highest-ROI A-Level Formulas across all 6 chapters
- * for the 7-Day Pre-Exam Cram Mode (zero mutation to `ALL_FORMULAS`).
+ * Curated Top 10 Must-Know ม.4 Formulas across all 6 chapters
+ * for quick pre-exam review.
  */
 export const CRAM7_HIGH_ROI_FORMULA_IDS: readonly string[] = [
   'sets-inclusion-exclusion-3',
+  'logic-connectives-key',
+  'logic-implication-equiv',
+  'real-remainder-factor',
+  'real-abs-inequality',
   'quad-vertex-formula',
   'quad-discriminant-vieta',
-  'trig-double-angle',
-  'trig-cosine-law',
+  'explog-log-laws',
+  'explog-inequality-rules',
   'conics-ellipse-hyperbola',
-  'stats-quartile-outlier',
-  'stats-normal-z',
-  'calc-derivative-tangent',
-  'calc-definite-integral',
 ] as const;
 
 const CRAM7_ID_SET = new Set<string>(CRAM7_HIGH_ROI_FORMULA_IDS);
 
 /**
- * Printable Formula Cheat Sheet (`/formulas`, F17) + 7-Day Pre-Exam High-ROI Cram Mode.
- * Supports chapter filtering, Pinned formulas tab, 7-Day Cram tab, and clean `@media print` output.
+ * Printable ม.4 Formula Reference Sheet (`/formulas`) + Pre-Exam Must-Know Tab.
  */
 export function FormulaSheetPage() {
   const [searchParams] = useSearchParams();
@@ -67,26 +66,26 @@ export function FormulaSheetPage() {
       ? `สูตรที่ปักหมุดไว้ (${filteredFormulas.length} สูตร)`
       : activeTab === 'cram7'
         ? selectedTopic === 'all'
-          ? `โค้งสุดท้าย 7 วัน: 10 สูตร High-ROI ออกสอบทุกปีครบ 6 บท (${filteredFormulas.length} สูตร)`
-          : `โค้งสุดท้าย 7 วัน · ${getTopicById(selectedTopic)?.titleTh ?? ''} (${filteredFormulas.length} สูตร)`
+          ? `สรุปสูตรห้ามพลาดก่อนสอบ ม.4 ครบ 6 บท (${filteredFormulas.length} สูตร)`
+          : `สูตรห้ามพลาด · ${getTopicById(selectedTopic)?.titleTh ?? ''} (${filteredFormulas.length} สูตร)`
         : selectedTopic === 'all'
-          ? `สูตรสำคัญครบทั้ง 6 บท (${filteredFormulas.length} สูตร)`
+          ? `สูตรสำคัญ ม.4 ครบทั้ง 6 บท (${filteredFormulas.length} สูตร)`
           : `สูตรประจำบท: ${getTopicById(selectedTopic)?.titleTh ?? ''} (${filteredFormulas.length} สูตร)`;
 
   return (
     <div data-testid="formulas-page">
       <header className="page-header">
-        <p className="page-eyebrow">Formula Reference Sheet · มาตรฐาน สสวท. 2560 · พร้อมโหมดพิมพ์</p>
-        <h1 data-testid="page-heading">คลังสูตร A-Level คณิตศาสตร์</h1>
+        <p className="page-eyebrow">รวมสูตรคณิตศาสตร์ ม.4 · หลักสูตร สสวท. 2560 · พร้อมโหมดพิมพ์</p>
+        <h1 data-testid="page-heading">รวมสูตรคณิตศาสตร์ ม.4</h1>
         <p className="page-lead">
-          รวมสูตรสำคัญ นิยาม และเงื่อนไขที่ห้ามลืมสำหรับห้องสอบจริง (A-Level ไม่แจกใบสูตร)
-          ปักหมุดสูตรที่ต้องทบทวนบ่อย สลับเข้าโหมดโค้งสุดท้าย 7 วัน หรือกดพิมพ์เป็นชีทสรุปได้ทันที
+          รวมสูตรสำคัญ นิยาม และเงื่อนไขที่ห้ามลืมครบทั้งเทอม 1 และเทอม 2
+          ปักหมุดสูตรที่ต้องทวนบ่อย สลับดูสูตรห้ามพลาดก่อนสอบ หรือพิมพ์เป็นชีทสรุปได้ทันที
         </p>
       </header>
 
       <div className="formulas-toolbar">
         <div className="formulas-toolbar__left">
-          <div className="formulas-tabs" role="tablist" aria-label="มุมมองคลังสูตร">
+          <div className="formulas-tabs" role="tablist" aria-label="มุมมองรวมสูตร ม.4">
             <button
               type="button"
               role="tab"
@@ -116,7 +115,7 @@ export function FormulaSheetPage() {
               onClick={() => setActiveTab('cram7')}
             >
               <Flame size={14} aria-hidden="true" />
-              <span>โค้งสุดท้าย 7 วัน (10 สูตรออกทุกปี)</span>
+              <span>10 สูตรห้ามพลาดก่อนสอบ ม.4</span>
             </button>
           </div>
 
@@ -151,23 +150,23 @@ export function FormulaSheetPage() {
       {activeTab === 'cram7' ? (
         <Callout
           variant="tip"
-          title="กติกาจำสูตร 7 วันสุดท้ายก่อนเข้าห้องสอบ A-Level"
+          title="แนวทางทบทวน 10 สูตรหลักก่อนสอบ ม.4"
           className="formulas-cram-callout"
           data-testid="formulas-cram7-callout"
         >
           <ul className="formulas-cram-rules">
             <li>
-              <strong>วันที่ 1–2 (เช็กความแม่นยำเงื่อนไข):</strong> ท่องให้คล่องทั้งตัวสูตรและเงื่อนไขขอบเขต เช่น
-              ตำแหน่งควอร์ไทล์แบบ สสวท. 2560 (<MathFormula latex="p_r = \frac{r(n+1)}{4}" />) และเงื่อนไข{' '}
-              <MathFormula latex="a > 0" />
+              <strong>ทวนเงื่อนไขประกอบสูตรเสมอ:</strong> เช่น เงื่อนไขฐานลอการิทึม{' '}
+              <MathFormula latex="a > 0,\; a \neq 1" />, หลังลอก <MathFormula latex="x > 0" />,
+              และจุดวิกฤตตัวส่วนของอสมการต้องเป็นวงกลมโปร่ง
             </li>
             <li>
-              <strong>วันที่ 3–5 (เขียนจากความจำ 10 นาที/เช้า):</strong> ปิดหน้าจอแล้วลองเขียน 10 สูตรนี้ลงกระดาษเปล่าให้ครบทั้ง 6 บท
-              หากสูตรไหนติดขัดให้กด “ปักหมุด” ไว้ทบทวนซ้ำก่อนนอน
+              <strong>ลองเขียนจากความจำวันละ 10 นาที:</strong> ปิดหน้าจอแล้วลองเขียน 10 สูตรนี้ครบทั้ง 6 บท
+              หากสูตรไหนติดขัดให้กด “ปักหมุด” เพื่อกลับมาทบทวนซ้ำ
             </li>
             <li>
-              <strong>วันที่ 6–7 (จำลองจับเวลาจริง):</strong> งดอัดเนื้อหาใหม่ ทวนเฉพาะ 10 สูตรแกนหลักนี้ควบคู่กับ Mini-Mock
-              เพื่อดึงความมั่นใจและลดอาการตื่นสนามสอบ
+              <strong>จับคู่สูตรกับภาพที่มา:</strong> ถ้าลืมสูตรให้ย้อนนึกภาพแผนภาพเวนน์ เส้นจำนวน หรือการสะท้อนกราฟข้ามแกน{' '}
+              <MathFormula latex="y = x" /> จะจำได้แม่นและไม่สับสนเครื่องหมาย
             </li>
           </ul>
         </Callout>

@@ -1,36 +1,68 @@
 import type { ExamTrackFilter, ExamTrackId, Topic, TopicId } from '../../types';
 
-/** All 6 flagship zero-stub chapters aligned with IPST B.E. 2560 & TCAS A-Level blueprints. */
+/** All 6 official IPST B.E. 2560 Grade 10 (ม.4) chapters across Term 1 and Term 2. */
 export const TOPICS: readonly Topic[] = [
   {
     id: 'sets',
-    strandId: 'number-algebra',
+    strandId: 'term-1',
     order: 1,
-    titleTh: 'เซต (Sets)',
+    titleTh: 'เซต',
     titleEn: 'Sets & Venn Diagrams',
     gradeLevel: 'ม.4',
-    examTrack: 'both',
-    aLevelWeightText: 'ออกสอบสม่ำเสมอ 1–2 ข้อ (บทเก็บคะแนนทั้งคณิต 1 & 2)',
-    aLevelAvgQuestions: 2,
+    examTrack: 'term1',
+    aLevelWeightText: 'บทที่ 1 เทอม 1 · พื้นฐาน + เพิ่มเติม',
+    aLevelAvgQuestions: 3,
     isHighRoi: true,
     descriptionTh:
-      'พื้นฐานการดำเนินการของเซต สับเซต พาวเวอร์เซต แผนภาพเวนน์ กฎเดอมอร์แกน และโจทย์จำนวนสมาชิกด้วยหลักการรวมเข้า-ตัดออก',
+      'ทำความเข้าใจการเขียนเซต สับเซต พาวเวอร์เซต แผนภาพเวนน์ กฎเดอมอร์แกน และโจทย์จำนวนสมาชิกแบบเห็นภาพชัดเจน',
     featuredLabId: 'lab-sets',
     subtopicIds: ['sets-operations', 'sets-venn-demorgan', 'sets-cardinality-problems'],
   },
   {
-    id: 'functions-quadratic',
-    strandId: 'number-algebra',
+    id: 'logic',
+    strandId: 'term-1',
     order: 2,
-    titleTh: 'ความสัมพันธ์และฟังก์ชันกำลังสอง',
-    titleEn: 'Relations & Quadratic Functions',
+    titleTh: 'ตรรกศาสตร์',
+    titleEn: 'Propositional Logic & Quantifiers',
     gradeLevel: 'ม.4',
-    examTrack: 'both',
-    aLevelWeightText: 'ออกสอบบ่อย 2–3 ข้อ (เชื่อมโยงกราฟและอสมการ)',
+    examTrack: 'term1',
+    aLevelWeightText: 'บทที่ 2 เทอม 1 · พื้นฐาน + เพิ่มเติม',
     aLevelAvgQuestions: 3,
     isHighRoi: true,
     descriptionTh:
-      'จัดรูปมาตรฐานและรูปจุดยอดของพาราโบลา วิเคราะห์ดิสคริมิแนนต์ รากของสมการ โดเมน-เรนจ์ และโจทย์ประยุกต์ค่าสูงสุด-ต่ำสุด',
+      'ประพจน์ ตัวเชื่อมค่าความจริง รูปแบบที่สมมูลกัน สัจนิรันดร์ การอ้างเหตุผล และตัวบ่งปริมาณ $\\forall, \\exists$ พร้อมนิเสธประโยคเปิด',
+    featuredLabId: 'lab-logic',
+    subtopicIds: ['logic-propositions-tables', 'logic-equivalence-tautology', 'logic-quantifiers'],
+  },
+  {
+    id: 'real-numbers',
+    strandId: 'term-1',
+    order: 3,
+    titleTh: 'จำนวนจริง',
+    titleEn: 'Real Numbers, Inequalities & Absolute Value',
+    gradeLevel: 'ม.4',
+    examTrack: 'term1',
+    aLevelWeightText: 'บทที่ 3 เทอม 1 · หัวใจพีชคณิต ม.ปลาย',
+    aLevelAvgQuestions: 4,
+    isHighRoi: true,
+    descriptionTh:
+      'สมบัติจำนวนจริง ทฤษฎีบทเศษเหลือและหารสังเคราะห์ แก้อสมการพหุนาม-เศษส่วนด้วยเส้นจำนวน และอสมการค่าสัมบูรณ์ $|x - a| < r$',
+    featuredLabId: 'lab-real-numbers',
+    subtopicIds: ['real-polynomial-factoring', 'real-inequalities-sign-chart', 'real-absolute-value'],
+  },
+  {
+    id: 'functions-quadratic',
+    strandId: 'term-2',
+    order: 4,
+    titleTh: 'ความสัมพันธ์และฟังก์ชัน',
+    titleEn: 'Relations, Quadratic Graphs & Functions',
+    gradeLevel: 'ม.4',
+    examTrack: 'term2',
+    aLevelWeightText: 'บทที่ 4 เทอม 2 · พื้นฐาน + เพิ่มเติม',
+    aLevelAvgQuestions: 4,
+    isHighRoi: true,
+    descriptionTh:
+      'โดเมน-เรนจ์ รูปจุดยอดพาราโบลาและการวิเคราะห์ดิสคริมิแนนต์ ฟังก์ชัน 1-1 อินเวอร์ส ฟังก์ชันประกอบ และโจทย์ค่าสูงสุด-ต่ำสุด',
     featuredLabId: 'lab-quadratic',
     subtopicIds: [
       'quadratic-vertex-form',
@@ -39,87 +71,44 @@ export const TOPICS: readonly Topic[] = [
     ],
   },
   {
-    id: 'trig',
-    strandId: 'number-algebra',
-    order: 3,
-    titleTh: 'ฟังก์ชันตรีโกณมิติ',
-    titleEn: 'Trigonometric Functions',
-    gradeLevel: 'ม.5',
-    examTrack: 'math1',
-    aLevelWeightText: 'ออกสอบ 2–3 ข้อใน A-Level คณิต 1 (เน้นเอกลักษณ์และสมการ)',
+    id: 'exp-log',
+    strandId: 'term-2',
+    order: 5,
+    titleTh: 'ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม',
+    titleEn: 'Exponential & Logarithmic Functions',
+    gradeLevel: 'ม.4',
+    examTrack: 'term2',
+    aLevelWeightText: 'บทที่ 5 เทอม 2 · เพิ่มเติม ม.4',
     aLevelAvgQuestions: 3,
-    isHighRoi: false,
+    isHighRoi: true,
     descriptionTh:
-      'วงกลมหนึ่งหน่วย มุมเรเดียนและกฎ ASTC เอกลักษณ์ผลบวก-ผลต่างและมุมสองเท่า สมการตรีโกณมิติ กราฟคลื่น และกฎของไซน์-โคไซน์',
-    featuredLabId: 'lab-trig',
-    subtopicIds: [
-      'unit-circle-trig',
-      'trig-identities-equations',
-      'trig-graphs-sine-cosine-laws',
-    ],
+      'เลขยกกำลังและกราฟ $y = a^x$ สมบัติลอการิทึมและกราฟ $y = \\log_a x$ ที่สะท้อนข้ามแกน $y=x$ พร้อมเทคนิคแก้สมการและอสมการ',
+    featuredLabId: 'lab-exp-log',
+    subtopicIds: ['exp-powers-graphs', 'log-properties-graphs', 'exp-log-equations-inequalities'],
   },
   {
     id: 'conics',
-    strandId: 'geometry-measurement',
-    order: 4,
+    strandId: 'term-2',
+    order: 6,
     titleTh: 'เรขาคณิตวิเคราะห์และภาคตัดกรวย',
     titleEn: 'Analytic Geometry & Conic Sections',
     gradeLevel: 'ม.4',
-    examTrack: 'math1',
-    aLevelWeightText: 'ออกสอบ 2–3 ข้อใน A-Level คณิต 1 (เน้นวงรีและไฮเพอร์โบลา)',
+    examTrack: 'term2',
+    aLevelWeightText: 'บทที่ 6 เทอม 2 · เพิ่มเติม ม.4',
     aLevelAvgQuestions: 3,
     isHighRoi: false,
     descriptionTh:
-      'ระยะห่างระหว่างจุดกับเส้นตรง สมการวงกลม วงรี ($a \\ge b$) ไฮเพอร์โบลาและเส้นกำกับ พาราโบลา ($4c$) และสมบัติโฟกัส',
+      'ระยะห่างจุดกับเส้นตรง สมการวงกลม วงรี ($a \\ge b$) ไฮเพอร์โบลาพร้อมเส้นกำกับ พาราโบลา ($4c$) และสมบัติโฟกัสแบบเห็นภาพ',
     featuredLabId: 'lab-conics',
     subtopicIds: ['analytic-line-circle', 'ellipse-hyperbola', 'conic-parabola-focal'],
-  },
-  {
-    id: 'statistics',
-    strandId: 'statistics-probability',
-    order: 5,
-    titleTh: 'สถิติและการแจกแจงปกติมาตรฐาน',
-    titleEn: 'Statistics & Standard Normal Distribution',
-    gradeLevel: 'ม.6',
-    examTrack: 'both',
-    aLevelWeightText: 'ออกสอบหนัก 3–5 ข้อ (บททำคะแนนหลักทั้งคณิต 1 & 2)',
-    aLevelAvgQuestions: 4,
-    isHighRoi: true,
-    descriptionTh:
-      'ค่ากลางและการวัดการกระจาย ($\\sigma$ เทียบ $s$) ควอร์ไทล์แบบ สสวท. 2560 แผนภาพกล่อง ค่านอกเกณฑ์ $1.5\\cdot\\text{IQR}$ และตารางค่ามาตรฐาน $Z$',
-    featuredLabId: 'lab-stats',
-    subtopicIds: [
-      'stats-central-spread',
-      'stats-quartiles-boxplot-outliers',
-      'normal-distribution-z',
-    ],
-  },
-  {
-    id: 'calculus',
-    strandId: 'calculus',
-    order: 6,
-    titleTh: 'แคลคูลัสเบื้องต้น',
-    titleEn: 'Introductory Calculus',
-    gradeLevel: 'ม.6',
-    examTrack: 'math1',
-    aLevelWeightText: 'ออกสอบ 2–4 ข้อใน A-Level คณิต 1 (รูปแบบสูตรชัดเจน เก็บคะแนนได้ดี)',
-    aLevelAvgQuestions: 3,
-    isHighRoi: true,
-    descriptionTh:
-      'ลิมิตและความต่อเนื่อง การหาอนุพันธ์และความชันเส้นสัมผัส ค่าสูงสุด-ต่ำสุดสัมพัทธ์ และปริพันธ์จำกัดเขตกับพื้นที่ปิดล้อม',
-    featuredLabId: 'lab-calculus',
-    subtopicIds: [
-      'calculus-limits-continuity',
-      'derivatives-tangent',
-      'definite-integrals-area',
-    ],
   },
 ] as const;
 
 export function matchesExamTrack(itemTrack: ExamTrackFilter, activeTrack: ExamTrackId): boolean {
+  if (activeTrack === 'm4-all') return true;
   if (itemTrack === 'both') return true;
-  if (activeTrack === 'a-level-math1') return itemTrack === 'math1';
-  return itemTrack === 'math2';
+  if (activeTrack === 'm4-term1') return itemTrack === 'term1';
+  return itemTrack === 'term2';
 }
 
 export function getTopicsForTrack(activeTrack: ExamTrackId): Topic[] {

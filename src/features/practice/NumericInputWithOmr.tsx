@@ -146,7 +146,7 @@ export function NumericInputWithOmr({
         <div className="omr-sheet" role="group" aria-label="กระดาษคำตอบระบายตัวเลข OMR 6 หลัก">
           <div className="omr-sheet__header">
             <span className="track-picker__label">
-              กระดาษคำตอบระบายตัวเลข TCAS A-Level (0000.00–9999.99)
+              กระดาษคำตอบระบายตัวเลข OMR (0000.00–9999.99)
             </span>
             <span className="omr-preview-display" data-testid="practice-omr-preview">
               {omrFormatted}

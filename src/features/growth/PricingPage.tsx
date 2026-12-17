@@ -22,21 +22,19 @@ import {
   FREE_VS_PRO_ROWS,
   PRICING_FAQS,
   PRICING_TIERS,
-  UPCOMING_ALLPASS_CHAPTERS,
   type PricingTier,
 } from './pricingData';
 import './growth.css';
 
 const ACTIVE_PLAN_LABEL: Record<'free' | 'monthly' | 'term' | 'annual', string> = {
-  free: 'แผนฟรี',
-  monthly: 'Pro รายเดือน (฿299)',
-  term: 'Pro รายเทอม 6 เดือน (฿1,290)',
-  annual: 'TCAS All-Pass รายปี (฿1,990)',
+  free: 'ใช้งานฟรี',
+  monthly: 'ม.4 Pro รายเดือน (฿249)',
+  term: 'ม.4 Pro รายเทอม 6 เดือน (฿990)',
+  annual: 'ม.4 Complete รายปี (฿1,490)',
 };
 
 /**
- * Conversion & Pricing Page (`/pricing`).
- * Strict heading hierarchy: single H1 (`page-heading`) -> H2 sections -> H3 cards/FAQs.
+ * Clean, honest Grade 10 (ม.4) Membership & Pricing Page (`/pricing`).
  */
 export function PricingPage() {
   const { store, isPro, toggleProDemo } = useGrowth();
@@ -47,15 +45,15 @@ export function PricingPage() {
       <header className="pricing-hero">
         <div className="pricing-hero__content">
           <p className="pricing-hero__eyebrow">
-            MathCraft TH Pro Pass · คุ้มกว่ากวดวิชา 70% สำหรับ TCAS A-Level คณิต 1 &amp; 2
+            MathCraft ม.4 Pro · ครบทั้ง 6 บท ม.4 เทอม 1 และเทอม 2
           </p>
           <h1 data-testid="page-heading" className="pricing-hero__title">
-            อัปคะแนนคณิตศาสตร์ A-Level ทะลุเป้าคณะ ในราคาเฉลี่ยเพียง ฿166/เดือน
+            แพ็กเกจสมาชิกคณิตศาสตร์ ม.4 เฉลี่ยเริ่มต้นเพียง ฿124/เดือน
           </h1>
           <p className="pricing-hero__lead">
-            เนื้อหาแกนหลักทั้ง 18 บทย่อย 6 แล็บโต้ตอบ และคลังโจทย์คัดสรรยังเรียนได้ฟรีตลอดชีพ
-            อัปเกรดเป็น Pro Pass เพื่อปลดล็อกแผนติวส่วนตัว 14 วันตามคะแนนจริง วิเคราะห์กับดักช้อยส์ผิด + วิธีลัด 30 วิ
-            จำลองสอบไม่จำกัด การ์ดสรุปผลผู้ปกครอง และสิทธิ์เข้าถึงบทใหม่ TCAS All-Pass ฟรีไม่มีบวกเพิ่ม
+            บทเรียน ม.4 ทั้ง 6 บท (18 หัวข้อ) และห้องทดลองกราฟเปิดให้ทดลองใช้งานได้ฟรี
+            สมัครสมาชิก ม.4 Pro เพื่อปลดล็อกแผนทบทวนส่วนตัว 14 วัน ชุดจำลองสอบกลางภาค–ปลายภาคไม่จำกัด
+            โจทย์สุ่มฝึกซ้ำไม่ซ้ำข้อ และใบสรุปผลสำหรับผู้ปกครอง
           </p>
 
           <div className="pricing-hero__demo-bar">
@@ -69,8 +67,8 @@ export function PricingPage() {
               <Sparkles size={16} aria-hidden="true" />
               <span>
                 {isPro
-                  ? 'ปิดโหมด Pro Demo (กลับเป็นแผนฟรี)'
-                  : 'ทดลองเปิด Pro Pass ทันที 1 คลิก (โหมด Demo)'}
+                  ? 'ปิดโหมดทดลอง Pro (กลับเป็นใช้งานฟรี)'
+                  : 'ทดลองเปิดสิทธิ์ Pro ทันที 1 คลิก (โหมดสาธิต)'}
               </span>
             </button>
 
@@ -82,13 +80,13 @@ export function PricingPage() {
                     สถานะปัจจุบัน:{' '}
                     <strong>
                       {store.proStatus === 'demo_trial'
-                        ? 'Pro Pass ✓ (โหมดทดลอง Demo)'
-                        : `${ACTIVE_PLAN_LABEL[store.proPlan]} ✓`}
+                        ? 'สมาชิก ม.4 Pro (โหมดสาธิต)'
+                        : ACTIVE_PLAN_LABEL[store.proPlan]}
                     </strong>
                   </span>
                 </>
               ) : (
-                <span>สถานะปัจจุบัน: แผนฟรีตลอดชีพ (เข้าถึงทุกบทเรียนแกนหลักฟรี)</span>
+                <span>สถานะปัจจุบัน: ใช้งานฟรี (ทดลองเรียนครบทุกบท ม.4 ได้ทันที)</span>
               )}
             </span>
           </div>
@@ -98,7 +96,7 @@ export function PricingPage() {
       <section className="editorial-section" aria-labelledby="pricing-tiers-heading">
         <div className="editorial-section__header">
           <h2 id="pricing-tiers-heading" className="editorial-section__title">
-            เลือกแพ็กเกจ Pro Pass ที่ตรงกับไทม์ไลน์สอบของคุณ
+            เลือกแพ็กเกจที่เหมาะกับภาคเรียนของคุณ
           </h2>
           <Badge variant="emerald" size="md">
             จ่ายครั้งเดียว · ไม่มีต่ออายุอัตโนมัติ
@@ -128,7 +126,7 @@ export function PricingPage() {
                     )}
                     {isCurrentActive ? (
                       <Badge variant="emerald" size="sm">
-                        แพ็กเกจปัจจุบัน ✓
+                        แพ็กเกจปัจจุบัน
                       </Badge>
                     ) : null}
                   </div>
@@ -169,42 +167,15 @@ export function PricingPage() {
             );
           })}
         </div>
-
-        <div className="pricing-roadmap-callout" data-testid="pricing-allpass-roadmap">
-          <div className="pricing-roadmap-callout__head">
-            <Badge variant="amber" size="sm">
-              <Crown size={12} aria-hidden="true" />
-              <span>Early-Bird TCAS All-Pass Roadmap</span>
-            </Badge>
-            <h3 className="pricing-roadmap-callout__title">
-              สมัคร TCAS All-Pass วันนี้ รับสิทธิ์เข้าถึงบทใหม่ A-Level ทั้ง 5 บทฟรีไม่มีบวกเพิ่ม
-            </h3>
-            <p className="pricing-roadmap-callout__desc">
-              เมื่อทีม MathCraft TH ปล่อยบทเรียนโต้ตอบ แล็บ SVG และคลังโจทย์บทใหม่ตามหลักสูตร สสวท. 2560
-              สมาชิก All-Pass จะได้รับสิทธิ์ปลดล็อกอัตโนมัติในราคาเดิมโดยไม่ต้องซื้อคอร์สแยกเหมือนกวดวิชา
-            </p>
-          </div>
-          <div className="pricing-roadmap-pills" aria-label="รายชื่อบทเรียนใหม่ใน TCAS All-Pass">
-            {UPCOMING_ALLPASS_CHAPTERS.map((ch) => (
-              <div key={ch.id} className="pricing-roadmap-pill">
-                <CheckCircle2 size={15} aria-hidden="true" />
-                <div>
-                  <span className="pricing-roadmap-pill__title">{ch.titleTh}</span>
-                  <span className="pricing-roadmap-pill__meta">{ch.strandTh} · ฟรีไม่มีบวกเพิ่ม</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className="editorial-section" aria-labelledby="pricing-roi-heading">
         <div className="editorial-section__header editorial-section__header--stacked">
           <h2 id="pricing-roi-heading" className="editorial-section__title">
-            เทียบความคุ้มค่า: กวดวิชาชั้นนำ (฿4,900/คอร์ส) vs MathCraft TH Pro (฿1,990/ปี)
+            เปรียบเทียบความคุ้มค่า: เรียนพิเศษทั่วไป vs MathCraft ม.4 Pro (฿1,490/ปี)
           </h2>
           <p className="editorial-section__subtitle">
-            ประหยัดค่าเรียนพิเศษให้ครอบครัวได้มากกว่า ฿18,000 ต่อปี พร้อมเครื่องมือฝึกทำโจทย์ที่แม่นยำกว่า
+            ครบทั้ง 6 บท ม.4 เทอม 1 และเทอม 2 พร้อมใช้งานจริงทั้งหมดแล้ววันนี้ในราคาเดียว
           </p>
         </div>
 
@@ -214,9 +185,9 @@ export function PricingPage() {
               <thead>
                 <tr>
                   <th scope="col">หัวข้อเปรียบเทียบ</th>
-                  <th scope="col">กวดวิชาชั้นนำ (฿4,900/คอร์ส)</th>
+                  <th scope="col">เรียนพิเศษแยกบท (฿3,900+/บท)</th>
                   <th scope="col" className="growth-compare-table__pro-col">
-                    MathCraft TH Pro (฿1,990/ปี)
+                    MathCraft ม.4 Pro (฿1,490/ปี)
                   </th>
                 </tr>
               </thead>
@@ -234,19 +205,19 @@ export function PricingPage() {
             </table>
           </div>
 
-          <div className="growth-mobile-compare" aria-label="เปรียบเทียบกวดวิชาชั้นนำกับ MathCraft TH Pro">
+          <div className="growth-mobile-compare" aria-label="เปรียบเทียบเรียนพิเศษทั่วไปกับ MathCraft ม.4 Pro">
             {CRAM_SCHOOL_ROI_ROWS.map((row) => (
               <article key={row.criterionTh} className="growth-mobile-compare__card">
                 <h3 className="growth-mobile-compare__title">{row.criterionTh}</h3>
                 <div className="growth-mobile-compare__grid">
                   <div className="growth-mobile-compare__col growth-mobile-compare__col--other">
-                    <span className="growth-mobile-compare__col-label">กวดวิชาชั้นนำ (฿4,900/คอร์ส)</span>
+                    <span className="growth-mobile-compare__col-label">เรียนพิเศษแยกบท</span>
                     <p className="growth-mobile-compare__col-text">{row.cramSchoolTh}</p>
                   </div>
                   <div className="growth-mobile-compare__col growth-mobile-compare__col--pro">
                     <span className="growth-mobile-compare__col-label growth-mobile-compare__col-label--pro">
                       <Check size={13} strokeWidth={2.5} aria-hidden="true" />
-                      <span>MathCraft TH Pro (฿1,990/ปี)</span>
+                      <span>MathCraft ม.4 Pro</span>
                     </span>
                     <p className="growth-mobile-compare__col-text">{row.mathCraftProTh}</p>
                   </div>
@@ -260,10 +231,10 @@ export function PricingPage() {
       <section className="editorial-section" aria-labelledby="pricing-matrix-heading">
         <div className="editorial-section__header editorial-section__header--stacked">
           <h2 id="pricing-matrix-heading" className="editorial-section__title">
-            เปรียบเทียบสิทธิ์ใช้งาน: ฟรีตลอดชีพ vs Pro Pass
+            เปรียบเทียบสิทธิ์การใช้งาน: ใช้งานฟรี vs สมาชิก ม.4 Pro
           </h2>
           <p className="editorial-section__subtitle">
-            บทเรียนแกนหลักเปิดให้เรียนฟรีตลอดชีพ อัปเกรดเป็น Pro เมื่อพร้อมเร่งสปีดคะแนนและปลดล็อกบทใหม่ทั้งหมด
+            ทดลองเรียนได้ฟรีทุกบท อัปเกรดเมื่อต้องการแผนทบทวนส่วนตัวและชุดจำลองสอบไม่จำกัด
           </p>
         </div>
 
@@ -271,10 +242,10 @@ export function PricingPage() {
           <table className="note-table growth-compare-table">
             <thead>
               <tr>
-                <th scope="col">ฟีเจอร์และเครื่องมือการเรียนรู้</th>
-                <th scope="col">ฟรีตลอดชีพ (฿0)</th>
+                <th scope="col">เครื่องมือการเรียนรู้</th>
+                <th scope="col">ใช้งานฟรี (฿0)</th>
                 <th scope="col" className="growth-compare-table__pro-col">
-                  Pro Pass (เริ่มต้น ฿166/เดือน)
+                  สมาชิก ม.4 Pro (เริ่ม ฿124/ด.)
                 </th>
               </tr>
             </thead>
@@ -292,19 +263,19 @@ export function PricingPage() {
           </table>
         </div>
 
-        <div className="growth-mobile-compare" aria-label="เปรียบเทียบแผนฟรีตลอดชีพกับ Pro Pass">
+        <div className="growth-mobile-compare" aria-label="เปรียบเทียบแผนฟรีกับสมาชิก ม.4 Pro">
           {FREE_VS_PRO_ROWS.map((row) => (
             <article key={row.featureTh} className="growth-mobile-compare__card">
               <h3 className="growth-mobile-compare__title">{row.featureTh}</h3>
               <div className="growth-mobile-compare__grid">
                 <div className="growth-mobile-compare__col growth-mobile-compare__col--other">
-                  <span className="growth-mobile-compare__col-label">ฟรีตลอดชีพ (฿0)</span>
+                  <span className="growth-mobile-compare__col-label">ใช้งานฟรี (฿0)</span>
                   <p className="growth-mobile-compare__col-text">{row.freeTh}</p>
                 </div>
                 <div className="growth-mobile-compare__col growth-mobile-compare__col--pro">
                   <span className="growth-mobile-compare__col-label growth-mobile-compare__col-label--pro">
                     <Check size={13} strokeWidth={2.5} aria-hidden="true" />
-                    <span>Pro Pass (฿166/ด.)</span>
+                    <span>ม.4 Pro</span>
                   </span>
                   <p className="growth-mobile-compare__col-text">{row.proTh}</p>
                 </div>
@@ -317,7 +288,7 @@ export function PricingPage() {
       <section className="editorial-section" aria-labelledby="pricing-guarantee-heading">
         <div className="editorial-section__header">
           <h2 id="pricing-guarantee-heading" className="editorial-section__title">
-            มาตรฐานความโปร่งใสสำหรับผู้ปกครองและนักเรียน
+            ความโปร่งใสสำหรับนักเรียนและผู้ปกครอง
           </h2>
         </div>
 
@@ -328,7 +299,7 @@ export function PricingPage() {
             </div>
             <h3 className="trust-card__title">คืนเงินใน 7 วัน</h3>
             <p className="trust-card__desc">
-              ทดลองเรียนจริงได้เต็มที่ หากนักเรียนรู้สึกไม่ถนัดหรือไม่ตรงสไตล์การเตรียมสอบ ขอคืนเงินเต็มจำนวนได้ภายใน 7 วัน
+              ทดลองเรียนจริงได้เต็มที่ หากรู้สึกไม่ตรงกับสไตล์การเรียน ขอคืนเงินเต็มจำนวนได้ภายใน 7 วัน
             </p>
           </Card>
 
@@ -338,7 +309,7 @@ export function PricingPage() {
             </div>
             <h3 className="trust-card__title">ไม่มีต่ออายุอัตโนมัติ</h3>
             <p className="trust-card__desc">
-              ชำระแบบครั้งเดียวผ่าน PromptPay QR หรือ 7-Eleven สบายใจได้ว่าจะไม่มีการตัดเงินจากบัญชีผู้ปกครองซ้ำโดยไม่รู้ตัว
+              ชำระแบบครั้งเดียวผ่าน PromptPay QR หรือ 7-Eleven ไม่มีการหักเงินซ้ำโดยไม่แจ้งล่วงหน้า
             </p>
           </Card>
 
@@ -348,7 +319,7 @@ export function PricingPage() {
             </div>
             <h3 className="trust-card__title">ใบเสร็จผู้ปกครอง</h3>
             <p className="trust-card__desc">
-              ออกรหัสใบเสร็จอิเล็กทรอนิกส์แสดงยอดเงินบาทและรายละเอียดแพ็กเกจชัดเจนทันทีหลังยืนยันการชำระเงิน
+              แสดงรหัสใบเสร็จอิเล็กทรอนิกส์ ยอดเงินบาท และรายละเอียดแพ็กเกจชัดเจนทันทีหลังยืนยัน
             </p>
           </Card>
         </div>
@@ -357,7 +328,7 @@ export function PricingPage() {
       <section className="editorial-section" aria-labelledby="pricing-faq-heading">
         <div className="editorial-section__header">
           <h2 id="pricing-faq-heading" className="editorial-section__title">
-            คำถามที่พบบ่อย (FAQ สำหรับนักเรียนและผู้ปกครอง)
+            คำถามที่พบบ่อย
           </h2>
         </div>
 
@@ -374,15 +345,15 @@ export function PricingPage() {
       <section className="pricing-bottom-cta" aria-labelledby="pricing-bottom-cta-heading">
         <div className="pricing-bottom-cta__copy">
           <h2 id="pricing-bottom-cta-heading" className="pricing-bottom-cta__title">
-            ยังไม่แน่ใจว่าควรเริ่มติวบทไหนก่อน? ลองวัดระดับ 3 นาที (6 ข้อ) ฟรี
+            ยังไม่แน่ใจว่าควรเริ่มทบทวนบทไหนก่อน? ลองวัดพื้นฐาน ม.4 (3 นาที) ฟรี
           </h2>
           <p className="pricing-bottom-cta__desc">
-            รู้คะแนนคาดการณ์ A-Level รายบทพร้อมแผนเร่งสปีด 14 วันเฉพาะตัวก่อนตัดสินใจอัปเกรด
+            รู้จุดแข็ง-จุดอ่อนครบ 6 บท ม.4 พร้อมแผนทบทวน 14 วันก่อนตัดสินใจสมัครสมาชิก
           </p>
         </div>
         <Link to={ROUTES.DIAGNOSTIC} className="btn btn--primary btn--lg">
           <Compass size={18} aria-hidden="true" />
-          <span>เริ่มวัดระดับ 3 นาทีฟรี</span>
+          <span>เริ่มวัดพื้นฐาน 3 นาทีฟรี</span>
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </section>

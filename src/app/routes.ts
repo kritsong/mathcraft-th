@@ -7,7 +7,7 @@ import type {
   TopicId,
 } from '../types';
 
-/** Frozen HashRouter route patterns (all 12 routes from PROJECT.md §3). */
+/** HashRouter route patterns for MathCraft ม.4. */
 export const ROUTES = {
   HOME: '/',
   NOTES: '/notes',
@@ -45,15 +45,10 @@ export interface NavItem {
   id: NavIconKey;
   group: NavGroupId;
   path: RoutePattern;
-  /** Authentic Thai navigation label (per IPST 2560 / TCAS A-Level conventions). */
   labelTh: string;
-  /** Short Thai page description for M1 route shells, quick search, and ARIA context. */
   descriptionTh: string;
-  /** Exact frozen `data-testid` from PROJECT.md §4. */
   testId: `nav-link-${NavIconKey}`;
-  /** Semantic icon key mapped to Lucide icons inside `SidebarNav.tsx`. */
   icon: NavIconKey;
-  /** True for exact-match routes; false for parent sections with child routes (`/notes`, `/labs`). */
   end?: boolean;
 }
 
@@ -63,19 +58,19 @@ export interface NavGroupMeta {
 }
 
 export const NAV_GROUPS: readonly NavGroupMeta[] = [
-  { id: 'learn', labelTh: 'เรียนรู้และสรุปเนื้อหา' },
-  { id: 'practice', labelTh: 'ฝึกทำโจทย์และจำลองสอบ' },
-  { id: 'review', labelTh: 'ติดตามความก้าวหน้า' },
+  { id: 'learn', labelTh: 'บทเรียน ม.4' },
+  { id: 'practice', labelTh: 'ฝึกโจทย์และสอบ' },
+  { id: 'review', labelTh: 'ทบทวนและสรุปผล' },
 ] as const;
 
-/** All 10 frozen top-level navigation destinations in SaveMyExams study-loop order. */
+/** All 10 top-level navigation destinations focused on ม.4 math learning. */
 export const NAV_ITEMS: readonly NavItem[] = [
   {
     id: 'home',
     group: 'learn',
     path: ROUTES.HOME,
-    labelTh: 'หน้าหลัก',
-    descriptionTh: 'ภาพรวมหลักสูตร A-Level คณิตศาสตร์ประยุกต์ 1 & 2 และทางลัดเข้าสู่บทเรียน',
+    labelTh: 'หน้าหลัก ม.4',
+    descriptionTh: 'แผนผังบทเรียนคณิตศาสตร์ ม.4 ครบทั้งเทอม 1 และเทอม 2',
     testId: 'nav-link-home',
     icon: 'home',
     end: true,
@@ -84,8 +79,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'notes',
     group: 'learn',
     path: ROUTES.NOTES,
-    labelTh: 'สรุปเนื้อหา',
-    descriptionTh: 'ชีทสรุปเนื้อหา สสวท. 2560 พร้อมตัวอย่างโจทย์ทีละขั้นและทริคทำข้อสอบ',
+    labelTh: 'บทเรียนและสรุปเนื้อหา',
+    descriptionTh: 'เรียน ม.4 ทีละขั้นพร้อมภาพเคลื่อนไหวอธิบายที่มาและตัวอย่างโจทย์',
     testId: 'nav-link-notes',
     icon: 'notes',
     end: false,
@@ -94,8 +89,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'labs',
     group: 'learn',
     path: ROUTES.LABS,
-    labelTh: 'ห้องทดลองโต้ตอบ',
-    descriptionTh: 'ห้องทดลองคณิตศาสตร์ SVG โต้ตอบได้ทั้ง 6 บท ปรับค่าและดูกราฟแบบเรียลไทม์',
+    labelTh: 'ห้องทดลองกราฟและแผนภาพ',
+    descriptionTh: 'ทดลองปรับค่าและลากกราฟ ม.4 ครบทั้ง 6 บทแบบเรียลไทม์',
     testId: 'nav-link-labs',
     icon: 'labs',
     end: false,
@@ -104,8 +99,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'formulas',
     group: 'learn',
     path: ROUTES.FORMULAS,
-    labelTh: 'คลังสูตร A-Level',
-    descriptionTh: 'รวมสูตรสำคัญและบทนิยาม สสวท. 2560 พร้อมสูตรที่ปักหมุดและโหมดพิมพ์',
+    labelTh: 'รวมสูตร ม.4',
+    descriptionTh: 'สรุปสูตรและบทนิยามสำคัญ ม.4 สสวท. 2560 พร้อมปักหมุดและพิมพ์อ่านก่อนสอบ',
     testId: 'nav-link-formulas',
     icon: 'formulas',
     end: true,
@@ -114,8 +109,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'practice',
     group: 'practice',
     path: ROUTES.PRACTICE,
-    labelTh: 'คลังโจทย์แยกบท',
-    descriptionTh: 'ฝึกทำโจทย์ปรนัย 5 ตัวเลือกและระบายตัวเลข OMR พร้อมคำใบ้และเฉลยละเอียด',
+    labelTh: 'ฝึกทำโจทย์แยกบท',
+    descriptionTh: 'คลังโจทย์ ม.4 ปรนัยและเติมคำตอบ พร้อมคำใบ้และเฉลยละเอียดทีละขั้น',
     testId: 'nav-link-practice',
     icon: 'practice',
     end: true,
@@ -124,8 +119,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'target-test',
     group: 'practice',
     path: ROUTES.TARGET_TEST,
-    labelTh: 'สร้างชุดฝึกเฉพาะจุด',
-    descriptionTh: 'จัดชุดแบบฝึกหัดเลือกบทเรียน ระดับความยาก และจำนวนข้อด้วยตนเอง',
+    labelTh: 'จัดชุดฝึกเฉพาะบท',
+    descriptionTh: 'เลือกบท ม.4 ระดับความยาก และจำนวนข้อที่ต้องการฝึกด้วยตนเอง',
     testId: 'nav-link-target-test',
     icon: 'target-test',
     end: true,
@@ -134,8 +129,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'mock',
     group: 'practice',
     path: ROUTES.MOCK,
-    labelTh: 'จำลองสอบเสมือนจริง',
-    descriptionTh: 'จำลองสอบ A-Level คณิต 1 / คณิต 2 จับเวลาจริงพร้อมวิเคราะห์ผลคะแนนรายบท',
+    labelTh: 'จำลองสอบ ม.4',
+    descriptionTh: 'ซ้อมสอบกลางภาค ปลายภาค และรวมบท ม.4 จับเวลาจริงพร้อมวิเคราะห์จุดอ่อน',
     testId: 'nav-link-mock',
     icon: 'mock',
     end: true,
@@ -145,7 +140,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     group: 'practice',
     path: ROUTES.FLASHCARDS,
     labelTh: 'แฟลชการ์ดจำสูตร',
-    descriptionTh: 'ทบทวนสูตรและสมบัติสำคัญแบบพลิกการ์ด Active Recall แยกตามระดับความแม่นยำ',
+    descriptionTh: 'ทบทวนนิยาม สมบัติ และสูตร ม.4 ด้วยการพลิกการ์ดทวนความจำ',
     testId: 'nav-link-flashcards',
     icon: 'flashcards',
     end: true,
@@ -154,8 +149,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'mistakes',
     group: 'review',
     path: ROUTES.MISTAKES,
-    labelTh: 'คลังข้อผิดพลาด',
-    descriptionTh: 'รวมข้อสอบที่เคยทำผิดเพื่อฝึกซ้ำและปิดจุดอ่อนจนทำได้แม่นยำ',
+    labelTh: 'ข้อที่เคยทำผิด',
+    descriptionTh: 'รวมโจทย์ที่เคยพลาดเพื่อกลับมาฝึกซ้ำจนทำได้คล่อง',
     testId: 'nav-link-mistakes',
     icon: 'mistakes',
     end: true,
@@ -164,8 +159,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     id: 'progress',
     group: 'review',
     path: ROUTES.PROGRESS,
-    labelTh: 'จุดแข็ง-จุดอ่อน',
-    descriptionTh: 'วิเคราะห์ความพร้อมรายบทด้วยสัญญาณไฟจราจร บุ๊กมาร์ก และสำรองข้อมูล JSON',
+    labelTh: 'สรุปความก้าวหน้า',
+    descriptionTh: 'ดูจุดแข็ง-จุดอ่อนครบ 6 บท ม.4 บุ๊กมาร์ก และสำรองข้อมูลการเรียน',
     testId: 'nav-link-progress',
     icon: 'progress',
     end: true,
@@ -278,45 +273,45 @@ export interface RouteMeta {
   breadcrumbs: BreadcrumbItem[];
 }
 
-const APP_BRAND_TITLE = 'MathCraft TH';
+const APP_BRAND_TITLE = 'MathCraft ม.4';
 
 const TOPIC_LABELS_TH: Record<TopicId, string> = {
   sets: 'เซต',
-  'functions-quadratic': 'ความสัมพันธ์และฟังก์ชันกำลังสอง',
-  trig: 'ฟังก์ชันตรีโกณมิติ',
+  logic: 'ตรรกศาสตร์',
+  'real-numbers': 'จำนวนจริง',
+  'functions-quadratic': 'ความสัมพันธ์และฟังก์ชัน',
+  'exp-log': 'เอกซ์โพเนนเชียลและลอการิทึม',
   conics: 'เรขาคณิตวิเคราะห์และภาคตัดกรวย',
-  statistics: 'สถิติและการแจกแจงปกติมาตรฐาน',
-  calculus: 'แคลคูลัสเบื้องต้น',
 };
 
 const LAB_LABELS_TH: Record<LabId, string> = {
   'lab-sets': 'แล็บแผนภาพเวนน์และเซต',
+  'lab-logic': 'แล็บตารางค่าความจริงและตรรกศาสตร์',
+  'lab-real-numbers': 'แล็บเส้นจำนวนอสมการและค่าสัมบูรณ์',
   'lab-quadratic': 'แล็บพาราโบลาและฟังก์ชันกำลังสอง',
-  'lab-trig': 'แล็บวงกลมหนึ่งหน่วยและกราฟตรีโกณ',
-  'lab-conics': 'แล็บภาคตัดกรวยและเรขาคณิตวิเคราะห์',
-  'lab-stats': 'แล็บสถิติ แผนภาพกล่อง และโค้งปกติ Z',
-  'lab-calculus': 'แล็บอนุพันธ์และอินทิกรัลจำกัดเขต',
+  'lab-exp-log': 'แล็บกราฟเอกซ์โพเนนเชียลและลอการิทึม',
+  'lab-conics': 'แล็บเรขาคณิตวิเคราะห์และภาคตัดกรวย',
 };
 
 const SUBTOPIC_LABELS_TH: Record<string, string> = {
   'sets-operations': 'สับเซต พาวเวอร์เซต และการดำเนินการของเซต',
   'sets-venn-demorgan': 'แผนภาพเวนน์ กฎเดอมอร์แกน และผลต่างสมมาตร',
   'sets-cardinality-problems': 'หลักการรวมเข้า-ตัดออก และโจทย์จำนวนสมาชิก',
+  'logic-propositions-tables': 'ประพจน์ ตัวเชื่อม และตารางค่าความจริง',
+  'logic-equivalence-tautology': 'ประพจน์ที่สมมูลกัน นิเสธ และสัจนิรันดร์',
+  'logic-quantifiers': 'ประโยคเปิด ตัวบ่งปริมาณ และนิเสธตัวบ่งปริมาณ',
+  'real-polynomial-factoring': 'ระบบจำนวนจริง ทฤษฎีบทเศษเหลือ และหารสังเคราะห์',
+  'real-inequalities-sign-chart': 'การแก้อสมการพหุนามและเศษส่วนด้วยเส้นจำนวน',
+  'real-absolute-value': 'ค่าสัมบูรณ์ สมการ และอสมการค่าสัมบูรณ์',
   'quadratic-vertex-form': 'รูปมาตรฐาน รูปจุดยอด และกำลังสองสมบูรณ์',
-  'quadratic-discriminant-roots': 'ดิสคริมิแนนต์ รากของสมการ และเวียต',
-  'quadratic-domain-range-apps': 'โดเมน เรนจ์ และโจทย์ค่าสูงสุด-ต่ำสุด',
-  'unit-circle-trig': 'วงกลมหนึ่งหน่วย มุมเรเดียน และกฎ ASTC',
-  'trig-identities-equations': 'เอกลักษณ์ผลบวก-ผลต่าง มุมสองเท่า และสมการตรีโกณ',
-  'trig-graphs-sine-cosine-laws': 'กราฟคลื่นตรีโกณ และกฎของไซน์-โคไซน์',
+  'quadratic-discriminant-roots': 'ดิสคริมิแนนต์ รากของสมการ และผลบวก-ผลคูณราก',
+  'quadratic-domain-range-apps': 'โดเมน เรนจ์ อินเวอร์ส และโจทย์ค่าสูงสุด-ต่ำสุด',
+  'exp-powers-graphs': 'เลขยกกำลังและกราฟฟังก์ชันเอกซ์โพเนนเชียล',
+  'log-properties-graphs': 'ฟังก์ชันลอการิทึม สมบัติลอก และกราฟสะท้อนแกน y = x',
+  'exp-log-equations-inequalities': 'สมการและอสมการเอกซ์โพเนนเชียล-ลอการิทึม',
   'analytic-line-circle': 'เรขาคณิตวิเคราะห์ ระยะห่างจุด-เส้นตรง และวงกลม',
   'ellipse-hyperbola': 'วงรี (Ellipse) และไฮเพอร์โบลา (Hyperbola)',
   'conic-parabola-focal': 'พาราโบลา (4c) โฟกัส และไดเรกตริกซ์',
-  'stats-central-spread': 'ค่ากลางและการกระจาย (σ เทียบ s)',
-  'stats-quartiles-boxplot-outliers': 'ควอร์ไทล์ แผนภาพกล่อง และค่านอกเกณฑ์ (1.5·IQR)',
-  'normal-distribution-z': 'ค่ามาตรฐาน Z และการแจกแจงปกติมาตรฐาน',
-  'calculus-limits-continuity': 'ลิมิต รูปแบบไม่กำหนด 0/0 และความต่อเนื่อง',
-  'derivatives-tangent': 'อนุพันธ์ เส้นสัมผัส ความชัน และค่าสุดขีดสัมพัทธ์',
-  'definite-integrals-area': 'ปริพันธ์จำกัดเขต ทฤษฎีบทหลักมูล และพื้นที่ปิดล้อม',
 };
 
 function decodeSegment(segment: string): string {
@@ -333,30 +328,30 @@ export function getRouteMeta(pathname: string): RouteMeta {
 
   if (normalized === ROUTES.HOME) {
     return {
-      titleTh: 'หน้าหลัก',
-      documentTitle: `${APP_BRAND_TITLE} — สรุปเนื้อหา แล็บโต้ตอบ และคลังโจทย์คณิตศาสตร์ A-Level`,
-      breadcrumbs: [{ labelTh: 'หน้าหลัก' }],
+      titleTh: 'หน้าหลัก ม.4',
+      documentTitle: `${APP_BRAND_TITLE} — เรียนคณิตศาสตร์ ม.4 แบบเห็นภาพและลงมือทำ`,
+      breadcrumbs: [{ labelTh: 'หน้าหลัก ม.4' }],
     };
   }
 
   if (normalized === ROUTES.PRICING) {
     return {
-      titleTh: 'แพ็กเกจ Pro Pass',
-      documentTitle: `แพ็กเกจ Pro Pass | ${APP_BRAND_TITLE}`,
+      titleTh: 'แพ็กเกจสมาชิก ม.4',
+      documentTitle: `แพ็กเกจสมาชิก ม.4 | ${APP_BRAND_TITLE}`,
       breadcrumbs: [
-        { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
-        { labelTh: 'แพ็กเกจ Pro Pass' },
+        { labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME },
+        { labelTh: 'แพ็กเกจสมาชิก ม.4' },
       ],
     };
   }
 
   if (normalized === ROUTES.DIAGNOSTIC) {
     return {
-      titleTh: 'วัดระดับ 3 นาที (6 ข้อ)',
-      documentTitle: `วัดระดับ 3 นาที (6 ข้อ) | ${APP_BRAND_TITLE}`,
+      titleTh: 'วัดพื้นฐาน ม.4 (3 นาที)',
+      documentTitle: `วัดพื้นฐาน ม.4 (3 นาที) | ${APP_BRAND_TITLE}`,
       breadcrumbs: [
-        { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
-        { labelTh: 'วัดระดับ 3 นาที (6 ข้อ)' },
+        { labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME },
+        { labelTh: 'วัดพื้นฐาน ม.4 (3 นาที)' },
       ],
     };
   }
@@ -366,7 +361,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
     return {
       titleTh: staticNav.labelTh,
       documentTitle: `${staticNav.labelTh} | ${APP_BRAND_TITLE}`,
-      breadcrumbs: [{ labelTh: 'หน้าหลัก', to: ROUTES.HOME }, { labelTh: staticNav.labelTh }],
+      breadcrumbs: [{ labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME }, { labelTh: staticNav.labelTh }],
     };
   }
 
@@ -386,8 +381,8 @@ export function getRouteMeta(pathname: string): RouteMeta {
       titleTh: `${topicLabel} — ${subtopicLabel}`,
       documentTitle: `${subtopicLabel} | ${topicLabel} | ${APP_BRAND_TITLE}`,
       breadcrumbs: [
-        { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
-        { labelTh: 'สรุปเนื้อหา', to: ROUTES.NOTES },
+        { labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME },
+        { labelTh: 'บทเรียน ม.4', to: ROUTES.NOTES },
         { labelTh: topicLabel },
         { labelTh: subtopicLabel },
       ],
@@ -402,10 +397,10 @@ export function getRouteMeta(pathname: string): RouteMeta {
 
     return {
       titleTh: labLabel,
-      documentTitle: `${labLabel} | ห้องทดลองโต้ตอบ | ${APP_BRAND_TITLE}`,
+      documentTitle: `${labLabel} | ห้องทดลองกราฟ | ${APP_BRAND_TITLE}`,
       breadcrumbs: [
-        { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
-        { labelTh: 'ห้องทดลองโต้ตอบ', to: ROUTES.LABS },
+        { labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME },
+        { labelTh: 'ห้องทดลองกราฟ', to: ROUTES.LABS },
         { labelTh: labLabel },
       ],
     };
@@ -415,7 +410,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
     titleTh: 'ไม่พบหน้าที่ต้องการ',
     documentTitle: `ไม่พบหน้าที่ต้องการ | ${APP_BRAND_TITLE}`,
     breadcrumbs: [
-      { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
+      { labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME },
       { labelTh: 'ไม่พบหน้าที่ต้องการ' },
     ],
   };

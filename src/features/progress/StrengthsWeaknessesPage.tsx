@@ -245,7 +245,7 @@ export function StrengthsWeaknessesPage() {
         {store.mockExamHistory.length === 0 ? (
           <Card variant="surface" padding="md">
             <p className="mcq-option__distractor" style={{ margin: 0 }}>
-              ยังไม่มีประวัติการจำลองสอบ — ลองทำชุด Mini-Mock 10 ข้อ (30 นาที) หรือชุดเต็ม A-Level คณิต 1 เพื่อประเมินคะแนนเทียบค่าเฉลี่ยประเทศ
+              ยังไม่มีประวัติการจำลองสอบ — ลองทำชุดจำลองสอบ ม.4 เทอม 1, เทอม 2 หรือรวมทั้งปี เพื่อดูความพร้อมรายบทได้เลย
             </p>
           </Card>
         ) : (

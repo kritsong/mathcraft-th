@@ -1,66 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CalculusLab, SetsVennLab } from '../../../src/features/interactives';
+import { LogicLab, SetsVennLab } from '../../../src/features/interactives';
 
-describe('Lab 3 — CalculusLab (lab-calculus)', () => {
-  it('verifies Derivative mode (secant convergence, h=0 safe) and Integral mode (Riemann + geometric area) with strict count===1', async () => {
-    const user = userEvent.setup();
-    const { container } = render(<CalculusLab />);
-
-    expect(screen.getByTestId('lab-calculus')).toHaveAttribute('data-lab-ready', 'true');
-    // Shared fn-select mounted ONCE above Tabs
-    expect(screen.getAllByTestId('lab-calculus-fn-select')).toHaveLength(1);
-    expect(screen.getAllByTestId('lab-calculus-output-error')).toHaveLength(1);
-
-    // Default cubic-tangent: f(x)=x^3-3x, x0=2, h=0.5 -> f'(2)=9, m_sec=12.25, tangent y = 9x - 16
-    expect(screen.getByTestId('lab-calculus-output-slope-exact')).toHaveTextContent('9');
-    expect(screen.getByTestId('lab-calculus-output-slope-secant')).toHaveTextContent('12.25');
-    expect(screen.getByTestId('lab-calculus-output-tangent-eq')).toHaveTextContent('y = 9x - 16');
-    expect(screen.getByTestId('lab-calculus-output-error')).toHaveTextContent('3.25');
-
-    // Step h = 0.01 via slider (verifies step="0.01")
-    fireEvent.change(screen.getByTestId('lab-calculus-h-slider'), { target: { value: '0.01' } });
-    expect(screen.getByTestId('lab-calculus-output-slope-secant')).toHaveTextContent('9.0601');
-
-    // h = 0 guard (zero NaN!)
-    fireEvent.change(screen.getByTestId('lab-calculus-h-slider'), { target: { value: '0' } });
-    expect(screen.getByTestId('lab-calculus-output-slope-secant')).toHaveTextContent('h = 0');
-    expect(screen.getByTestId('lab-calculus-output-error')).toHaveTextContent('0');
-
-    // Switch to Integral tab via quad-integral preset -> quadratic on [0, 3], n=4, midpoint
-    await user.click(screen.getByTestId('lab-calculus-preset-quad-integral'));
-    expect(screen.getAllByTestId('lab-calculus-fn-select')).toHaveLength(1);
-    expect(screen.getAllByTestId('lab-calculus-output-error')).toHaveLength(1);
-    expect(screen.getByTestId('lab-calculus-output-exact-integral')).toHaveTextContent('9');
-    expect(screen.getByTestId('lab-calculus-output-geometric-area')).toHaveTextContent('9');
-    expect(screen.getByTestId('lab-calculus-output-riemann')).toHaveTextContent('8.859375');
-
-    // Switch rule to Left Riemann -> 5.90625
-    await user.selectOptions(screen.getByTestId('lab-calculus-rule-select'), 'left');
-    expect(screen.getByTestId('lab-calculus-output-riemann')).toHaveTextContent('5.90625');
-
-    // Increase n to 50 -> error decreases monotonically
-    fireEvent.change(screen.getByTestId('lab-calculus-n-slider'), { target: { value: '50' } });
-    expect(screen.getByTestId('lab-calculus-output-riemann')).toHaveTextContent('8.7318');
-
-    // Sign-changing signed-area preset: cubic on [-1, 2] -> signed -0.75 vs geometric 3.75
-    await user.click(screen.getByTestId('lab-calculus-preset-signed-area'));
-    expect(screen.getByTestId('lab-calculus-output-exact-integral')).toHaveTextContent('-0.75');
-    expect(screen.getByTestId('lab-calculus-output-geometric-area')).toHaveTextContent('3.75');
-
-    // Reversed bounds a > b -> negative integral & zero NaN
-    fireEvent.change(screen.getByTestId('lab-calculus-a-slider'), { target: { value: '2' } });
-    fireEvent.change(screen.getByTestId('lab-calculus-b-slider'), { target: { value: '0' } });
-    expect(screen.getByTestId('lab-calculus-output-exact-integral')).toHaveTextContent('2');
-
-    expect(container.querySelectorAll('.katex-error')).toHaveLength(0);
-    expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
-  });
-});
-
-describe('Lab 4 — SetsVennLab (lab-sets)', () => {
-  it('evaluates De Morgan equivalence, clickable/keyboard SVG regions, TCAS68 Q29, and Thai syntax errors', async () => {
+describe('M.4 Term 1 Lab — SetsVennLab (lab-sets)', () => {
+  it('evaluates De Morgan equivalence, clickable/keyboard SVG regions, 3-set inclusion-exclusion preset, and Thai syntax errors', async () => {
     const user = userEvent.setup();
     const { container } = render(<SetsVennLab />);
 
@@ -92,7 +36,7 @@ describe('Lab 4 — SetsVennLab (lab-sets)', () => {
     expect(screen.queryByTestId('lab-sets-error')).not.toBeInTheDocument();
     expect(screen.getByTestId('lab-sets-output-bitmask')).toHaveTextContent('0x03');
 
-    // TCAS68 Q29 preset: 3-set mode, A - (B ∪ C) -> cardinality 2, 8 atomic regions
+    // 3-set preset: A - (B ∪ C) -> cardinality 2, 8 atomic regions
     await user.click(screen.getByTestId('lab-sets-preset-tcas68-q29'));
     for (const bits of ['000', '001', '010', '011', '100', '101', '110', '111']) {
       expect(screen.getAllByTestId(`lab-sets-region-${bits}`)).toHaveLength(1);
@@ -111,39 +55,15 @@ describe('Lab 4 — SetsVennLab (lab-sets)', () => {
     expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
   });
 
-  it('enforces valid HTML5 <dl>, interactive SVG role="group", slider ARIA, End key, and unoccluded outer Venn rect (00 / 000)', async () => {
+  it('enforces valid HTML5 <dl>, interactive SVG role="group", and unoccluded outer Venn rect (00 / 000) across SetsVennLab and LogicLab', async () => {
     const user = userEvent.setup();
 
-    // CalculusLab: both Derivative and Integral tabs
-    const { container: calcContainer } = render(<CalculusLab />);
-    expect(calcContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
-    expect(calcContainer.querySelector('svg.lab-svg')).toHaveAttribute('role', 'group');
-
-    const assertSlidersValid = (root: HTMLElement) => {
-      const sliders = root.querySelectorAll<HTMLElement>('input[type="range"], [role="slider"]');
-      expect(sliders.length).toBeGreaterThan(0);
-      sliders.forEach((el) => {
-        const min = Number(el.getAttribute('aria-valuemin'));
-        const max = Number(el.getAttribute('aria-valuemax'));
-        const now = Number(el.getAttribute('aria-valuenow'));
-        const text = el.getAttribute('aria-valuetext') ?? '';
-        expect(Number.isFinite(min) && Number.isFinite(max) && Number.isFinite(now)).toBe(true);
-        expect(now).toBeGreaterThanOrEqual(min);
-        expect(now).toBeLessThanOrEqual(max);
-        expect(text.trim().length).toBeGreaterThan(0);
-      });
-    };
-    assertSlidersValid(calcContainer);
-
-    // End key on x0 handle jumps to x0 = 3 -> f'(3) = 3(9) - 3 = 24
-    fireEvent.keyDown(screen.getByTestId('lab-calculus-x0-handle'), { key: 'End' });
-    expect(screen.getByTestId('lab-calculus-output-slope-exact')).toHaveTextContent('24');
-
-    // Integral tab: valid <dl>, non-interactive SVG keeps role="img", all 3 sliders have ARIA
-    await user.click(screen.getByTestId('lab-calculus-tab-integral'));
-    expect(calcContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
-    expect(calcContainer.querySelector('svg.lab-svg')).toHaveAttribute('role', 'img');
-    assertSlidersValid(calcContainer);
+    // LogicLab: valid HTML5 <dl>, interactive SVG role="group", zero KaTeX error
+    const { container: logicContainer, unmount: unmountLogic } = render(<LogicLab />);
+    expect(logicContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
+    expect(logicContainer.querySelector('svg.lab-svg')).toHaveAttribute('role', 'group');
+    expect(logicContainer.querySelectorAll('.katex-error')).toHaveLength(0);
+    unmountLogic();
 
     // SetsVennLab: interactive SVG role="group", valid <dl>, outer 00 & 000 are dedicated unoccluded <rect>s
     const { container: setsContainer } = render(<SetsVennLab />);

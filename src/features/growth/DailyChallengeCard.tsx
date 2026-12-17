@@ -163,10 +163,10 @@ export function DailyChallengeCard({ dateKeyOverride }: DailyChallengeCardProps)
       <div className="daily-challenge__header">
         <div>
           <p className="daily-challenge__eyebrow">
-            Daily A-Level Challenge · ฝึกวันละ 1 ข้อ สะสมสตรีคและรับ +{DAILY_CHALLENGE_XP_REWARD} XP
+            โจทย์อุ่นเครื่อง ม.4 ประจำวัน · ฝึกวันละ 1 ข้อ (+{DAILY_CHALLENGE_XP_REWARD} XP)
           </p>
           <h2 id="daily-challenge-heading" className="daily-challenge__title">
-            โจทย์เด็ดประจำวัน
+            โจทย์เด็ด ม.4 ประจำวัน
           </h2>
         </div>
 
@@ -257,7 +257,7 @@ export function DailyChallengeCard({ dateKeyOverride }: DailyChallengeCardProps)
               {Math.max(1, streakDays)} วันติด)
             </strong>
             <p className="daily-challenge__victory-sub">
-              กลับมาทำข้อใหม่พรุ่งนี้เพื่อรักษาไฟสตรีคและอัปเลเวลความพร้อม TCAS ต่อเนื่อง
+              กลับมาทำข้อใหม่พรุ่งนี้เพื่อรักษาไฟสตรีคและอัปเลเวลความพร้อม ม.4 ต่อเนื่อง
             </p>
           </div>
         </div>

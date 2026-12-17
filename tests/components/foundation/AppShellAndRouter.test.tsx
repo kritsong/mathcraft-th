@@ -263,7 +263,7 @@ describe('AppShell, Navigation & Frozen Routes', () => {
     const input = screen.getByTestId('global-search-input');
     expect(input).toBeInTheDocument();
 
-    await user.type(input, 'แคลคูลัส');
+    await user.type(input, 'ตรรกศาสตร์');
     const results = screen.getByTestId('global-search-results');
     const resultButtons = within(results).getAllByRole('button');
     expect(resultButtons.length).toBeGreaterThan(0);
@@ -334,7 +334,7 @@ describe('AppShell, Navigation & Frozen Routes', () => {
         expect(screen.getByTestId('page-heading').tagName).toBe('H1');
         expect(screen.getByTestId('breadcrumbs')).toBeInTheDocument();
         expect(container.querySelector('.katex-error')).toBeNull();
-        expect(document.title).toContain('MathCraft TH');
+        expect(document.title).toContain('MathCraft ม.4');
 
         // Verify strictly sequential heading outline (zero skipped levels like H1 -> H3)
         const headingLevels = Array.from(container.querySelectorAll('h1, h2, h3, h4, h5, h6')).map(
@@ -422,12 +422,12 @@ describe('AppShell, Navigation & Frozen Routes', () => {
     expect(buildLabPath('lab-quadratic')).toBe('/labs/lab-quadratic');
     expect(buildLabPath('lab-quadratic', 'two real')).toBe('/labs/lab-quadratic?preset=two+real');
     expect(buildPracticePath()).toBe('/practice');
-    expect(buildPracticePath({ topic: 'calculus', difficulty: 'hard', status: undefined })).toBe(
-      '/practice?topic=calculus&difficulty=hard',
+    expect(buildPracticePath({ topic: 'real-numbers', difficulty: 'hard', status: undefined })).toBe(
+      '/practice?topic=real-numbers&difficulty=hard',
     );
     expect(buildTargetTestPath({ mode: 'weak' })).toBe('/target-test?mode=weak');
-    expect(buildFlashcardsPath({ topic: 'trig', rating: 'review' })).toBe(
-      '/flashcards?topic=trig&rating=review',
+    expect(buildFlashcardsPath({ topic: 'exp-log', rating: 'review' })).toBe(
+      '/flashcards?topic=exp-log&rating=review',
     );
     expect(buildFormulasPath({ tab: 'pinned' })).toBe('/formulas?tab=pinned');
     expect(buildProgressPath({ tab: 'backup' })).toBe('/progress?tab=backup');
@@ -450,15 +450,15 @@ describe('AppShell, Navigation & Frozen Routes', () => {
   it('returns 404 metadata from getRouteMeta for extra-segment /labs and /notes URLs matching NotFoundPage', () => {
     const extraLabMeta = getRouteMeta('/labs/lab-sets/extra-invalid');
     expect(extraLabMeta.titleTh).toBe('ไม่พบหน้าที่ต้องการ');
-    expect(extraLabMeta.documentTitle).toBe('ไม่พบหน้าที่ต้องการ | MathCraft TH');
+    expect(extraLabMeta.documentTitle).toBe('ไม่พบหน้าที่ต้องการ | MathCraft ม.4');
     expect(extraLabMeta.breadcrumbs).toEqual([
-      { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
+      { labelTh: 'หน้าหลัก ม.4', to: ROUTES.HOME },
       { labelTh: 'ไม่พบหน้าที่ต้องการ' },
     ]);
 
     const extraNoteMeta = getRouteMeta('/notes/sets/sets-operations/extra-invalid');
     expect(extraNoteMeta.titleTh).toBe('ไม่พบหน้าที่ต้องการ');
-    expect(extraNoteMeta.documentTitle).toBe('ไม่พบหน้าที่ต้องการ | MathCraft TH');
+    expect(extraNoteMeta.documentTitle).toBe('ไม่พบหน้าที่ต้องการ | MathCraft ม.4');
 
     render(
       <MemoryRouter initialEntries={['/labs/lab-sets/extra-invalid']}>
@@ -466,7 +466,7 @@ describe('AppShell, Navigation & Frozen Routes', () => {
       </MemoryRouter>,
     );
     expect(screen.getByTestId('route-not-found')).toBeInTheDocument();
-    expect(document.title).toBe('ไม่พบหน้าที่ต้องการ | MathCraft TH');
+    expect(document.title).toBe('ไม่พบหน้าที่ต้องการ | MathCraft ม.4');
   });
 
   it('does not stack Quick-Jump Search on Ctrl+K when an unrelated modal dialog is already open', async () => {

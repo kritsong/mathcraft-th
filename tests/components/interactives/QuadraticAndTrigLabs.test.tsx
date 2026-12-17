@@ -1,10 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { QuadraticLab, TrigLab } from '../../../src/features/interactives';
-import { TRIG_SPECIAL_ANGLES } from '../../../src/features/interactives/labs/labMath';
+import { ExpLogLab, QuadraticLab } from '../../../src/features/interactives';
 
-describe('Lab 1 — QuadraticLab (lab-quadratic)', () => {
+describe('M.4 Term 2 Lab — QuadraticLab (lab-quadratic)', () => {
   it('renders default two-roots preset with unique frozen testids and clean KaTeX', () => {
     const { container } = render(<QuadraticLab />);
 
@@ -95,61 +94,9 @@ describe('Lab 1 — QuadraticLab (lab-quadratic)', () => {
     expect(screen.getByTestId('lab-quadratic-output-vertex').textContent).not.toBe('(0, 0)');
     expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
   });
-});
-
-describe('Lab 2 — TrigLab (lab-trig)', () => {
-  it('renders all 17 special angles, default 30° readouts, and handles 90° tan undefined cleanly', async () => {
+  it('enforces valid HTML5 <dl> structure, role="group" on interactive SVGs, End key, and clamped ARIA slider bounds across QuadraticLab and ExpLogLab', async () => {
     const user = userEvent.setup();
-    const { container } = render(<TrigLab />);
-
-    expect(screen.getByTestId('lab-trig')).toHaveAttribute('data-lab-ready', 'true');
-    for (const deg of TRIG_SPECIAL_ANGLES) {
-      expect(screen.getAllByTestId(`lab-trig-special-${deg}`)).toHaveLength(1);
-    }
-
-    expect(screen.getByTestId('lab-trig-output-deg')).toHaveTextContent('30°');
-    expect(screen.getByTestId('lab-trig-output-rad')).toHaveTextContent('π/6');
-    expect(screen.getByTestId('lab-trig-output-sin')).toHaveTextContent('0.5000 (1/2)');
-    expect(screen.getByTestId('lab-trig-output-cos')).toHaveTextContent('0.8660 (√3/2)');
-    expect(screen.getByTestId('lab-trig-output-quadrant')).toHaveTextContent('Q1');
-
-    // Click 90° asymptote preset
-    await user.click(screen.getByTestId('lab-trig-preset-asymptote-90'));
-    expect(screen.getByTestId('lab-trig-output-deg')).toHaveTextContent('90°');
-    expect(screen.getByTestId('lab-trig-output-sin')).toHaveTextContent('1.0000');
-    expect(screen.getByTestId('lab-trig-output-cos')).toHaveTextContent('0.0000');
-    expect(screen.getByTestId('lab-trig-output-tan')).toHaveTextContent('ไม่นิยาม');
-    // Disjoint tan branches and vertical asymptotes mounted
-    expect(screen.getByTestId('lab-trig-asymptote-90')).toBeInTheDocument();
-    expect(screen.getByTestId('lab-trig-tan-branch-0')).toBeInTheDocument();
-
-    // Click 180° special button -> zero signed-zero
-    await user.click(screen.getByTestId('lab-trig-special-180'));
-    expect(screen.getByTestId('lab-trig-output-sin')).toHaveTextContent('0.0000');
-    expect(screen.getByTestId('lab-trig-output-sin').textContent).not.toContain('-0');
-    expect(screen.getByTestId('lab-trig-output-cos')).toHaveTextContent('-1.0000');
-    expect(screen.getByTestId('lab-trig-output-tan')).toHaveTextContent('0.0000');
-
-    // Toggles work cleanly
-    await user.click(screen.getByTestId('lab-trig-unit-toggle'));
-    expect(screen.getByTestId('lab-trig-unit-toggle')).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByTestId('lab-trig-snap-toggle'));
-    expect(screen.getByTestId('lab-trig-snap-toggle')).toHaveAttribute('aria-pressed', 'false');
-
-    // Keyboard nudging on unit circle handle
-    const pointHandle = screen.getByTestId('lab-trig-point-handle');
-    fireEvent.keyDown(pointHandle, { key: 'Home' });
-    expect(screen.getByTestId('lab-trig-output-deg')).toHaveTextContent('0°');
-    fireEvent.keyDown(pointHandle, { key: 'PageUp' });
-    expect(screen.getByTestId('lab-trig-output-deg')).toHaveTextContent('15°');
-
-    expect(container.querySelectorAll('.katex-error')).toHaveLength(0);
-    expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
-  });
-
-  it('enforces valid HTML5 <dl> structure, role="group" on interactive SVGs, End key, and clamped ARIA slider bounds', async () => {
-    const user = userEvent.setup();
-    const { container: quadContainer } = render(<QuadraticLab />);
+    const { container: quadContainer, unmount: unmountQuad } = render(<QuadraticLab />);
 
     // Valid HTML5 <dl> > <div> children (only <dt> and <dd>)
     expect(quadContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
@@ -194,14 +141,12 @@ describe('Lab 2 — TrigLab (lab-trig)', () => {
     fireEvent.change(screen.getByTestId('lab-quadratic-slider-c'), { target: { value: '10' } });
     await user.click(screen.getByTestId('lab-quadratic-mode-vertex'));
     assertSlidersValid(quadContainer);
+    unmountQuad();
 
-    // TrigLab: interactive unit circle SVG uses role="group", non-interactive wave SVG keeps role="img", valid <dl>
-    const { container: trigContainer } = render(<TrigLab />);
-    expect(trigContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
-    const trigSvgs = trigContainer.querySelectorAll('svg.lab-svg');
-    expect(trigSvgs).toHaveLength(2);
-    expect(trigSvgs[0]).toHaveAttribute('role', 'group');
-    expect(trigSvgs[1]).toHaveAttribute('role', 'img');
-    assertSlidersValid(trigContainer);
+    // ExpLogLab: interactive 1:1 reflection SVG uses role="group", valid <dl>, and bounded ARIA sliders
+    const { container: expContainer } = render(<ExpLogLab />);
+    expect(expContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
+    expect(expContainer.querySelector('svg.lab-svg')).toHaveAttribute('role', 'group');
+    assertSlidersValid(expContainer);
   });
 });

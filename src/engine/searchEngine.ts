@@ -23,30 +23,35 @@ const ASCII_PHRASE_SEP_RE = /[\s-]/;
  * Survey 1 §4, §7.2 and IPST 2560 / TCAS A-Level terminology.
  */
 export const BILINGUAL_SYNONYM_GROUPS: readonly (readonly string[])[] = [
-  // Calculus
-  ['ดิฟ', 'อนุพันธ์', 'ดิฟเฟอเรนเชียล', 'derivative', 'differentiation', 'diff'],
-  ['อินทิเกรต', 'อินทิกรัล', 'ปริพันธ์', 'integral', 'integration'],
-  ['รีมันน์', 'riemann'],
-  ['เส้นสัมผัส', 'ความชันเส้นสัมผัส', 'tangent'],
-  ['ลิมิต', 'limit'],
-  ['ความต่อเนื่อง', 'continuity', 'continuous'],
-  ['จุดวิกฤต', 'critical point'],
-  ['จุดเปลี่ยนเว้า', 'inflection point'],
-  ['แคลคูลัส', 'calculus'],
-
-  // Sets
+  // Sets (ม.4 เทอม 1)
   ['เซต', 'set', 'sets'],
   ['เวนน์', 'แผนภาพเวนน์', 'venn', 'venn diagram'],
   ['ยูเนียน', 'union'],
   ['อินเตอร์เซกชัน', 'intersection'],
   ['คอมพลีเมนต์', 'complement'],
   ['สับเซต', 'subset'],
-  ['เพาเวอร์เซต', 'power set'],
+  ['เพาเวอร์เซต', 'พาวเวอร์เซต', 'power set'],
   ['เซตว่าง', 'empty set'],
   ['เดอมอร์แกน', 'de morgan', 'demorgan'],
   ['รวมเข้า-ตัดออก', 'inclusion-exclusion'],
 
-  // Quadratic / Parabola / Functions
+  // Logic (ม.4 เทอม 1)
+  ['ตรรกศาสตร์', 'logic', 'propositional logic'],
+  ['ประพจน์', 'proposition', 'statement'],
+  ['ตารางค่าความจริง', 'ค่าความจริง', 'truth table', 'truth value'],
+  ['ตัวเชื่อม', 'ถ้าแล้ว', 'ก็ต่อเมื่อ', 'implication', 'biconditional'],
+  ['สัจนิรันดร์', 'tautology'],
+  ['สมมูล', 'equivalent', 'equivalence'],
+  ['นิเสธ', 'negation'],
+  ['ตัวบ่งปริมาณ', 'ประโยคเปิด', 'quantifier', 'forall', 'exists'],
+
+  // Real Numbers (ม.4 เทอม 1)
+  ['จำนวนจริง', 'ระบบจำนวนจริง', 'real numbers', 'real'],
+  ['พหุนาม', 'แยกตัวประกอบ', 'หารสังเคราะห์', 'ทฤษฎีบทเศษเหลือ', 'polynomial', 'synthetic division', 'remainder'],
+  ['อสมการ', 'เส้นจำนวน', 'ช่วงคำตอบ', 'inequality', 'sign chart', 'interval'],
+  ['ค่าสัมบูรณ์', 'แอ็บโซลูต', 'absolute value', 'abs'],
+
+  // Relations & Quadratic Functions (ม.4 เทอม 2)
   ['กำลังสอง', 'ฟังก์ชันกำลังสอง', 'quadratic'],
   ['พาราโบลา', 'parabola'],
   ['จุดยอด', 'vertex'],
@@ -59,18 +64,16 @@ export const BILINGUAL_SYNONYM_GROUPS: readonly (readonly string[])[] = [
   ['ฟังก์ชัน', 'function'],
   ['ความสัมพันธ์', 'relation'],
 
-  // Trigonometry
-  ['ตรีโกณ', 'ตรีโกณมิติ', 'trig', 'trigonometry', 'trigonometric'],
-  ['วงกลมหนึ่งหน่วย', 'unit circle'],
-  ['เรเดียน', 'radian'],
-  ['องศา', 'degree'],
-  ['ไซน์', 'sin', 'sine'],
-  ['โคไซน์', 'cos', 'cosine'],
-  ['แทนเจนต์', 'tan'],
+  // Exponential & Logarithmic Functions (ม.4 เทอม 2)
+  ['เอกซ์โพเนนเชียล', 'เลขยกกำลัง', 'exponential', 'exponent'],
+  ['ลอการิทึม', 'ลอก', 'logarithm', 'log', 'ln'],
+  ['กรณฑ์', 'รูท', 'surd', 'sqrt'],
+  ['ฟังก์ชันเพิ่ม', 'ฟังก์ชันลด', 'increasing', 'decreasing'],
 
-  // Conics & Analytic Geometry
+  // Analytic Geometry & Conics (ม.4 เทอม 2)
   ['ภาคตัดกรวย', 'conic', 'conics'],
   ['เรขาคณิตวิเคราะห์', 'analytic geometry'],
+  ['ความชัน', 'เส้นตรง', 'ระยะห่าง', 'slope', 'distance'],
   ['วงกลม', 'circle'],
   ['วงรี', 'ellipse'],
   ['ไฮเพอร์โบลา', 'hyperbola'],
@@ -79,34 +82,6 @@ export const BILINGUAL_SYNONYM_GROUPS: readonly (readonly string[])[] = [
   ['ไดเรกตริกซ์', 'เส้นไดเรกตริกซ์', 'directrix'],
   ['เลตัสเรกตัม', 'latus rectum'],
   ['ความเยื้องศูนย์กลาง', 'eccentricity'],
-
-  // Statistics & Standard Normal Distribution
-  ['z', 'z-score', 'z score', 'ค่ามาตรฐาน', 'คะแนนมาตรฐาน'],
-  ['การแจกแจงปกติ', 'โค้งปกติ', 'ปกติมาตรฐาน', 'normal', 'normal distribution', 'standard normal'],
-  ['สถิติ', 'statistics', 'stats'],
-  ['ค่าเฉลี่ย', 'ค่าเฉลี่ยเลขคณิต', 'mean'],
-  ['มัธยฐาน', 'median'],
-  ['ฐานนิยม', 'mode'],
-  ['ส่วนเบี่ยงเบนมาตรฐาน', 'sd', 'standard deviation'],
-  ['ความแปรปรวน', 'variance'],
-  ['ควอร์ไทล์', 'quartile', 'quartiles'],
-  ['เปอร์เซ็นไทล์', 'percentile'],
-  ['พิสัยระหว่างควอร์ไทล์', 'iqr'],
-  ['ค่านอกเกณฑ์', 'outlier', 'outliers'],
-  ['แผนภาพกล่อง', 'box plot', 'boxplot'],
-  ['ค่าคาดหมาย', 'expected value'],
-
-  // Cross-curriculum terms (Survey 1 §7.2)
-  ['ลอการิทึม', 'logarithm', 'log', 'ln'],
-  ['เอกซ์โพเนนเชียล', 'exponential'],
-  ['กรณฑ์', 'รูท', 'surd', 'sqrt'],
-  ['สัจนิรันดร์', 'tautology'],
-  ['สมมูล', 'equivalent'],
-  ['นิเสธ', 'negation'],
-  ['ตัวบ่งปริมาณ', 'quantifier'],
-  ['ดีเทอร์มิแนนต์', 'determinant', 'det'],
-  ['เมทริกซ์ผกผัน', 'inverse matrix'],
-  ['ทรานสโพส', 'transpose'],
 ] as const;
 
 /** Unifies compatibility-decomposed Thai SARA AM (`\u0E4D\u0E32`, with optional tone mark) to canonical `\u0E33`. */

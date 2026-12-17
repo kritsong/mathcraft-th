@@ -20,13 +20,13 @@ export { createSeededRng, normalizeSeed, type SeededRng } from './prng';
 export {
   PROCEDURAL_DIFFICULTIES,
   PROCEDURAL_TOPIC_IDS,
-  generateCalculusQuestion,
   generateConicsQuestion,
+  generateExpLogQuestion,
+  generateLogicQuestion,
   generateProceduralQuestion,
   generateQuadraticQuestion,
+  generateRealNumbersQuestion,
   generateSetsQuestion,
-  generateStatisticsQuestion,
-  generateTrigQuestion,
 } from './generators';
 
 // F06: Traffic-Light Mastery Calculator & Bilingual Curriculum Search Engine

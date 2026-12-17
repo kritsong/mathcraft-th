@@ -52,7 +52,7 @@ export function createDefaultProgressStore(
   return {
     schemaVersion: 1,
     updatedAt: nowIso,
-    activeTrack: 'a-level-math1',
+    activeTrack: 'm4-all',
     completedSubtopics: [],
     bookmarkedSubtopics: [],
     bookmarkedQuestions: [],
@@ -157,7 +157,7 @@ function migrateV0ToV1(
     activeTrack:
       hasOwn(rawObj, 'activeTrack') && isValidExamTrackId(rawObj.activeTrack)
         ? rawObj.activeTrack
-        : 'a-level-math1',
+        : 'm4-all',
     completedSubtopics: hasOwn(rawObj, 'completedSubtopics') ? rawObj.completedSubtopics : [],
     bookmarkedSubtopics: hasOwn(rawObj, 'bookmarkedSubtopics') ? rawObj.bookmarkedSubtopics : [],
     bookmarkedQuestions: hasOwn(rawObj, 'bookmarkedQuestions') ? rawObj.bookmarkedQuestions : [],
@@ -268,6 +268,14 @@ export function loadProgressStore(
       }
     }
     return recoverCorrupt();
+  }
+
+  // Silently normalize legacy A-Level track IDs from earlier builds to m4-all
+  if (
+    parsed.activeTrack === 'a-level-math1' ||
+    parsed.activeTrack === 'a-level-math2'
+  ) {
+    parsed = { ...parsed, activeTrack: 'm4-all' };
   }
 
   // Current v1 structural validation

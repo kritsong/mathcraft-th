@@ -33,11 +33,9 @@ export {
   PAYMENT_METHOD_LABELS_TH,
   PRICING_FAQS,
   PRICING_TIERS,
-  UPCOMING_ALLPASS_CHAPTERS,
   getPricingTierById,
   type CramSchoolRoiRow,
   type FreeVsProRow,
   type PricingFaqItem,
   type PricingTier,
-  type UpcomingChapterRoadmapItem,
 } from './pricingData';

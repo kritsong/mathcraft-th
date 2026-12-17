@@ -184,7 +184,7 @@ function DiagnosticChart({
           </span>
           <span className="diagnostic-chart-legend__item">
             <span className="diagnostic-chart-swatch diagnostic-chart-swatch--target" />
-            <span>เส้นมาตรฐานสอบติด 75%</span>
+            <span>เกณฑ์ความแม่นยำเป้าหมาย 75%</span>
           </span>
         </div>
       </div>
@@ -205,7 +205,7 @@ function DiagnosticChart({
         viewBox={`0 0 ${chartW} ${chartH}`}
         className="diagnostic-bar-svg"
         role="img"
-        aria-label="กราฟแท่งแสดงความแม่นยำรายบทของคณิตศาสตร์ประยุกต์ 2 เทียบเกณฑ์ 75 เปอร์เซ็นต์"
+        aria-label="กราฟแท่งแสดงความแม่นยำรายบทคณิตศาสตร์ ม.4 เทียบเกณฑ์ 75 เปอร์เซ็นต์"
       >
         <line
           x1={targetX}
@@ -267,7 +267,7 @@ function DiagnosticChart({
         </span>
         <span className="diagnostic-chart-legend__item">
           <span className="diagnostic-chart-swatch diagnostic-chart-swatch--target" />
-          <span>เกณฑ์สอบติดคณะเป้าหมาย 75%</span>
+          <span>เกณฑ์ความแม่นยำเป้าหมาย 75%</span>
         </span>
       </div>
     </div>
@@ -408,21 +408,21 @@ export function DiagnosticQuizPage() {
         <header className="pricing-hero">
           <div className="pricing-hero__content">
             <p className="pricing-hero__eyebrow">
-              3-Minute TCAS A-Level Diagnostic · วัดระดับแม่นยำตามหลักสูตร สสวท. 2560
+              แบบวัดพื้นฐานคณิตศาสตร์ ม.4 · หลักสูตร สสวท. 2560
             </p>
             <h1 data-testid="page-heading" className="pricing-hero__title">
-              วัดระดับ A-Level คณิตศาสตร์ใน 3 นาที (6 ข้อ) พร้อมแผนเร่งคะแนน 14 วัน
+              วัดพื้นฐานคณิต ม.4 ใน 3 นาที (6 ข้อ) พร้อมแผนทบทวน 14 วัน
             </h1>
             <p className="pricing-hero__lead">
-              ทำโจทย์ปรนัยคัดสรร 6 ข้อที่ตัวแทนจุดออกสอบจริง เพื่อรู้คะแนนคาดการณ์เทียบเกณฑ์คณะในฝัน
-              พร้อมกราฟวิเคราะห์จุดอ่อนรายบทและทางลัดเข้าบทเรียนที่ควรเก็บก่อนทันที
+              ลองทำโจทย์สั้น 6 ข้อที่ครอบคลุมจุดสำคัญของแต่ละบท เพื่อดูว่าบทไหนเข้าใจดีแล้ว
+              และบทไหนควรเริ่มทบทวนก่อนพร้อมลิงก์เข้าสู่บทเรียนและห้องทดลองทันที
             </p>
 
             {saved && savedTrack ? (
               <div className="diagnostic-saved-banner">
                 <CheckCircle2 size={18} aria-hidden="true" />
                 <span>
-                  คุณมีผลวัดระดับล่าสุด ({savedTrack.shortTitleTh}):{' '}
+                  ผลวัดพื้นฐานล่าสุด ({savedTrack.shortTitleTh}):{' '}
                   <strong className="tabular-nums">{saved.calibratedScore} / 100 คะแนน</strong> (ถูก{' '}
                   {saved.correctCount}/{saved.totalQuestions} ข้อ)
                 </span>
@@ -442,45 +442,58 @@ export function DiagnosticQuizPage() {
         <section className="editorial-section" aria-labelledby="diagnostic-setup-heading">
           <div className="editorial-section__header">
             <h2 id="diagnostic-setup-heading" className="editorial-section__title">
-              1. เลือกสายสอบและคณะเป้าหมาย TCAS ของคุณ
+              1. เลือกขอบเขตบทเรียนและเป้าหมาย ม.4 ของคุณ
             </h2>
           </div>
 
           <Card variant="surface" padding="lg" className="diagnostic-setup-card diagnostic-intro-card">
             <div className="diagnostic-setup-group">
-              <span className="diagnostic-setup-label">สายสอบ A-Level ที่ต้องการวัดระดับ</span>
-              <div className="diagnostic-track-grid" role="group" aria-label="เลือกสายสอบวัดระดับ">
+              <span className="diagnostic-setup-label">ขอบเขต ม.4 ที่ต้องการวัดระดับ</span>
+              <div className="diagnostic-track-grid" role="group" aria-label="เลือกขอบเขตวัดพื้นฐาน ม.4">
                 <button
                   type="button"
-                  data-testid="diagnostic-track-math1"
-                  aria-pressed={selectedTrack === 'a-level-math1'}
-                  className={`diagnostic-track-btn${selectedTrack === 'a-level-math1' ? ' is-active' : ''}`}
-                  onClick={() => handleSelectTrack('a-level-math1')}
+                  data-testid="diagnostic-track-all"
+                  aria-pressed={selectedTrack === 'm4-all'}
+                  className={`diagnostic-track-btn${selectedTrack === 'm4-all' ? ' is-active' : ''}`}
+                  onClick={() => handleSelectTrack('m4-all')}
                 >
-                  <span className="diagnostic-track-btn__title">A-Level คณิต 1 (รหัส 61)</span>
+                  <span className="diagnostic-track-btn__title">ม.4 ทั้งปี (ครบ 6 บท)</span>
                   <span className="diagnostic-track-btn__sub">
-                    6 ข้อ ครบทั้ง 6 บท (เซต, พาราโบลา, ตรีโกณ, ภาคตัดกรวย, สถิติ, แคลคูลัส)
+                    6 ข้อ ครบทุกบท (เซต, ตรรกศาสตร์, จำนวนจริง, ฟังก์ชัน, เอกซ์โพ-ลอก, ภาคตัดกรวย)
                   </span>
                 </button>
 
                 <button
                   type="button"
-                  data-testid="diagnostic-track-math2"
-                  aria-pressed={selectedTrack === 'a-level-math2'}
-                  className={`diagnostic-track-btn${selectedTrack === 'a-level-math2' ? ' is-active' : ''}`}
-                  onClick={() => handleSelectTrack('a-level-math2')}
+                  data-testid="diagnostic-track-term1"
+                  aria-pressed={selectedTrack === 'm4-term1'}
+                  className={`diagnostic-track-btn${selectedTrack === 'm4-term1' ? ' is-active' : ''}`}
+                  onClick={() => handleSelectTrack('m4-term1')}
                 >
-                  <span className="diagnostic-track-btn__title">A-Level คณิต 2 (รหัส 62)</span>
+                  <span className="diagnostic-track-btn__title">เฉพาะ ม.4 เทอม 1 (3 บท)</span>
                   <span className="diagnostic-track-btn__sub">
-                    6 ข้อ เจาะลึก 3 บทแกนหลัก (เซต, ฟังก์ชันกำลังสอง, สถิติ &amp; Z) บทละ 2 ข้อ
+                    6 ข้อ เจาะลึก เซต, ตรรกศาสตร์ และจำนวนจริง (บทละ 2 ข้อ)
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="diagnostic-track-term2"
+                  aria-pressed={selectedTrack === 'm4-term2'}
+                  className={`diagnostic-track-btn${selectedTrack === 'm4-term2' ? ' is-active' : ''}`}
+                  onClick={() => handleSelectTrack('m4-term2')}
+                >
+                  <span className="diagnostic-track-btn__title">เฉพาะ ม.4 เทอม 2 (3 บท)</span>
+                  <span className="diagnostic-track-btn__sub">
+                    6 ข้อ เจาะลึก ฟังก์ชัน, เอกซ์โพ-ลอก และภาคตัดกรวย (บทละ 2 ข้อ)
                   </span>
                 </button>
               </div>
             </div>
 
             <div className="diagnostic-setup-group">
-              <span className="diagnostic-setup-label">คณะเป้าหมายที่ต้องการเทียบคะแนน</span>
-              <div className="tcas-faculty-pills" role="group" aria-label="เลือกคณะเป้าหมาย">
+              <span className="diagnostic-setup-label">เป้าหมายการเรียน ม.4 ของคุณ</span>
+              <div className="tcas-faculty-pills" role="group" aria-label="เลือกเป้าหมายการเรียน ม.4">
                 {FACULTY_GOALS.map((goal) => {
                   const isActive = goal.id === activeGoal.id;
                   return (
@@ -493,7 +506,7 @@ export function DiagnosticQuizPage() {
                     >
                       <span className="tcas-faculty-pill__name">{goal.labelTh}</span>
                       <span className="tcas-faculty-pill__meta tabular-nums">
-                        {goal.sublabelTh} · เป้า {goal.targetScore}+
+                        {goal.sublabelTh} · เป้า {goal.targetScore}%+
                       </span>
                     </button>
                   );
@@ -512,7 +525,7 @@ export function DiagnosticQuizPage() {
                 เริ่มวัดระดับ 6 ข้อ (3 นาที)
               </Button>
               <span className="diagnostic-start-hint">
-                ไม่ต้องสมัครสมาชิก · ไม่มีผลลบต่อสถิติคลังโจทย์จนกว่าคุณจะเลือกส่งข้อผิดพลาด
+                ไม่ต้องสมัครสมาชิก · ไม่มีผลลบต่อสถิติคลังโจทย์จนกว่าคุณจะเลือกส่งข้อที่พลาดไปทบทวน
               </span>
             </div>
           </Card>
@@ -530,9 +543,9 @@ export function DiagnosticQuizPage() {
               <div className="trust-card__icon">
                 <Target size={20} aria-hidden="true" />
               </div>
-              <h3 className="trust-card__title">คะแนนคาดการณ์ A-Level ฐาน 100</h3>
+              <h3 className="trust-card__title">คะแนนประเมินพื้นฐาน ม.4 ฐาน 100</h3>
               <p className="trust-card__desc">
-                คาลิเบรตคะแนนจากระดับความยากของแต่ละข้อและอัปเดตตัวคาดการณ์บนหน้าหลักเทียบเกณฑ์คณะเป้าหมายให้อัตโนมัติ
+                ประเมินระดับความพร้อมตามน้ำหนักความยากของแต่ละข้อ พร้อมเทียบกับเป้าหมายเกรดและการสอบของคุณ
               </p>
             </Card>
 
@@ -542,7 +555,7 @@ export function DiagnosticQuizPage() {
               </div>
               <h3 className="trust-card__title">กราฟวินิจฉัยจุดแข็ง-จุดอ่อนรายบท</h3>
               <p className="trust-card__desc">
-                เห็นภาพชัดทันทีว่าบทไหนพร้อมเก็บคะแนนแล้ว และบทไหนที่กำลังดึงคะแนนรวมลงเมื่อเทียบเส้นมาตรฐาน 75%
+                เห็นชัดทันทีว่าบทไหนแน่นแล้ว และบทไหนควรกลับมาปูพื้นฐานใหม่ก่อนสอบกลางภาคหรือปลายภาค
               </p>
             </Card>
 
@@ -550,9 +563,9 @@ export function DiagnosticQuizPage() {
               <div className="trust-card__icon">
                 <BookOpenCheck size={20} aria-hidden="true" />
               </div>
-              <h3 className="trust-card__title">แผนเร่งสปีด 14 วันพร้อมลิงก์ตรงทุกบท</h3>
+              <h3 className="trust-card__title">แผนทบทวน 14 วันพร้อมลิงก์ตรงทุกบท</h3>
               <p className="trust-card__desc">
-                จัดตาราง 4 ช่วงวัน ลิงก์ตรงเข้าโหมดเรียนโต้ตอบ Brilliant, แล็บ SVG, คลังสูตร และจำลองสอบตามจุดอ่อนของคุณจริง
+                จัดลำดับ 4 ช่วงวัน ลิงก์ตรงเข้าบทเรียนพร้อมภาพเคลื่อนไหว ห้องทดลองกราฟ รวมสูตร และแบบฝึกหัดตามจุดอ่อนจริง
               </p>
             </Card>
           </div>
@@ -572,10 +585,10 @@ export function DiagnosticQuizPage() {
       <div className="growth-page" data-testid="diagnostic-page">
         <header className="page-header">
           <p className="page-eyebrow">
-            กำลังวัดระดับ · {activeTrackInfo.shortTitleTh} · เป้าหมาย {activeGoal.labelTh}
+            กำลังวัดพื้นฐาน ม.4 · {activeTrackInfo.shortTitleTh} · เป้าหมาย {activeGoal.labelTh}
           </p>
           <h1 data-testid="page-heading">
-            แบบทดสอบวัดระดับ A-Level 3 นาที ({activeTrackInfo.shortTitleTh})
+            แบบวัดพื้นฐานคณิต ม.4 ({activeTrackInfo.shortTitleTh})
           </h1>
         </header>
 
@@ -707,18 +720,18 @@ export function DiagnosticQuizPage() {
         <header className="pricing-hero">
           <div className="pricing-hero__content">
             <p className="pricing-hero__eyebrow">
-              Diagnostic Report · {resultTrack.shortTitleTh} · เป้าหมาย {resultGoal.labelTh}
+              รายงานผลวัดพื้นฐาน ม.4 · {resultTrack.shortTitleTh} · เป้าหมาย {resultGoal.labelTh}
             </p>
             <h1 data-testid="page-heading" className="pricing-hero__title">
-              รายงานวิเคราะห์คะแนน A-Level และแผนเร่งสปีด 14 วันของคุณ
+              รายงานผลวัดพื้นฐานคณิต ม.4 และแผนทบทวน 14 วันของคุณ
             </h1>
             <p className="pricing-hero__lead">
-              ระบบได้บันทึกคะแนนคาดการณ์นี้เชื่อมกับตัวคำนวณเป้าหมายคณะบนหน้าหลักให้เรียบร้อยแล้ว
+              ดูจุดแข็ง-จุดอ่อนรายบทพร้อมลิงก์ตรงเข้าสู่บทเรียน ห้องทดลองกราฟ และแบบฝึกหัดตามลำดับความสำคัญ
             </p>
 
             <div className="diagnostic-score-strip">
               <div className="diagnostic-kpi-box">
-                <span className="diagnostic-kpi-box__label">คะแนนคาดการณ์ A-Level</span>
+                <span className="diagnostic-kpi-box__label">คะแนนประเมินพื้นฐาน ม.4</span>
                 <span className="diagnostic-kpi-box__value tabular-nums" data-testid="diagnostic-calibrated-score">
                   {result.calibratedScore} / 100
                 </span>
@@ -728,17 +741,17 @@ export function DiagnosticQuizPage() {
               </div>
 
               <div className="diagnostic-kpi-box">
-                <span className="diagnostic-kpi-box__label">เทียบเกณฑ์ {resultGoal.labelTh}</span>
+                <span className="diagnostic-kpi-box__label">เทียบเป้า {resultGoal.labelTh}</span>
                 <span className="diagnostic-kpi-box__value tabular-nums">
                   {gapToTarget === 0 ? 'ถึงเป้าหมายแล้ว!' : `อีก ${gapToTarget} คะแนน`}
                 </span>
                 <span className="diagnostic-kpi-box__meta">
-                  เป้าคณะ {resultGoal.targetScore}+ · ค่าเฉลี่ยประเทศ {resultGoal.nationalMean}
+                  เป้าที่ตั้งไว้ {resultGoal.targetScore}%+
                 </span>
               </div>
 
               <div className="diagnostic-kpi-box diagnostic-kpi-box--highlight">
-                <span className="diagnostic-kpi-box__label">โอกาสอัปคะแนนใน 14 วัน</span>
+                <span className="diagnostic-kpi-box__label">โอกาสเพิ่มคะแนนใน 14 วัน</span>
                 <span className="diagnostic-kpi-box__value tabular-nums">
                   +{result.projectedJumpMin} ถึง +{result.projectedJumpMax}
                 </span>
@@ -947,18 +960,18 @@ export function DiagnosticQuizPage() {
               <Crown size={15} aria-hidden="true" />
               <span>
                 {isPro
-                  ? 'MathCraft TH Pro Pass เปิดใช้งานแล้ว ✓'
-                  : 'ปลดล็อกพลังเต็มรูปแบบของแผนเร่งสปีด 14 วัน'}
+                  ? 'สมาชิก ม.4 Pro เปิดใช้งานแล้ว'
+                  : 'ต่อยอดแผนทบทวน ม.4 14 วันแบบเต็มรูปแบบ'}
               </span>
             </div>
             <h2 id="diagnostic-upgrade-heading" className="diagnostic-upgrade-card__title">
               {isPro
-                ? 'คุณปลดล็อกสิทธิ์ Pro Pass แล้ว — เริ่มเก็บคะแนนตามแผน 14 วันได้ทันที'
-                : `อัปเกรด MathCraft TH Pro Pass เพื่อเร่งคะแนน +${result.projectedJumpMin}–${result.projectedJumpMax} คะแนนในราคาเพียง ฿166/เดือน`}
+                ? 'คุณปลดล็อกสิทธิ์ ม.4 Pro แล้ว — เริ่มทบทวนตามแผน 14 วันได้ทันที'
+                : `อัปเกรด MathCraft ม.4 Pro ครบทั้ง 6 บท เฉลี่ยเพียง ฿124/เดือน`}
             </h2>
             <p className="diagnostic-upgrade-card__desc">
               {isPro
-                ? 'ใช้แผน 14 วันด้านบนควบคู่กับคลังโจทย์และโหมดจำลองสอบ OMR เพื่อไปให้ถึงเป้าหมายคณะของคุณ'
+                ? 'ใช้แผน 14 วันด้านบนควบคู่กับคลังโจทย์และโหมดจำลองสอบ ม.4 เพื่อไปให้ถึงเป้าหมายของคุณ'
                 : 'จ่ายครั้งเดียวไม่มีต่ออายุอัตโนมัติ รองรับ PromptPay QR และ 7-Eleven พร้อมรับประกันคืนเงินใน 7 วัน'}
             </p>
           </div>
@@ -966,7 +979,7 @@ export function DiagnosticQuizPage() {
           <div className="diagnostic-upgrade-card__actions">
             <Link to={ROUTES.PRICING} className="btn btn--primary btn--lg">
               <Compass size={17} aria-hidden="true" />
-              <span>{isPro ? 'ดูรายละเอียดสิทธิ์ Pro Pass' : 'ดูแพ็กเกจ Pro Pass · ฿166/ด.'}</span>
+              <span>{isPro ? 'ดูรายละเอียดสมาชิก ม.4 Pro' : 'ดูแพ็กเกจ ม.4 Pro · ฿124/ด.'}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

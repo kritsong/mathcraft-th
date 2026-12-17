@@ -1,99 +1,96 @@
 import type { LabDefinition } from './interactive';
 import type { Difficulty, NumericAnswerSpec, Question } from './practice';
 
-/** Official TCAS A-Level exam track identifiers shipped in MathCraft TH. */
-export type ExamTrackId = 'a-level-math1' | 'a-level-math2';
+/** ม.4 semester/scope track identifiers shipped in MathCraft TH. */
+export type ExamTrackId = 'm4-all' | 'm4-term1' | 'm4-term2';
 
 /**
- * Exam track applicability tag on curriculum content entities.
+ * Semester applicability tag on ม.4 curriculum content entities.
  * Matching rule:
- * - 'a-level-math1' includes 'math1' | 'both'
- * - 'a-level-math2' includes 'math2' | 'both'
+ * - 'm4-all' includes 'term1' | 'term2' | 'both'
+ * - 'm4-term1' includes 'term1' | 'both'
+ * - 'm4-term2' includes 'term2' | 'both'
  */
-export type ExamTrackFilter = 'math1' | 'math2' | 'both';
+export type ExamTrackFilter = 'term1' | 'term2' | 'both';
 
-/** Official MyTCAS / IPST 2560 four-strand taxonomy identifiers. */
-export type StrandId =
-  | 'number-algebra'
-  | 'geometry-measurement'
-  | 'statistics-probability'
-  | 'calculus';
+/** Semester strand grouping for the 6 official IPST B.E. 2560 ม.4 chapters. */
+export type StrandId = 'term-1' | 'term-2';
 
-/** The 6 flagship zero-stub chapter identifiers spanning all 4 official strands. */
+/** All 6 official IPST B.E. 2560 Grade 10 (ม.4) chapter identifiers. */
 export type TopicId =
   | 'sets'
+  | 'logic'
+  | 'real-numbers'
   | 'functions-quadratic'
-  | 'trig'
-  | 'conics'
-  | 'statistics'
-  | 'calculus';
+  | 'exp-log'
+  | 'conics';
 
-/** The 6 flagship interactive SVG mathematical lab identifiers. */
+/** All 6 interactive SVG mathematical lab identifiers for ม.4. */
 export type LabId =
-  | 'lab-quadratic'
-  | 'lab-trig'
-  | 'lab-calculus'
   | 'lab-sets'
-  | 'lab-conics'
-  | 'lab-stats';
+  | 'lab-logic'
+  | 'lab-real-numbers'
+  | 'lab-quadratic'
+  | 'lab-exp-log'
+  | 'lab-conics';
 
-/** Thai upper-secondary IPST grade level label. */
-export type GradeLevel = 'ม.4' | 'ม.5' | 'ม.6';
+/** Thai upper-secondary IPST grade level label (focused on ม.4). */
+export type GradeLevel = 'ม.4';
 
-/** Editorial callout variants aligned with SaveMyExams + IPST 2560 pedagogy. */
+/** Editorial callout variants aligned with IPST 2560 pedagogy. */
 export type CalloutVariant = 'examiner-tip' | 'definition' | 'curriculum-note';
 
-/** Full exam syllabus track specification (A-Level คณิต 1 รหัส 61 / คณิต 2 รหัส 62). */
+/** Curriculum scope specification (ม.4 ทั้งปี / ม.4 เทอม 1 / ม.4 เทอม 2). */
 export interface ExamTrack {
   id: ExamTrackId;
-  /** Official MyTCAS subject code ('61' for Math 1, '62' for Math 2). */
-  code: '61' | '62';
-  /** Compact Thai label for track picker tabs (e.g. 'A-Level คณิต 1 (61)'). */
+  /** Compact Thai scope badge ('ม.4' | 'เทอม 1' | 'เทอม 2'). */
+  code: 'ม.4' | 'เทอม 1' | 'เทอม 2';
+  /** Compact Thai label for scope picker tabs. */
   shortTitleTh: string;
-  /** Full official Thai subject title (e.g. 'คณิตศาสตร์ประยุกต์ 1 (รหัส 61)'). */
+  /** Full official Thai subject title. */
   titleTh: string;
   titleEn: string;
-  /** IPST 2560 curriculum basis notice (e.g. 'สสวท. 2560 พื้นฐาน + เพิ่มเติม ม.4–ม.6'). */
+  /** IPST 2560 curriculum basis notice. */
   curriculumBasisTh: string;
   descriptionTh: string;
-  /** Official exam duration in minutes (90). */
+  /** Standard exam duration in minutes. */
   durationMin: number;
-  /** Official total question count (30). */
+  /** Standard exam total question count. */
   totalQuestions: number;
-  /** Official maximum score (100). */
+  /** Standard maximum score. */
   maxScore: number;
-  /** Part 1 MCQ count (25) and points per item (3). */
+  /** Part 1 MCQ count and points per item. */
   mcqCount: number;
   mcqPointsPerQuestion: number;
-  /** Part 2 OMR numeric fill-in count (5) and points per item (5). */
+  /** Part 2 numeric fill-in count and points per item. */
   numericCount: number;
   numericPointsPerQuestion: number;
-  /** Ordered official strands belonging to this track. */
+  /** Ordered strands belonging to this scope. */
   strandIds: StrandId[];
-  /** Ordered flagship chapters available in this track (zero empty chapters). */
+  /** Ordered chapters available in this scope (zero empty chapters). */
   topicIds: TopicId[];
 }
 
-/** Official IPST / MyTCAS Strand grouping chapters in the 3-level Topic Tree. */
+/** Semester strand grouping chapters in the ม.4 curriculum tree. */
 export interface Strand {
   id: StrandId;
-  /** Display order (1..4). */
+  /** Display order (1..2). */
   order: number;
-  /** Official Thai strand title (e.g. 'สาระจำนวนและพีชคณิต'). */
+  /** Official Thai semester group title. */
   titleTh: string;
-  /** Compact Thai title for badges/tabs (e.g. 'จำนวนและพีชคณิต'). */
+  /** Compact Thai title for badges/tabs. */
   shortTitleTh: string;
   titleEn: string;
   examTrack: ExamTrackFilter;
-  /** Official MyTCAS Math 1 question-count range (e.g. '15–17 ข้อ'). */
+  /** Semester weight / scope note. */
   aLevelMath1WeightTh: string;
-  /** Official MyTCAS Math 2 question-count range (only for strands in Math 2). */
+  /** Optional alternate weight note. */
   aLevelMath2WeightTh?: string;
-  /** Ordered chapters belonging to this strand. */
+  /** Ordered chapters belonging to this semester. */
   topicIds: TopicId[];
 }
 
-/** Top-level curriculum chapter (1 of 6 flagship chapters). */
+/** Top-level ม.4 curriculum chapter (1 of 6 complete IPST 2560 chapters). */
 export interface Topic {
   id: TopicId;
   strandId: StrandId;
@@ -102,15 +99,15 @@ export interface Topic {
   titleEn: string;
   gradeLevel: GradeLevel;
   examTrack: ExamTrackFilter;
-  /** Exam frequency summary (e.g. 'ออกสอบบ่อย 2–3 ข้อใน A-Level คณิต 1'). */
+  /** Concise exam/midterm/final relevance note for ม.4 students. */
   aLevelWeightText: string;
-  /** Optional numeric average exam questions for sorting/ROI displays. */
+  /** Relative priority weight for study recommendations. */
   aLevelAvgQuestions?: number;
-  /** Flags high-ROI "บทน่าเก็บ" chapters for Strengths & Weaknesses recommendations (F23). */
+  /** Flags foundational high-impact chapters ("บทหลัก ม.4"). */
   isHighRoi?: boolean;
   descriptionTh: string;
   featuredLabId?: LabId;
-  /** Ordered subtopic note IDs belonging to this chapter (3 per flagship chapter). */
+  /** Ordered subtopic note IDs belonging to this chapter (3 per chapter). */
   subtopicIds: string[];
 }
 

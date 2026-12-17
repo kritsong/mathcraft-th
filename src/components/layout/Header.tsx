@@ -52,7 +52,7 @@ export function Header({
           <span className="brand-mark" aria-hidden="true">
             π
           </span>
-          <span>MathCraft TH</span>
+          <span>MathCraft ม.4</span>
         </Link>
 
         <div className="header-desktop-breadcrumbs">
@@ -65,16 +65,16 @@ export function Header({
           to={ROUTES.PRICING}
           className={`header-pro-cta${isPro ? ' header-pro-cta--active' : ''}`}
           data-testid="header-pro-cta"
-          aria-label={isPro ? 'สถานะ Pro Pass เปิดใช้งานแล้ว' : 'อัปเกรดเป็น MathCraft TH Pro Pass'}
+          aria-label={isPro ? 'สถานะสมาชิก Pro เปิดใช้งานแล้ว' : 'ดูแพ็กเกจสมาชิก ม.4'}
         >
           {isPro ? (
             <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
           ) : (
             <Crown size={14} strokeWidth={2.2} aria-hidden="true" />
           )}
-          <span className="header-pro-cta__short">{isPro ? 'Pro ✓' : 'Pro'}</span>
+          <span className="header-pro-cta__short">{isPro ? 'Pro' : 'สมาชิก'}</span>
           <span className="header-pro-cta__full">
-            {isPro ? 'Pro Pass ✓' : 'Pro · เริ่ม ฿166/ด.'}
+            {isPro ? 'สมาชิก ม.4 Pro' : 'แพ็กเกจ ม.4'}
           </span>
         </Link>
 
@@ -82,7 +82,7 @@ export function Header({
           type="button"
           className="btn btn--secondary header-search-btn"
           data-testid="global-search-trigger"
-          aria-label="ค้นหาเนื้อหาและสูตร (Ctrl+K)"
+          aria-label="ค้นหาบทเรียนและสูตร ม.4 (Ctrl+K)"
           aria-keyshortcuts="Control+K Meta+K"
           onClick={onOpenSearch}
         >

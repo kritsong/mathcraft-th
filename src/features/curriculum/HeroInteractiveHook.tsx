@@ -33,8 +33,8 @@ const CHALLENGES: readonly HeroChallenge[] = [
 ];
 
 /**
- * First-3-Seconds Interactive Math Hook right inside the Flagship Hero.
- * Gives visitors an immediate Brilliant-style tactile "aha!" moment above the fold.
+ * Interactive M.4 Parabola Warm-up right inside the Home Hero.
+ * Lets students feel how changing k shifts f(x) = (x - 1)^2 + k and controls roots immediately.
  */
 export function HeroInteractiveHook() {
   const [challengeIdx, setChallengeIdx] = useState(0);
@@ -85,9 +85,9 @@ export function HeroInteractiveHook() {
       <div className="hero-hook__top">
         <div className="hero-hook__eyebrow">
           <Sparkles size={14} aria-hidden="true" />
-          <span>ลองทดลองคณิตศาสตร์แบบโต้ตอบ (3 วินาที)</span>
+          <span>ลองขยับกราฟดูความสัมพันธ์ด้วยตัวเอง</span>
         </div>
-        <div className="hero-hook__tabs" role="tablist" aria-label="เลือกภารกิจทดลอง">
+        <div className="hero-hook__tabs" role="tablist" aria-label="เลือกโจทย์ทดลอง">
           {CHALLENGES.map((item, idx) => (
             <button
               key={item.id}

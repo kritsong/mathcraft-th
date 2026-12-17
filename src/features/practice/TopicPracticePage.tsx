@@ -122,7 +122,7 @@ export function TopicPracticePage() {
         <p className="page-eyebrow">
           Topic Questions Bank · {ALL_QUESTIONS.length} ข้อคัดสรร (48 ปรนัย + 12 ระบายตัวเลข OMR)
         </p>
-        <h1 data-testid="page-heading">คลังโจทย์แยกบท A-Level คณิตศาสตร์</h1>
+        <h1 data-testid="page-heading">คลังโจทย์แยกบทคณิตศาสตร์ ม.4</h1>
         <p className="page-lead">
           ฝึกทำโจทย์แยกตามบทเรียน ระดับความยาก และรูปแบบข้อสอบจริง พร้อมแป้นคณิตศาสตร์
           กระดาษคำตอบ OMR 6 หลัก คำใบ้เป็นลำดับ และเฉลยพร้อมเกณฑ์คะแนน

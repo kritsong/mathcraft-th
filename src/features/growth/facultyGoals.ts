@@ -9,38 +9,39 @@ export interface TargetFacultyGoal {
   nationalMean: number;
 }
 
+/** Authentic Grade 10 (ม.4) student learning goals. */
 export const FACULTY_GOALS: readonly TargetFacultyGoal[] = [
   {
-    id: 'med-kotsp',
-    labelTh: 'แพทย์ / ทันตะ กสพท.',
-    sublabelTh: 'คณิต 1 (รหัส 61)',
-    trackId: 'a-level-math1',
-    targetScore: 65,
-    nationalMean: 20.4,
+    id: 'm4-grade4',
+    labelTh: 'คว้าเกรด 4 คณิตศาสตร์ ม.4',
+    sublabelTh: 'ครบทั้งเทอม 1 และเทอม 2',
+    trackId: 'm4-all',
+    targetScore: 80,
+    nationalMean: 55,
   },
   {
-    id: 'eng-chula',
-    labelTh: 'วิศวะ จุฬาฯ / ชั้นนำ',
-    sublabelTh: 'คณิต 1 (รหัส 61)',
-    trackId: 'a-level-math1',
-    targetScore: 60,
-    nationalMean: 20.4,
+    id: 'm4-term1-exam',
+    labelTh: 'เตรียมสอบกลางภาค–ปลายภาค เทอม 1',
+    sublabelTh: 'เซต · ตรรกศาสตร์ · จำนวนจริง',
+    trackId: 'm4-term1',
+    targetScore: 75,
+    nationalMean: 55,
   },
   {
-    id: 'cs-ai',
-    labelTh: 'วิทย์-คอม / AI / ดาต้า',
-    sublabelTh: 'คณิต 1 (รหัส 61)',
-    trackId: 'a-level-math1',
-    targetScore: 55,
-    nationalMean: 20.4,
+    id: 'm4-term2-exam',
+    labelTh: 'เตรียมสอบกลางภาค–ปลายภาค เทอม 2',
+    sublabelTh: 'ฟังก์ชัน · เอกซ์โพ-ลอก · ภาคตัดกรวย',
+    trackId: 'm4-term2',
+    targetScore: 75,
+    nationalMean: 55,
   },
   {
-    id: 'bba-econ',
-    labelTh: 'บัญชี / บริหาร / เศรษฐศาสตร์',
-    sublabelTh: 'คณิต 2 (รหัส 62)',
-    trackId: 'a-level-math2',
-    targetScore: 68,
-    nationalMean: 21.8,
+    id: 'm4-foundation',
+    labelTh: 'ปูพื้นฐาน ม.4 ให้แน่นก่อนขึ้น ม.5',
+    sublabelTh: 'เน้นเข้าใจที่มาและทำโจทย์คล่อง',
+    trackId: 'm4-all',
+    targetScore: 70,
+    nationalMean: 50,
   },
 ] as const;
 

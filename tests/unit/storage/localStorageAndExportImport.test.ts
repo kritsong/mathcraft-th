@@ -86,11 +86,11 @@ describe('localStorageAdapter (F07)', () => {
     const firstLoad = loadProgressStore(mem, '2026-12-13T10:00:00.000Z');
     expect(firstLoad.warning).toBeNull();
     expect(firstLoad.store.schemaVersion).toBe(1);
-    expect(firstLoad.store.activeTrack).toBe('a-level-math1');
+    expect(firstLoad.store.activeTrack).toBe('m4-all');
 
     const populated: UserProgressStoreV1 = {
       ...s1,
-      activeTrack: 'a-level-math2',
+      activeTrack: 'm4-term2',
       completedSubtopics: ['sets-operations'],
       bookmarkedQuestions: ['q-1'],
       pinnedFormulaIds: ['f-1'],
@@ -164,7 +164,7 @@ describe('localStorageAdapter (F07)', () => {
     const migrated = loadProgressStore(mem, '2026-12-13T12:00:00.000Z');
     expect(migrated.warning).toBeNull();
     expect(migrated.store.schemaVersion).toBe(1);
-    expect(migrated.store.activeTrack).toBe('a-level-math1');
+    expect(migrated.store.activeTrack).toBe('m4-all');
     expect(migrated.store.completedSubtopics).toEqual(['sets-operations']);
     expect(migrated.store.pinnedFormulaIds).toEqual(['f-sets-1']);
 
@@ -172,6 +172,26 @@ describe('localStorageAdapter (F07)', () => {
       [PROGRESS_STORAGE_KEY]: JSON.stringify({ schemaVersion: -1 }),
     });
     expect(loadProgressStore(badNegative).warning?.code).toBe('CORRUPT_RECOVERED');
+  });
+
+  it('migrates legacy A-Level activeTrack values ("a-level-math1" and "a-level-math2") in localStorage smoothly to "m4-all"', () => {
+    for (const legacyTrack of ['a-level-math1', 'a-level-math2'] as const) {
+      const legacyPayload = JSON.stringify({
+        ...createDefaultProgressStore('2026-12-13T10:00:00.000Z'),
+        activeTrack: legacyTrack,
+        completedSubtopics: ['sets-operations', 'quadratic-vertex-form'],
+        bookmarkedQuestions: ['q-sets-1'],
+        pinnedFormulaIds: ['sets-inclusion-exclusion-3'],
+      });
+      const mem = createMemoryStorage({ [PROGRESS_STORAGE_KEY]: legacyPayload });
+      const loaded = loadProgressStore(mem, '2026-12-13T12:00:00.000Z');
+      expect(loaded.warning).toBeNull();
+      expect(loaded.store.schemaVersion).toBe(1);
+      expect(loaded.store.activeTrack).toBe('m4-all');
+      expect(loaded.store.completedSubtopics).toEqual(['sets-operations', 'quadratic-vertex-form']);
+      expect(loaded.store.bookmarkedQuestions).toEqual(['q-sets-1']);
+      expect(loaded.store.pinnedFormulaIds).toEqual(['sets-inclusion-exclusion-3']);
+    }
   });
 
   it('migrates legacy unversioned payloads with recognized progress keys while recovering empty/unknown objects (C2-4)', () => {
@@ -438,7 +458,7 @@ describe('exportImport (F07)', () => {
     const maliciousJson = `{
       "schemaVersion": 1,
       "updatedAt": "2026-12-13T09:00:00.000Z",
-      "activeTrack": "a-level-math1",
+      "activeTrack": "m4-all",
       "completedSubtopics": ["sets-1"],
       "bookmarkedSubtopics": [],
       "bookmarkedQuestions": [],
@@ -490,7 +510,7 @@ describe('exportImport (F07)', () => {
   it('merges immutably with union arrays, latest-timestamp conflict resolution (incl. resolvedAt), and 50-item history cap', () => {
     const current: UserProgressStoreV1 = deepFreeze({
       ...createDefaultProgressStore('2026-12-13T10:00:00.000Z'),
-      activeTrack: 'a-level-math1',
+      activeTrack: 'm4-all',
       completedSubtopics: ['sub-a', 'sub-b'],
       bookmarkedQuestions: ['q-1'],
       questionAttempts: {
@@ -522,7 +542,7 @@ describe('exportImport (F07)', () => {
 
     const incoming: UserProgressStoreV1 = {
       ...createDefaultProgressStore('2026-12-13T11:00:00.000Z'),
-      activeTrack: 'a-level-math2',
+      activeTrack: 'm4-term2',
       completedSubtopics: ['sub-b', 'sub-c'],
       bookmarkedQuestions: ['q-2'],
       questionAttempts: {
@@ -562,7 +582,7 @@ describe('exportImport (F07)', () => {
     expect(mergedRes.ok).toBe(true);
     if (mergedRes.ok) {
       const m = mergedRes.store;
-      expect(m.activeTrack).toBe('a-level-math2');
+      expect(m.activeTrack).toBe('m4-term2');
       expect(m.completedSubtopics).toEqual(['sub-a', 'sub-b', 'sub-c']);
       expect(m.bookmarkedQuestions).toEqual(['q-1', 'q-2']);
       // Synced bookmark preserved on q-1 despite incoming.bookmarked = false

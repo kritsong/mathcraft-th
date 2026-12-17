@@ -30,8 +30,8 @@ export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
 
   const pct = result.maxScore > 0 ? Math.round((result.score / result.maxScore) * 100) : 0;
   const scaled100 = result.maxScore > 0 ? Math.round((result.score / result.maxScore) * 1000) / 10 : 0;
-  const nationalMean100 = 20.4;
-  const diffFromMean = Math.round((scaled100 - nationalMean100) * 10) / 10;
+  const benchmark100 = 70;
+  const diffFromBenchmark = Math.round((scaled100 - benchmark100) * 10) / 10;
 
   const topicEntries = Object.entries(result.topicBreakdown) as Array<
     [TopicId, { correct: number; total: number; score: number; maxScore: number }]
@@ -62,7 +62,7 @@ export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
     <div data-testid="mock-results-view">
       <header className="page-header">
         <p className="page-eyebrow">Post-Exam Diagnostic Report · {result.titleTh}</p>
-        <h1 data-testid="page-heading">ผลวิเคราะห์คะแนนจำลองสอบ A-Level</h1>
+        <h1 data-testid="page-heading">ผลวิเคราะห์คะแนนจำลองสอบ ม.4</h1>
         <p className="page-lead">
           ข้อที่ตอบผิดถูกเพิ่มเข้าสู่ <strong>คลังข้อผิดพลาด</strong> และอัปเดตสถานะความพร้อมรายบทโดยอัตโนมัติแล้ว
         </p>
@@ -75,9 +75,11 @@ export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
             {result.score} / {result.maxScore} คะแนน ({pct}%)
           </div>
           <p className="mcq-option__distractor" style={{ margin: '6px 0 0' }}>
-            เทียบค่าเฉลี่ยระดับประเทศ A-Level คณิต 1 (~{nationalMean100}/100):{' '}
+            เทียบเกณฑ์มาตรฐานความแม่นยำ ม.4 ({benchmark100}/100):{' '}
             <strong>
-              {diffFromMean >= 0 ? `สูงกว่าค่าเฉลี่ย +${diffFromMean}` : `ต่ำกว่าค่าเฉลี่ย ${diffFromMean}`}{' '}
+              {diffFromBenchmark >= 0
+                ? `สูงกว่าเกณฑ์ +${diffFromBenchmark}`
+                : `ต่ำกว่าเกณฑ์ ${diffFromBenchmark}`}{' '}
               คะแนน (ฐาน 100)
             </strong>
           </p>
@@ -157,34 +159,34 @@ export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
       <aside
         className="mock-pro-promo"
         data-testid="mock-pro-upgrade-cta"
-        aria-label="ข้อแนะนำอัปคะแนนบทที่อ่อนที่สุดและแพ็กเกจ Pro Pass"
+        aria-label="ข้อแนะนำทบทวนบทที่ควรเสริมเพิ่มเติม"
       >
         <div className="mock-pro-promo__copy">
           <span className="mock-pro-promo__eyebrow">
             <Crown size={14} aria-hidden="true" />
             <span>
               {isPro
-                ? 'Pro Pass พร้อมใช้งาน · แผนเจาะจุดอ่อนหลังจำลองสอบ'
-                : 'จุดที่ทำคะแนนหายมากที่สุดในรอบนี้'}
+                ? 'สมาชิก ม.4 Pro · แนวทางทบทวนจุดอ่อนหลังสอบ'
+                : 'บทที่ควรกลับมาทบทวนก่อนในรอบนี้'}
             </span>
           </span>
           <p className="mock-pro-promo__title">
-            เร่งอุดรอยรั่วบท &ldquo;{weakestTopicTitle}&rdquo; (รอบนี้ทำได้ {weakestTopicPct}%)
+            เสริมความแม่นยำบท &ldquo;{weakestTopicTitle}&rdquo; (รอบนี้ทำได้ {weakestTopicPct}%)
           </p>
           <p className="mock-pro-promo__desc">
             {isPro
-              ? 'นำจุดอ่อนจากรอบนี้ไปจัดตารางเร่งสปีด 14 วันและฝึกซ้ำจนความแม่นยำเกิน 80% ได้ทันที'
-              : 'อัปเกรด MathCraft TH Pro Pass (เฉลี่ย ฿166/เดือน) เพื่อปลดล็อกแผนเร่งสปีด 14 วันและฝึกซ้ำอุดบทอ่อนจนทะลุเป้าคณะ'}
+              ? 'กลับไปทบทวนภาพอธิบายที่มาและฝึกโจทย์แยกบทจนความแม่นยำเกิน 80% ได้ทันที'
+              : 'ทำแบบวัดพื้นฐาน ม.4 เพื่อจัดตารางทบทวน 14 วัน หรือดูรายละเอียดแพ็กเกจสมาชิก ม.4 Pro'}
           </p>
         </div>
 
         <div className="mock-pro-promo__actions">
-          <Link to={ROUTES.PRICING} className="btn btn--primary btn--sm">
-            <span>{isPro ? 'จัดการสิทธิ์ Pro Pass' : 'ดูแพ็กเกจ Pro Pass'}</span>
+          <Link to={ROUTES.DIAGNOSTIC} className="btn btn--primary btn--sm">
+            <span>จัดแผนทบทวน 14 วัน</span>
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
-          <Link to={ROUTES.DIAGNOSTIC} className="btn btn--secondary btn--sm">
-            สร้างแผนเร่งคะแนน 14 วัน
+          <Link to={ROUTES.PRICING} className="btn btn--secondary btn--sm">
+            <span>{isPro ? 'ดูรายละเอียดสมาชิก' : 'ดูแพ็กเกจ ม.4 Pro'}</span>
           </Link>
         </div>
       </aside>

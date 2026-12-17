@@ -46,14 +46,27 @@ function assertRichTextLatex(text: string, context: string) {
 }
 
 describe('M4 Curriculum Data Bank Integrity (Zero-Stub, Strict KaTeX & Live Answer Keys)', () => {
-  it('enforces exact flagship counts across tracks, strands, topics, notes, questions, and flashcards', () => {
-    expect(EXAM_TRACKS).toHaveLength(2);
-    expect(STRANDS).toHaveLength(4);
+  it('enforces exact flagship ม.4 counts across tracks, strands, topics, notes, formulas, questions, and flashcards', () => {
+    expect(EXAM_TRACKS).toHaveLength(3);
+    expect(EXAM_TRACKS.map((t) => t.id)).toEqual(['m4-all', 'm4-term1', 'm4-term2']);
+    expect(STRANDS).toHaveLength(2);
+    expect(STRANDS.map((s) => s.id)).toEqual(['term-1', 'term-2']);
     expect(TOPICS).toHaveLength(6);
+    expect(TOPICS.map((t) => t.id)).toEqual([
+      'sets',
+      'logic',
+      'real-numbers',
+      'functions-quadratic',
+      'exp-log',
+      'conics',
+    ]);
+    for (const topic of TOPICS) {
+      expect(topic.gradeLevel).toBe('ม.4');
+    }
     expect(ALL_NOTES).toHaveLength(18);
     expect(ALL_QUESTIONS).toHaveLength(60);
     expect(ALL_FLASHCARDS).toHaveLength(54);
-    expect(ALL_FORMULAS.length).toBeGreaterThanOrEqual(18);
+    expect(ALL_FORMULAS).toHaveLength(28);
 
     // Unique IDs everywhere
     expect(new Set(ALL_NOTES.map((n) => n.id)).size).toBe(18);
@@ -189,10 +202,35 @@ describe('M4 Curriculum Data Bank Integrity (Zero-Stub, Strict KaTeX & Live Answ
     }
   });
 
-  it('matches all bilingual synonym pairs cleanly against SEARCH_CORPUS', () => {
-    for (const query of ['ดิฟ', 'asymptote', 'venn', 'ค่ามาตรฐาน', 'z', 'พาราโบลา']) {
+  it('matches all ม.4 bilingual synonym pairs cleanly against SEARCH_CORPUS', () => {
+    for (const query of [
+      'venn',
+      'เดอมอร์แกน',
+      'ตรรกศาสตร์',
+      'tautology',
+      'อสมการ',
+      'ค่าสัมบูรณ์',
+      'พาราโบลา',
+      'ลอการิทึม',
+      'log',
+      'asymptote',
+    ]) {
       const hits = searchCurriculum(query, SEARCH_CORPUS);
       expect(hits.length, `Expected search hits for "${query}"`).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it('contains zero third-party brand names across all curriculum data banks', () => {
+    const brandPattern = /3blue1brown|3b1b|brilliant|savemyexams/i;
+    const serialized = JSON.stringify({
+      EXAM_TRACKS,
+      STRANDS,
+      TOPICS,
+      ALL_NOTES,
+      ALL_FORMULAS,
+      ALL_QUESTIONS,
+      ALL_FLASHCARDS,
+    });
+    expect(serialized).not.toMatch(brandPattern);
   });
 });

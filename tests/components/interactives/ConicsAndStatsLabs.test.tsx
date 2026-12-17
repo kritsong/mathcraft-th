@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ConicsLab, StatsNormalLab } from '../../../src/features/interactives';
+import { ConicsLab, RealNumbersLab } from '../../../src/features/interactives';
 
-describe('Lab 5 — ConicsLab (lab-conics)', () => {
+describe('M.4 Term 2 Lab — ConicsLab (lab-conics)', () => {
   it('verifies Ellipse, Circle, 2-branch Hyperbola, IPST 4c Parabola, and Point-to-Line Distance', async () => {
     const user = userEvent.setup();
     const { container } = render(<ConicsLab />);
@@ -51,57 +51,8 @@ describe('Lab 5 — ConicsLab (lab-conics)', () => {
     expect(container.querySelectorAll('.katex-error')).toHaveLength(0);
     expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
   });
-});
 
-describe('Lab 6 — StatsNormalLab (lab-stats)', () => {
-  it('verifies IPST 2560 Descriptive Stats, outlier detection, n=1 guard, and Normal Z-Curve tab', async () => {
-    const user = userEvent.setup();
-    const { container } = render(<StatsNormalLab />);
-
-    expect(screen.getByTestId('lab-stats')).toHaveAttribute('data-lab-ready', 'true');
-    // Default with-outlier dataset: 12, 15, 18, 20, 22, 24, 25, 28, 30, 62
-    expect(screen.getByTestId('lab-stats-output-mean')).toHaveTextContent('25.60');
-    expect(screen.getByTestId('lab-stats-output-median')).toHaveTextContent('23');
-    expect(screen.getByTestId('lab-stats-output-sd-pop')).toHaveTextContent('13.24');
-    expect(screen.getByTestId('lab-stats-output-sd-sample')).toHaveTextContent('13.95');
-    expect(screen.getByTestId('lab-stats-output-q1')).toHaveTextContent('17.25');
-    expect(screen.getByTestId('lab-stats-output-q3')).toHaveTextContent('28.50');
-    expect(screen.getByTestId('lab-stats-output-iqr')).toHaveTextContent('11.25');
-    expect(screen.getByTestId('lab-stats-output-outliers')).toHaveTextContent('62');
-
-    // n = 1 dataset guard (sample SD undefined, zero NaN)
-    const datasetInput = screen.getByTestId('lab-stats-dataset-input');
-    fireEvent.change(datasetInput, { target: { value: '๔๒' } });
-    expect(screen.getByTestId('lab-stats-output-mean')).toHaveTextContent('42.00');
-    expect(screen.getByTestId('lab-stats-output-sd-sample')).toHaveTextContent('ไม่นิยาม');
-    expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
-
-    // Switch to Normal Z-Curve tab via normal-95 preset
-    await user.click(screen.getByTestId('lab-stats-preset-normal-95'));
-    expect(screen.getByTestId('lab-stats-z-mode')).toHaveValue('between');
-    expect(screen.getAllByTestId('lab-stats-z1-slider')).toHaveLength(1);
-    expect(screen.getAllByTestId('lab-stats-z2-slider')).toHaveLength(1);
-    expect(screen.getByTestId('lab-stats-output-prob')).toHaveTextContent('0.9500');
-
-    // Switch to left tail at z = 1.96 -> Phi = 0.9750, Legacy half = 0.4750
-    await user.selectOptions(screen.getByTestId('lab-stats-z-mode'), 'left');
-    expect(screen.queryByTestId('lab-stats-z2-slider')).not.toBeInTheDocument();
-    fireEvent.change(screen.getByTestId('lab-stats-z1-slider'), { target: { value: '1.96' } });
-    expect(screen.getByTestId('lab-stats-output-prob')).toHaveTextContent('0.9750');
-    expect(screen.getByTestId('lab-stats-output-phi-cum')).toHaveTextContent('0.9750');
-    expect(screen.getByTestId('lab-stats-output-phi-half')).toHaveTextContent('0.4750');
-
-    // Keyboard nudging on SVG z1 handle
-    const z1Handle = screen.getByTestId('lab-stats-z1-handle');
-    fireEvent.keyDown(z1Handle, { key: 'Home' });
-    expect(screen.getByTestId('lab-stats-output-prob')).toHaveTextContent('0.5000');
-    expect(screen.getByTestId('lab-stats-output-phi-half')).toHaveTextContent('0.0000');
-
-    expect(container.querySelectorAll('.katex-error')).toHaveLength(0);
-    expect(container.textContent).not.toMatch(/\bNaN\b|\bInfinity\b/);
-  });
-
-  it('enforces isotropic Conics SVG, tabpanel wiring, bounded dynamic ARIA, End/Shift/Home keys, 480x275 Box-Plot, and valid <dl>', async () => {
+  it('enforces isotropic Conics SVG, tabpanel wiring, bounded dynamic ARIA, End/Shift/Home keys, and valid <dl> across ConicsLab and RealNumbersLab', async () => {
     const user = userEvent.setup();
 
     const assertSlidersValid = (root: HTMLElement) => {
@@ -181,23 +132,14 @@ describe('Lab 6 — StatsNormalLab (lab-stats)', () => {
     assertSlidersValid(conicsContainer);
     unmountConics();
 
-    // StatsNormalLab
-    const { container: statsContainer } = render(<StatsNormalLab />);
-    expect(statsContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
-    const boxSvg = statsContainer.querySelector('svg.lab-svg')!;
-    expect(boxSvg).toHaveAttribute('role', 'img');
-    expect(boxSvg).toHaveAttribute('viewBox', '0 0 480 275');
+    // RealNumbersLab: valid <dl>, interactive SVG role="group", and valid ARIA sliders in both modes
+    const { container: realContainer } = render(<RealNumbersLab />);
+    expect(realContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
+    expect(realContainer.querySelector('svg.lab-svg')).toHaveAttribute('role', 'group');
+    assertSlidersValid(realContainer);
 
-    await user.click(screen.getByTestId('lab-stats-preset-normal-95'));
-    expect(statsContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
-    const normSvg = statsContainer.querySelector('svg.lab-svg')!;
-    expect(normSvg).toHaveAttribute('role', 'group');
-    assertSlidersValid(statsContainer);
-
-    // End key on z1 & z2 handles moves to 3.5
-    fireEvent.keyDown(screen.getByTestId('lab-stats-z1-handle'), { key: 'End' });
-    expect(screen.getByTestId('lab-stats-z1-handle')).toHaveAttribute('aria-valuenow', '3.5');
-    fireEvent.keyDown(screen.getByTestId('lab-stats-z2-handle'), { key: 'End' });
-    expect(screen.getByTestId('lab-stats-z2-handle')).toHaveAttribute('aria-valuenow', '3.5');
+    await user.click(screen.getByTestId('lab-real-numbers-preset-abs-less'));
+    expect(realContainer.querySelectorAll('dl > div > :not(dt):not(dd)')).toHaveLength(0);
+    assertSlidersValid(realContainer);
   });
 });

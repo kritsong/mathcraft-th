@@ -38,75 +38,75 @@ const QUICK_JUMP_ITEMS: readonly QuickJumpItem[] = [
   })),
   {
     id: 'topic-sets',
-    titleTh: 'บทที่ 1: เซต (Sets) & แผนภาพเวนน์',
+    titleTh: 'บทที่ 1: เซต & แผนภาพเวนน์',
     descriptionTh: 'สรุปเนื้อหา ยูเนียน อินเตอร์เซกชัน กฎเดอมอร์แกน และหลักการรวมเข้า-ตัดออก',
-    categoryTh: 'บทเรียน ม.4',
+    categoryTh: 'บทเรียน ม.4 เทอม 1',
     route: buildNotePath('sets', 'sets-operations'),
     keywords: 'เซต sets venn เวนน์ เดอมอร์แกน de morgan ยูเนียน อินเตอร์เซกชัน',
   },
   {
-    id: 'topic-quadratic',
-    titleTh: 'บทที่ 2: ความสัมพันธ์และฟังก์ชันกำลังสอง',
-    descriptionTh: 'รูปมาตรฐาน รูปจุดยอด ดิสคริมิแนนต์ โดเมน เรนจ์ และพาราโบลา',
-    categoryTh: 'บทเรียน ม.4',
-    route: buildNotePath('functions-quadratic', 'quadratic-vertex-form'),
-    keywords: 'ฟังก์ชัน กำลังสอง พาราโบลา quadratic parabola vertex discriminant จุดยอด',
+    id: 'topic-logic',
+    titleTh: 'บทที่ 2: ตรรกศาสตร์ & ตัวบ่งปริมาณ',
+    descriptionTh: 'ประพจน์ ตารางค่าความจริง สมมูล นิเสธ สัจนิรันดร์ และตัวบ่งปริมาณ',
+    categoryTh: 'บทเรียน ม.4 เทอม 1',
+    route: buildNotePath('logic', 'logic-propositions-tables'),
+    keywords: 'ตรรกศาสตร์ logic ประพจน์ สัจนิรันดร์ สมมูล นิเสธ ตารางค่าความจริง tautology',
   },
   {
-    id: 'topic-trig',
-    titleTh: 'บทที่ 3: ฟังก์ชันตรีโกณมิติ & วงกลมหนึ่งหน่วย',
-    descriptionTh: 'ค่า sin cos tan มุมพิเศษ เอกลักษณ์ตรีโกณมิติ และกราฟคลื่น',
-    categoryTh: 'บทเรียน ม.5',
-    route: buildNotePath('trig', 'unit-circle-trig'),
-    keywords: 'ตรีโกณ ตรีโกณมิติ trig sin cos tan วงกลมหนึ่งหน่วย unit circle radian เรเดียน',
+    id: 'topic-real-numbers',
+    titleTh: 'บทที่ 3: จำนวนจริง อสมการ & ค่าสัมบูรณ์',
+    descriptionTh: 'ทฤษฎีบทเศษเหลือ หารสังเคราะห์ เส้นจำนวนอสมการพหุนาม และค่าสัมบูรณ์',
+    categoryTh: 'บทเรียน ม.4 เทอม 1',
+    route: buildNotePath('real-numbers', 'real-polynomial-factoring'),
+    keywords: 'จำนวนจริง real numbers พหุนาม อสมการ เส้นจำนวน ค่าสัมบูรณ์ inequality absolute',
+  },
+  {
+    id: 'topic-quadratic',
+    titleTh: 'บทที่ 4: ความสัมพันธ์และฟังก์ชัน',
+    descriptionTh: 'รูปมาตรฐาน รูปจุดยอด ดิสคริมิแนนต์ โดเมน เรนจ์ อินเวอร์ส และพาราโบลา',
+    categoryTh: 'บทเรียน ม.4 เทอม 2',
+    route: buildNotePath('functions-quadratic', 'quadratic-vertex-form'),
+    keywords: 'ฟังก์ชัน กำลังสอง พาราโบลา quadratic parabola vertex discriminant จุดยอด โดเมน เรนจ์',
+  },
+  {
+    id: 'topic-exp-log',
+    titleTh: 'บทที่ 5: เอกซ์โพเนนเชียลและลอการิทึม',
+    descriptionTh: 'เลขยกกำลัง กราฟ a^x และ log_a x สะท้อนข้ามแกน y=x สมการและอสมการ',
+    categoryTh: 'บทเรียน ม.4 เทอม 2',
+    route: buildNotePath('exp-log', 'exp-powers-graphs'),
+    keywords: 'เอกซ์โพเนนเชียล ลอการิทึม exponential logarithm log เลขยกกำลัง',
   },
   {
     id: 'topic-conics',
-    titleTh: 'บทที่ 4: เรขาคณิตวิเคราะห์และภาคตัดกรวย',
+    titleTh: 'บทที่ 6: เรขาคณิตวิเคราะห์และภาคตัดกรวย',
     descriptionTh: 'วงกลม วงรี ไฮเพอร์โบลา พาราโบลา และระยะห่างจากจุดถึงเส้นตรง',
-    categoryTh: 'บทเรียน ม.4',
+    categoryTh: 'บทเรียน ม.4 เทอม 2',
     route: buildNotePath('conics', 'ellipse-hyperbola'),
     keywords: 'ภาคตัดกรวย conics วงกลม วงรี ไฮเพอร์โบลา เส้นกำกับ asymptote โฟกัส focus',
-  },
-  {
-    id: 'topic-statistics',
-    titleTh: 'บทที่ 5: สถิติและการแจกแจงปกติมาตรฐาน (Z)',
-    descriptionTh: 'ค่าเฉลี่ย มัธยฐาน ฐานนิยม ควอร์ไทล์ แผนภาพกล่อง ค่านอกเกณฑ์ และตาราง Z สสวท. 2560',
-    categoryTh: 'บทเรียน ม.6',
-    route: buildNotePath('statistics', 'normal-distribution-z'),
-    keywords: 'สถิติ statistics ค่ามาตรฐาน z score normal box plot แผนภาพกล่อง ควอร์ไทล์ iqr',
-  },
-  {
-    id: 'topic-calculus',
-    titleTh: 'บทที่ 6: แคลคูลัสเบื้องต้น (อนุพันธ์และอินทิกรัล)',
-    descriptionTh: 'ลิมิต อนุพันธ์ เส้นสัมผัส ความชัน ค่าสูงสุด-ต่ำสุด และอินทิกรัลจำกัดเขต',
-    categoryTh: 'บทเรียน ม.6',
-    route: buildNotePath('calculus', 'derivatives-tangent'),
-    keywords: 'แคลคูลัส calculus ดิฟ อนุพันธ์ อินทิกรัล อินทิเกรต derivative integral tangent',
   },
   {
     id: 'lab-quadratic',
     titleTh: 'แล็บพาราโบลาและฟังก์ชันกำลังสอง',
     descriptionTh: 'ลากจุดยอดและปรับค่า a, b, c, h, k แบบเรียลไทม์',
-    categoryTh: 'แล็บโต้ตอบ',
+    categoryTh: 'ห้องทดลองกราฟ',
     route: buildLabPath('lab-quadratic'),
     keywords: 'lab quadratic พาราโบลา แล็บ กราฟกำลังสอง',
   },
   {
-    id: 'lab-calculus',
-    titleTh: 'แล็บอนุพันธ์และอินทิกรัลจำกัดเขต',
-    descriptionTh: 'ทดลองเส้นตัด เส้นสัมผัส และผลบวกรีมันน์เทียบพื้นที่จริง',
-    categoryTh: 'แล็บโต้ตอบ',
-    route: buildLabPath('lab-calculus'),
-    keywords: 'lab calculus ดิฟ อินทิกรัล รีมันน์ riemann แล็บ',
+    id: 'lab-exp-log',
+    titleTh: 'แล็บกราฟเอกซ์โพเนนเชียลและลอการิทึม',
+    descriptionTh: 'ปรับฐาน a สังเกตฟังก์ชันเพิ่ม-ลด และเงาสะท้อนข้ามเส้น y = x',
+    categoryTh: 'ห้องทดลองกราฟ',
+    route: buildLabPath('lab-exp-log'),
+    keywords: 'lab exp log เอกซ์โพ ลอก exponential logarithm แล็บ',
   },
   {
     id: 'practice-sets',
-    titleTh: 'ฝึกทำโจทย์บทเซต (A-Level คณิต 1 & 2)',
-    descriptionTh: 'คัดกรองโจทย์บทเซตพร้อมเฉลยและเกณฑ์คะแนน',
+    titleTh: 'ฝึกทำโจทย์บทเซต (ม.4 เทอม 1)',
+    descriptionTh: 'ฝึกโจทย์บทเซตพร้อมคำใบ้และเฉลยทีละขั้น',
     categoryTh: 'คลังโจทย์',
     route: buildPracticePath({ topic: 'sets' }),
-    keywords: 'โจทย์ เซต practice sets แนวข้อสอบ',
+    keywords: 'โจทย์ เซต practice sets แนวข้อสอบ ม.4',
   },
 ];
 
@@ -346,7 +346,7 @@ export function AppShell({
           isOpen={isQuickSearchOpen}
           onClose={() => setIsQuickSearchOpen(false)}
           title="ค้นหาด่วนและไปที่บทเรียน"
-          description="พิมพ์ชื่อบทเรียน ภาษาไทยหรืออังกฤษ เช่น เซต, แคลคูลัส, ดิฟ, พาราโบลา, trig หรือ กด Ctrl+K"
+          description="พิมพ์ชื่อบทเรียน ภาษาไทยหรืออังกฤษ เช่น เซต, ตรรกศาสตร์, อสมการ, พาราโบลา, log หรือ กด Ctrl+K"
           size="md"
           testId="global-search-modal"
         >
@@ -359,7 +359,7 @@ export function AppShell({
                 data-testid="global-search-input"
                 data-autofocus=""
                 aria-label="ค้นหาบทเรียน สูตร หรือห้องทดลอง"
-                placeholder="ค้นหา เช่น เซต, พาราโบลา, ดิฟ, ตรีโกณ, mock..."
+                placeholder="ค้นหา เช่น เซต, ตรรกศาสตร์, อสมการ, พาราโบลา, log, วงรี..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />

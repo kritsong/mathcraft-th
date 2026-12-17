@@ -8,7 +8,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
     titleTh: 'รูปมาตรฐาน รูปจุดยอด และการแปลงรูปกำลังสองสมบูรณ์',
     titleEn: 'Standard Form, Vertex Form & Completing the Square',
     readTimeMin: 8,
-    examTrack: 'both',
+    examTrack: 'term2',
     examWeightBadgeTh: 'พื้นฐานสำคัญออกสอบทุกปี (คณิต 1 & 2)',
     learningObjectivesTh: [
       'แปลงสมการฟังก์ชันกำลังสองจากรูปมาตรฐาน $f(x) = ax^2 + bx + c$ เป็นรูปจุดยอด $f(x) = a(x - h)^2 + k$ ได้อย่างรวดเร็ว',
@@ -129,7 +129,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
         id: 'quad-vertex-formula',
         topicId: 'functions-quadratic',
         subtopicId: 'quadratic-vertex-form',
-        examTrack: 'both',
+        examTrack: 'term2',
         titleTh: 'รูปจุดยอดและพิกัดจุดยอดพาราโบลา',
         latex: 'f(x) = a(x-h)^2 + k,\\qquad h = -\\frac{b}{2a},\\quad k = f(h) = \\frac{4ac - b^2}{4a}',
         variablesTh: [
@@ -156,7 +156,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
     titleTh: 'ดิสคริมิแนนต์ รากของสมการ และความสัมพันธ์เวียต',
     titleEn: 'Discriminant, Roots & Vieta Formulas',
     readTimeMin: 8,
-    examTrack: 'both',
+    examTrack: 'term2',
     examWeightBadgeTh: 'ออกสอบบ่อยในโจทย์หาช่วงค่าพารามิเตอร์ $k$',
     learningObjectivesTh: [
       'จำแนกจำนวนและชนิดของรากสมการกำลังสองจากค่าดิสคริมิแนนต์ $\\Delta = b^2 - 4ac$ ได้ทันที',
@@ -273,7 +273,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
         id: 'quad-discriminant-vieta',
         topicId: 'functions-quadratic',
         subtopicId: 'quadratic-discriminant-roots',
-        examTrack: 'both',
+        examTrack: 'term2',
         titleTh: 'สูตรคำตอบกำลังสอง ดิสคริมิแนนต์ และความสัมพันธ์เวียต',
         latex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a},\\qquad \\alpha + \\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}',
         variablesTh: [
@@ -300,7 +300,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
     titleTh: 'โดเมน เรนจ์ บนช่วงจำกัด และโจทย์ประยุกต์ค่าสูงสุด-ต่ำสุด',
     titleEn: 'Restricted Domain, Range & Optimization Applications',
     readTimeMin: 8,
-    examTrack: 'both',
+    examTrack: 'term2',
     examWeightBadgeTh: 'โจทย์ประยุกต์ยอดฮิตใน A-Level คณิต 1 & 2',
     learningObjectivesTh: [
       'หาค่าสูงสุดและค่าต่ำสุดของฟังก์ชันกำลังสองเมื่อกำหนดโดเมนเป็นช่วงปิด $[p, q]$ ได้อย่างแม่นยำ',
@@ -407,7 +407,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
         id: 'quad-factored-midpoint',
         topicId: 'functions-quadratic',
         subtopicId: 'quadratic-domain-range-apps',
-        examTrack: 'both',
+        examTrack: 'term2',
         titleTh: 'จุดยอดจากรูปแยกตัวประกอบ',
         latex: '\\begin{gathered} f(x) = a(x - r_1)(x - r_2) \\\\[4pt] h = \\frac{r_1 + r_2}{2},\\quad k = f(h) \\end{gathered}',
         variablesTh: [

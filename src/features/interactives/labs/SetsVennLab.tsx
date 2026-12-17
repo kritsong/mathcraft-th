@@ -596,7 +596,7 @@ export function SetsVennLab({ initialPresetId, compact = false }: InteractiveLab
       titleTh="ห้องทดลองเซตและแผนภาพเวนน์ (Venn Diagram)"
       subtitleTh="พิมพ์นิพจน์เซตหรือคลิกแรเงาแต่ละบริเวณย่อยเพื่อตรวจสอบกฎเดอมอร์แกนและสูตรการนับ"
       gradeLabel="ม.4"
-      trackLabel="A-Level คณิต 1 & 2"
+      trackLabel="ม.4 เทอม 1"
       presets={LAB_PRESETS_BY_ID['lab-sets']}
       activePresetId={state.activePresetId}
       onSelectPreset={handleSelectPreset}
@@ -607,7 +607,7 @@ export function SetsVennLab({ initialPresetId, compact = false }: InteractiveLab
       controls={controls}
       readouts={readouts}
       footerNote={
-        <Callout variant="tip" title="ทริคทำโจทย์เซต A-Level (เช่น TCAS68 ข้อ 29)">
+        <Callout variant="tip" title="ทริคทำโจทย์เซต ม.4 (แผนภาพเวนน์ 3 เซต)">
           เมื่อโจทย์ให้ข้อมูลส่วนร่วมหลายเซต เช่น <MathFormula latex="n(A \cap B), n(A \cap C), n(A \cap B \cap C)" /> ให้เริ่มเติมตัวเลขจาก{' '}
           <strong>บริเวณตรงกลางในสุด</strong> (<MathFormula latex="A \cap B \cap C" />) แล้วค่อยลบออกทีละชั้นเพื่อหาบริเวณเฉพาะด้านนอก
         </Callout>

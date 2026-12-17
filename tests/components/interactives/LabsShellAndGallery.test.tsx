@@ -101,21 +101,30 @@ describe('InteractiveLabsPage — Gallery & Detail Routes', () => {
 
     expect(screen.getByTestId('labs-gallery-page')).toBeInTheDocument();
     expect(container.querySelectorAll('h1')).toHaveLength(1);
-    expect(screen.getByTestId('page-heading')).toHaveTextContent('ห้องทดลองคณิตศาสตร์โต้ตอบ');
+    expect(screen.getByTestId('page-heading')).toHaveTextContent('ห้องทดลองกราฟและแผนภาพโต้ตอบ');
 
     for (const lab of LAB_CATALOG) {
       expect(screen.getByTestId(`lab-gallery-card-${lab.id}`)).toBeInTheDocument();
       expect(screen.getByTestId(`lab-gallery-open-${lab.id}`)).toBeInTheDocument();
     }
 
-    // Filter to A-Level Math 2 -> 3 shared labs (sets, quadratic, stats)
-    await user.click(screen.getByTestId('labs-filter-math2'));
+    // Filter to ม.4 Term 1 -> 3 semester-1 labs (sets, logic, real-numbers)
+    await user.click(screen.getByTestId('labs-filter-term1'));
     expect(screen.getByTestId('lab-gallery-card-lab-sets')).toBeInTheDocument();
-    expect(screen.getByTestId('lab-gallery-card-lab-quadratic')).toBeInTheDocument();
-    expect(screen.getByTestId('lab-gallery-card-lab-stats')).toBeInTheDocument();
-    expect(screen.queryByTestId('lab-gallery-card-lab-calculus')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('lab-gallery-card-lab-trig')).not.toBeInTheDocument();
+    expect(screen.getByTestId('lab-gallery-card-lab-logic')).toBeInTheDocument();
+    expect(screen.getByTestId('lab-gallery-card-lab-real-numbers')).toBeInTheDocument();
+    expect(screen.queryByTestId('lab-gallery-card-lab-quadratic')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('lab-gallery-card-lab-exp-log')).not.toBeInTheDocument();
     expect(screen.queryByTestId('lab-gallery-card-lab-conics')).not.toBeInTheDocument();
+
+    // Filter to ม.4 Term 2 -> 3 semester-2 labs (quadratic, exp-log, conics)
+    await user.click(screen.getByTestId('labs-filter-term2'));
+    expect(screen.getByTestId('lab-gallery-card-lab-quadratic')).toBeInTheDocument();
+    expect(screen.getByTestId('lab-gallery-card-lab-exp-log')).toBeInTheDocument();
+    expect(screen.getByTestId('lab-gallery-card-lab-conics')).toBeInTheDocument();
+    expect(screen.queryByTestId('lab-gallery-card-lab-sets')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('lab-gallery-card-lab-logic')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('lab-gallery-card-lab-real-numbers')).not.toBeInTheDocument();
   });
 
   it('mounts every valid /labs/:labId route with single h1, data-lab-ready, zero NaN/Infinity, and zero KaTeX errors', () => {
@@ -144,10 +153,15 @@ describe('InteractiveLabsPage — Gallery & Detail Routes', () => {
     );
     r2.unmount();
 
-    const r3 = renderLabsRoute('/labs/lab-trig?preset=unknown-xyz');
-    expect(screen.getByTestId('lab-trig')).toHaveAttribute('data-lab-ready', 'true');
-    expect(screen.getByTestId('lab-trig-output-deg')).toHaveTextContent('30°');
+    const r3 = renderLabsRoute('/labs/lab-logic?preset=unknown-xyz');
+    expect(screen.getByTestId('lab-logic')).toHaveAttribute('data-lab-ready', 'true');
+    expect(screen.getByTestId('lab-logic-output-verdict')).toHaveTextContent('สมมูลกันทุกกรณี');
     r3.unmount();
+
+    const r4 = renderLabsRoute('/labs/lab-exp-log?preset=decay-half');
+    expect(screen.getByTestId('lab-exp-log')).toHaveAttribute('data-lab-ready', 'true');
+    expect(screen.getByTestId('lab-explog-output-monotonicity')).toHaveTextContent('ฟังก์ชันลด');
+    r4.unmount();
   });
 
   it('recovers gracefully on invalid :labId routes including prototype keys', () => {

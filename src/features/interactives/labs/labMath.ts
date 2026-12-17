@@ -10,6 +10,77 @@ import type { LabId, LabPreset } from '../../../types';
    -------------------------------------------------------------------------- */
 
 export const LAB_PRESETS_BY_ID: Record<LabId, LabPreset[]> = {
+  'lab-sets': [
+    {
+      id: 'tcas68-q29',
+      labelTh: 'โจทย์ 3 เซต: A - (B ∪ C)',
+      descriptionTh: 'n(A)=40, n(A∩B)=27, n(A∩C)=21, n(A∩B∩C)=10 ⇒ n(A-(B∪C)) = 2',
+    },
+    {
+      id: 'demorgan-union',
+      labelTh: "เดอมอร์แกน (A ∪ B)'",
+      descriptionTh: "คอมพลีเมนต์ของยูเนียน (A ∪ B)' เท่ากับ A' ∩ B'",
+    },
+    {
+      id: 'demorgan-inter',
+      labelTh: "เดอมอร์แกน A' ∩ B'",
+      descriptionTh: "อินเตอร์เซกชันของคอมพลีเมนต์ A' ∩ B' ให้บิตมาสก์เดียวกับ (A ∪ B)'",
+    },
+    {
+      id: 'sym-diff',
+      labelTh: 'ผลต่างสมมาตร A △ B',
+      descriptionTh: 'สมาชิกที่อยู่ใน A หรือ B แต่ไม่อยู่พร้อมกันทั้งสองเซต',
+    },
+    {
+      id: 'triple-inter',
+      labelTh: 'ส่วนร่วม 3 เซต A ∩ B ∩ C',
+      descriptionTh: 'สมาชิกที่อยู่ร่วมกันทั้งเซต A, B และ C',
+    },
+  ],
+  'lab-logic': [
+    {
+      id: 'implication',
+      labelTh: 'ถ้า...แล้ว (p → q ≡ ~p ∨ q)',
+      descriptionTh: 'ตรวจสอบสมมูลพื้นฐานของตัวเชื่อมท่าทางเงื่อนไข p → q กับ ~p ∨ q',
+    },
+    {
+      id: 'demorgan',
+      labelTh: 'เดอมอร์แกน ~(p ∧ q)',
+      descriptionTh: 'นิเสธของ "และ": ~(p ∧ q) สมมูลกับ ~p ∨ ~q ทุกกรณี',
+    },
+    {
+      id: 'contrapositive',
+      labelTh: 'แย้งสลับที่ (p → q ≡ ~q → ~p)',
+      descriptionTh: 'รูปแบบแย้งสลับที่ให้ค่าความจริงตรงกับ p → q ทุกแถว',
+    },
+    {
+      id: 'quantifier',
+      labelTh: 'ตัวบ่งปริมาณ ∀x, ∃x',
+      descriptionTh: 'ประเมินค่าความจริงของ ∀x[P(x)] และ ∃x[P(x)] บนเอกภพสัมพัทธ์ U = {-2, -1, 0, 1, 2}',
+    },
+  ],
+  'lab-real-numbers': [
+    {
+      id: 'cubic-sign',
+      labelTh: 'พหุนาม (x+3)(x-1)(x-4) ≤ 0',
+      descriptionTh: 'เส้นจำนวนสลับเครื่องหมาย - / + / - / + พร้อมจุดทึบที่รากทั้ง 3 ค่า',
+    },
+    {
+      id: 'even-power',
+      labelTh: 'กำลังคู่ (x+2)(x-1)²(x-4) > 0',
+      descriptionTh: 'สังเกตว่าเมื่อผ่านรากกำลังคู่ x = 1 เครื่องหมายไม่สลับ (- ทั้งสองข้าง)',
+    },
+    {
+      id: 'abs-less',
+      labelTh: 'ค่าสัมบูรณ์ |x - 2| < 3',
+      descriptionTh: 'ระยะห่างจากจุดกึ่งกลาง a = 2 น้อยกว่า r = 3 ได้ช่วงเปิด (-1, 5)',
+    },
+    {
+      id: 'abs-greater',
+      labelTh: 'ค่าสัมบูรณ์ |x + 1| ≥ 2',
+      descriptionTh: 'ระยะห่างจากจุดกึ่งกลาง a = -1 อย่างน้อย r = 2 ได้ (-∞, -3] ∪ [1, ∞)',
+    },
+  ],
   'lab-quadratic': [
     {
       id: 'two-roots',
@@ -32,75 +103,26 @@ export const LAB_PRESETS_BY_ID: Record<LabId, LabPreset[]> = {
       descriptionTh: 'f(x) = 2x - 4 (กรณีลดรูปเมื่อ a = 0)',
     },
   ],
-  'lab-trig': [
+  'lab-exp-log': [
     {
-      id: 'q1-30',
-      labelTh: 'มุม 30° (Q1)',
-      descriptionTh: 'มุมพิเศษ π/6 ค่า sin = 1/2, cos = √3/2',
+      id: 'growth-base2',
+      labelTh: 'ฟังก์ชันเพิ่ม (a = 2)',
+      descriptionTh: 'ฐาน a = 2 > 1: ทั้ง y = 2ˣ และ y = log₂ x เป็นฟังก์ชันเพิ่ม',
     },
     {
-      id: 'asymptote-90',
-      labelTh: 'มุม 90° (เส้นกำกับ tan)',
-      descriptionTh: 'มุม π/2 ค่า cos = 0 และ tan ไม่นิยาม',
+      id: 'decay-half',
+      labelTh: 'ฟังก์ชันลด (a = 0.5)',
+      descriptionTh: 'ฐาน 0 < a = 0.5 < 1: ทั้ง y = (0.5)ˣ และ y = log₀.₅ x เป็นฟังก์ชันลด',
     },
     {
-      id: 'q2-135',
-      labelTh: 'มุม 135° (Q2)',
-      descriptionTh: 'มุม 3π/4 ในจตุภาคที่ 2 (sin เป็นบวก, cos และ tan ติดลบ)',
+      id: 'mirror-inverse',
+      labelTh: 'สะท้อนข้ามแกน y = x (a = 2.5)',
+      descriptionTh: 'เทียบจุด P(t, aᵗ) กับจุดสะท้อน P′(aᵗ, t) ข้ามเส้นสมมาตร y = x',
     },
     {
-      id: 'axis-180',
-      labelTh: 'มุม 180° (บนแกน x)',
-      descriptionTh: 'มุม π บนแกน -x (sin = 0, cos = -1, tan = 0)',
-    },
-  ],
-  'lab-calculus': [
-    {
-      id: 'cubic-tangent',
-      labelTh: 'เส้นสัมผัส x³ - 3x',
-      descriptionTh: 'ความชันที่ x₀ = 2 มีค่า f′(2) = 9 และเส้นสัมผัส y = 9x - 16',
-    },
-    {
-      id: 'critical-point',
-      labelTh: 'จุดวิกฤต f′(x₀) = 0',
-      descriptionTh: 'จุดต่ำสุดสัมพัทธ์ที่ x₀ = 1 เส้นสัมผัสขนานแกน x',
-    },
-    {
-      id: 'quad-integral',
-      labelTh: 'ปริพันธ์ x² บน [0, 3]',
-      descriptionTh: 'เปรียบเทียบผลบวกรีมันน์กับปริพันธ์แม่นตรง = 9',
-    },
-    {
-      id: 'signed-area',
-      labelTh: 'พื้นที่ติดลบ [-1, 2]',
-      descriptionTh: 'f(x) = x³ - 3x บน [-1, 2]: ปริพันธ์ -0.75 vs พื้นที่เรขาคณิต 3.75',
-    },
-  ],
-  'lab-sets': [
-    {
-      id: 'tcas68-q29',
-      labelTh: 'TCAS68 ข้อ 29: A - (B ∪ C)',
-      descriptionTh: 'n(A)=40, n(A∩B)=27, n(A∩C)=21, n(A∩B∩C)=10 ⇒ n(A-(B∪C)) = 2',
-    },
-    {
-      id: 'demorgan-union',
-      labelTh: "เดอมอร์แกน (A ∪ B)'",
-      descriptionTh: "คอมพลีเมนต์ของยูเนียน (A ∪ B)' เท่ากับ A' ∩ B'",
-    },
-    {
-      id: 'demorgan-inter',
-      labelTh: "เดอมอร์แกน A' ∩ B'",
-      descriptionTh: "อินเตอร์เซกชันของคอมพลีเมนต์ A' ∩ B' ให้บิตมาสก์เดียวกับ (A ∪ B)'",
-    },
-    {
-      id: 'sym-diff',
-      labelTh: 'ผลต่างสมมาตร A △ B',
-      descriptionTh: 'สมาชิกที่อยู่ใน A หรือ B แต่ไม่อยู่พร้อมกันทั้งสองเซต',
-    },
-    {
-      id: 'triple-inter',
-      labelTh: 'ส่วนร่วม 3 เซต A ∩ B ∩ C',
-      descriptionTh: 'สมาชิกที่อยู่ร่วมกันทั้งเซต A, B และ C',
+      id: 'base-3',
+      labelTh: 'ฐาน a = 3 (ชันเร็วขึ้น)',
+      descriptionTh: 'เปรียบเทียบอัตราการเติบโตของ y = 3ˣ และ y = log₃ x เมื่อฐานใหญ่ขึ้น',
     },
   ],
   'lab-conics': [
@@ -128,28 +150,6 @@ export const LAB_PRESETS_BY_ID: Record<LabId, LabPreset[]> = {
       id: 'line-dist-345',
       labelTh: 'ระยะจุดถึงเส้นตรง (d=4)',
       descriptionTh: 'ระยะจาก P(2, 6) ถึงเส้นตรง 3x + 4y - 10 = 0 เท่ากับ 4',
-    },
-  ],
-  'lab-stats': [
-    {
-      id: 'with-outlier',
-      labelTh: 'มีค่านอกเกณฑ์ (62)',
-      descriptionTh: 'ชุดข้อมูล สสวท. 2560 ที่มีค่านอกเกณฑ์ 62 เหนือรั้วบน 45.375',
-    },
-    {
-      id: 'balanced',
-      labelTh: 'ข้อมูลสมมาตร',
-      descriptionTh: 'ค่าเฉลี่ย มัธยฐาน และฐานนิยมเท่ากันที่ 20 ไม่มีค่านอกเกณฑ์',
-    },
-    {
-      id: 'skewed-right',
-      labelTh: 'ข้อมูลเบ้ขวา',
-      descriptionTh: 'หางข้อมูลยาวไปทางขวา ค่าเฉลี่ยสูงกว่ามัธยฐาน',
-    },
-    {
-      id: 'normal-95',
-      labelTh: 'โค้งปกติ 95% (±1.96)',
-      descriptionTh: 'พื้นที่ใต้โค้งปกติมาตรฐาน P(-1.96 ≤ Z ≤ 1.96) ≈ 0.9500',
     },
   ],
 };
@@ -3335,3 +3335,853 @@ export function sampleNormalCurve(
   }
   return pts;
 }
+
+/* --------------------------------------------------------------------------
+   8. Grade 10 (M.4) — Propositional Logic & Quantifiers (`lab-logic`)
+   -------------------------------------------------------------------------- */
+
+export type LogicPairId =
+  | 'implication'
+  | 'demorgan'
+  | 'contrapositive'
+  | 'demorgan-or'
+  | 'converse-trap';
+
+export type QuantifierPredicateId = 'x2-ge-0' | 'x2-eq-4' | 'x-gt-0' | 'x2-lt-0';
+
+export const QUANTIFIER_UNIVERSE = [-2, -1, 0, 1, 2] as const;
+
+export interface LogicPairDefinition {
+  id: LogicPairId;
+  titleTh: string;
+  lhsPlain: string;
+  rhsPlain: string;
+  lhsLatex: string;
+  rhsLatex: string;
+  midLhsPlain?: string;
+  midRhs1Plain?: string;
+  midRhs2Plain?: string;
+  summaryTh: string;
+}
+
+export interface LogicTruthRow {
+  p: boolean;
+  q: boolean;
+  lhs: boolean;
+  rhs: boolean;
+  iff: boolean;
+  midLhs?: boolean;
+  midRhs1?: boolean;
+  midRhs2?: boolean;
+}
+
+export interface LogicPairAnalysis {
+  pair: LogicPairDefinition;
+  rows: LogicTruthRow[];
+  isEquivalent: boolean;
+  isTautology: boolean;
+  counterexample: LogicTruthRow | null;
+  verdictTh: string;
+  formulaLatex: string;
+}
+
+export const LOGIC_PAIRS: Record<LogicPairId, LogicPairDefinition> = {
+  implication: {
+    id: 'implication',
+    titleTh: 'เปลี่ยนรูปตัวเชื่อม ถ้า...แล้ว',
+    lhsPlain: 'p → q',
+    rhsPlain: '~p ∨ q',
+    lhsLatex: 'p \\to q',
+    rhsLatex: '\\sim p \\lor q',
+    midRhs1Plain: '~p',
+    summaryTh: 'ข้อความเงื่อนไข p → q เป็นเท็จเฉพาะกรณี p จริงและ q เท็จ ซึ่งตรงกับ ~p ∨ q ทุกกรณี',
+  },
+  demorgan: {
+    id: 'demorgan',
+    titleTh: 'กฎเดอมอร์แกน (นิเสธของ "และ")',
+    lhsPlain: '~(p ∧ q)',
+    rhsPlain: '~p ∨ ~q',
+    lhsLatex: '\\sim(p \\land q)',
+    rhsLatex: '\\sim p \\lor \\sim q',
+    midLhsPlain: 'p ∧ q',
+    midRhs1Plain: '~p',
+    midRhs2Plain: '~q',
+    summaryTh: 'เมื่อกระจายนิเสธเข้าวงเล็บ ตัวเชื่อม ∧ จะสลับเป็น ∨ ทันที',
+  },
+  contrapositive: {
+    id: 'contrapositive',
+    titleTh: 'รูปแบบแย้งสลับที่ (Contrapositive)',
+    lhsPlain: 'p → q',
+    rhsPlain: '~q → ~p',
+    lhsLatex: 'p \\to q',
+    rhsLatex: '\\sim q \\to \\sim p',
+    midRhs1Plain: '~q',
+    midRhs2Plain: '~p',
+    summaryTh: 'สลับที่หน้า-หลังพร้อมใส่นิเสธทั้งสองข้าง จะได้ประพจน์ที่สมมูลกับ p → q เสมอ',
+  },
+  'demorgan-or': {
+    id: 'demorgan-or',
+    titleTh: 'กฎเดอมอร์แกน (นิเสธของ "หรือ")',
+    lhsPlain: '~(p ∨ q)',
+    rhsPlain: '~p ∧ ~q',
+    lhsLatex: '\\sim(p \\lor q)',
+    rhsLatex: '\\sim p \\land \\sim q',
+    midLhsPlain: 'p ∨ q',
+    midRhs1Plain: '~p',
+    midRhs2Plain: '~q',
+    summaryTh: 'นิเสธของ "หรือ" ต้องเปลี่ยนตัวเชื่อม ∨ เป็น ∧ และใส่นิเสธทั้งสองประพจน์ย่อย',
+  },
+  'converse-trap': {
+    id: 'converse-trap',
+    titleTh: 'กับดักบทกลับ (p → q กับ q → p)',
+    lhsPlain: 'p → q',
+    rhsPlain: 'q → p',
+    lhsLatex: 'p \\to q',
+    rhsLatex: 'q \\to p',
+    summaryTh: 'การสลับเหตุและผลโดยไม่ใส่นิเสธ (บทกลับ) ไม่สมมูลกันเมื่อ p และ q มีค่าความจริงต่างกัน',
+  },
+};
+
+export function evaluateLogicPairRow(pairId: LogicPairId, p: boolean, q: boolean): LogicTruthRow {
+  switch (pairId) {
+    case 'implication': {
+      const lhs = !p || q;
+      const midRhs1 = !p;
+      const rhs = midRhs1 || q;
+      return { p, q, lhs, rhs, iff: lhs === rhs, midRhs1 };
+    }
+    case 'demorgan': {
+      const midLhs = p && q;
+      const lhs = !midLhs;
+      const midRhs1 = !p;
+      const midRhs2 = !q;
+      const rhs = midRhs1 || midRhs2;
+      return { p, q, lhs, rhs, iff: lhs === rhs, midLhs, midRhs1, midRhs2 };
+    }
+    case 'contrapositive': {
+      const lhs = !p || q;
+      const midRhs1 = !q;
+      const midRhs2 = !p;
+      const rhs = !midRhs1 || midRhs2;
+      return { p, q, lhs, rhs, iff: lhs === rhs, midRhs1, midRhs2 };
+    }
+    case 'demorgan-or': {
+      const midLhs = p || q;
+      const lhs = !midLhs;
+      const midRhs1 = !p;
+      const midRhs2 = !q;
+      const rhs = midRhs1 && midRhs2;
+      return { p, q, lhs, rhs, iff: lhs === rhs, midLhs, midRhs1, midRhs2 };
+    }
+    case 'converse-trap': {
+      const lhs = !p || q;
+      const rhs = !q || p;
+      return { p, q, lhs, rhs, iff: lhs === rhs };
+    }
+  }
+}
+
+export function analyzeLogicPair(pairId: LogicPairId): LogicPairAnalysis {
+  const pair = LOGIC_PAIRS[pairId];
+  const combos: ReadonlyArray<[boolean, boolean]> = [
+    [true, true],
+    [true, false],
+    [false, true],
+    [false, false],
+  ];
+  const rows = combos.map(([p, q]) => evaluateLogicPairRow(pairId, p, q));
+  const counterexample = rows.find((r) => !r.iff) ?? null;
+  const isEquivalent = counterexample === null;
+  const isTautology = isEquivalent;
+  const verdictTh = isEquivalent
+    ? 'สมมูลกันทุกกรณี (สัจนิรันดร์ ✓)'
+    : 'ไม่สมมูลกัน (พบกรณีขัดแย้ง)';
+  const formulaLatex = isEquivalent
+    ? `${pair.lhsLatex} \\equiv ${pair.rhsLatex}`
+    : `${pair.lhsLatex} \\not\\equiv ${pair.rhsLatex}`;
+
+  return {
+    pair,
+    rows,
+    isEquivalent,
+    isTautology,
+    counterexample,
+    verdictTh,
+    formulaLatex,
+  };
+}
+
+export interface QuantifierPredicateDefinition {
+  id: QuantifierPredicateId;
+  labelTh: string;
+  predicateLatex: string;
+  negatedLatex: string;
+  evaluate: (x: number) => boolean;
+  describeStepTh: (x: number) => string;
+}
+
+export const QUANTIFIER_PREDICATES: Record<QuantifierPredicateId, QuantifierPredicateDefinition> = {
+  'x2-ge-0': {
+    id: 'x2-ge-0',
+    labelTh: 'P(x): x² ≥ 0 (จริงทุกจำนวนใน U)',
+    predicateLatex: 'x^2 \\ge 0',
+    negatedLatex: 'x^2 < 0',
+    evaluate: (x) => x * x >= 0,
+    describeStepTh: (x) => `(${x})² = ${x * x} ≥ 0`,
+  },
+  'x2-eq-4': {
+    id: 'x2-eq-4',
+    labelTh: 'P(x): x² = 4 (จริงเฉพาะ x = -2, 2)',
+    predicateLatex: 'x^2 = 4',
+    negatedLatex: 'x^2 \\neq 4',
+    evaluate: (x) => x * x === 4,
+    describeStepTh: (x) => `(${x})² = ${x * x} ${x * x === 4 ? '= 4' : '≠ 4'}`,
+  },
+  'x-gt-0': {
+    id: 'x-gt-0',
+    labelTh: 'P(x): x > 0 (จริงเฉพาะ x = 1, 2)',
+    predicateLatex: 'x > 0',
+    negatedLatex: 'x \\le 0',
+    evaluate: (x) => x > 0,
+    describeStepTh: (x) => `${x} ${x > 0 ? '> 0' : '≤ 0'}`,
+  },
+  'x2-lt-0': {
+    id: 'x2-lt-0',
+    labelTh: 'P(x): x² < 0 (เป็นเท็จทุกตัวใน U)',
+    predicateLatex: 'x^2 < 0',
+    negatedLatex: 'x^2 \\ge 0',
+    evaluate: (x) => x * x < 0,
+    describeStepTh: (x) => `(${x})² = ${x * x} ≥ 0 (ไม่น้อยกว่า 0)`,
+  },
+};
+
+export interface QuantifierElementResult {
+  x: number;
+  value: boolean;
+  negatedValue: boolean;
+  stepTh: string;
+}
+
+export interface QuantifierAnalysis {
+  predicate: QuantifierPredicateDefinition;
+  elements: QuantifierElementResult[];
+  forAll: boolean;
+  exists: boolean;
+  notForAll: boolean;
+  existsNot: boolean;
+  notExists: boolean;
+  forAllNot: boolean;
+  counterexampleForAll: number | null;
+  witnessForExists: number | null;
+}
+
+export function analyzeQuantifier(predicateId: QuantifierPredicateId): QuantifierAnalysis {
+  const predicate = QUANTIFIER_PREDICATES[predicateId];
+  const elements: QuantifierElementResult[] = QUANTIFIER_UNIVERSE.map((x) => {
+    const value = predicate.evaluate(x);
+    return {
+      x,
+      value,
+      negatedValue: !value,
+      stepTh: predicate.describeStepTh(x),
+    };
+  });
+
+  const forAll = elements.every((el) => el.value);
+  const exists = elements.some((el) => el.value);
+  const notForAll = !forAll;
+  const existsNot = elements.some((el) => el.negatedValue);
+  const notExists = !exists;
+  const forAllNot = elements.every((el) => el.negatedValue);
+  const counterexampleForAll = elements.find((el) => !el.value)?.x ?? null;
+  const witnessForExists = elements.find((el) => el.value)?.x ?? null;
+
+  return {
+    predicate,
+    elements,
+    forAll,
+    exists,
+    notForAll,
+    existsNot,
+    notExists,
+    forAllNot,
+    counterexampleForAll,
+    witnessForExists,
+  };
+}
+
+/* --------------------------------------------------------------------------
+   9. Grade 10 (M.4) — Real Numbers, Sign Chart & Absolute Value (`lab-real-numbers`)
+   -------------------------------------------------------------------------- */
+
+export type InequalityOp = '<' | '<=' | '>' | '>=';
+
+export interface PolynomialRootGroup {
+  root: number;
+  multiplicity: number;
+  isEven: boolean;
+}
+
+export interface SignRegion {
+  left: number;
+  right: number;
+  sign: 1 | -1;
+  isSolution: boolean;
+}
+
+export interface SolutionSegment {
+  kind: 'interval' | 'point';
+  left: number;
+  right: number;
+  leftClosed: boolean;
+  rightClosed: boolean;
+}
+
+export interface PolynomialInequalityAnalysis {
+  roots: PolynomialRootGroup[];
+  regions: SignRegion[];
+  segments: SolutionSegment[];
+  includedRoots: number[];
+  excludedRoots: number[];
+  expressionLatex: string;
+  inequalityLatex: string;
+  intervalLatex: string;
+  intervalPlain: string;
+  signPatternText: string;
+  evaluateAt: (x: number) => { value: number; isSolution: boolean };
+}
+
+export interface AbsoluteInequalityAnalysis {
+  a: number;
+  r: number;
+  op: InequalityOp;
+  segments: SolutionSegment[];
+  endpoints: Array<{ x: number; closed: boolean }>;
+  inequalityLatex: string;
+  equivalentLatex: string;
+  intervalLatex: string;
+  intervalPlain: string;
+  evaluateAt: (x: number) => { distance: number; isSolution: boolean };
+}
+
+export function inequalityOpToLatex(op: InequalityOp): string {
+  switch (op) {
+    case '<':
+      return '<';
+    case '<=':
+      return '\\le';
+    case '>':
+      return '>';
+    case '>=':
+      return '\\ge';
+  }
+}
+
+export function inequalityOpToPlain(op: InequalityOp): string {
+  switch (op) {
+    case '<':
+      return '<';
+    case '<=':
+      return '≤';
+    case '>':
+      return '>';
+    case '>=':
+      return '≥';
+  }
+}
+
+export function formatSegmentsLatex(segments: SolutionSegment[]): string {
+  if (segments.length === 0) return '\\emptyset';
+  if (
+    segments.length === 1 &&
+    segments[0].kind === 'interval' &&
+    segments[0].left === -Infinity &&
+    segments[0].right === Infinity
+  ) {
+    return '\\mathbb{R}';
+  }
+
+  return segments
+    .map((seg) => {
+      if (seg.kind === 'point') {
+        return `\\{${fmtNum(seg.left, 2)}\\}`;
+      }
+      const lBr = seg.left === -Infinity ? '(' : seg.leftClosed ? '[' : '(';
+      const rBr = seg.right === Infinity ? ')' : seg.rightClosed ? ']' : ')';
+      const lStr = seg.left === -Infinity ? '-\\infty' : fmtNum(seg.left, 2);
+      const rStr = seg.right === Infinity ? '\\infty' : fmtNum(seg.right, 2);
+      return `${lBr}${lStr},\\; ${rStr}${rBr}`;
+    })
+    .join(' \\cup ');
+}
+
+export function formatSegmentsPlain(segments: SolutionSegment[]): string {
+  if (segments.length === 0) return '∅ (ไม่มีคำตอบ)';
+  if (
+    segments.length === 1 &&
+    segments[0].kind === 'interval' &&
+    segments[0].left === -Infinity &&
+    segments[0].right === Infinity
+  ) {
+    return 'ℝ = (-∞, ∞)';
+  }
+
+  return segments
+    .map((seg) => {
+      if (seg.kind === 'point') {
+        return `{${fmtNum(seg.left, 2)}}`;
+      }
+      const lBr = seg.left === -Infinity ? '(' : seg.leftClosed ? '[' : '(';
+      const rBr = seg.right === Infinity ? ')' : seg.rightClosed ? ']' : ')';
+      const lStr = seg.left === -Infinity ? '-∞' : fmtNum(seg.left, 2);
+      const rStr = seg.right === Infinity ? '∞' : fmtNum(seg.right, 2);
+      return `${lBr}${lStr}, ${rStr}${rBr}`;
+    })
+    .join(' ∪ ');
+}
+
+function formatLinearFactorLatex(root: number, multiplicity: number): string {
+  const r = clampZero(root);
+  const base =
+    r === 0
+      ? 'x'
+      : r > 0
+        ? `(x - ${fmtNum(r, 2)})`
+        : `(x + ${fmtNum(Math.abs(r), 2)})`;
+  if (multiplicity <= 1) return base;
+  return `${base}^${multiplicity}`;
+}
+
+export function analyzePolynomialInequality(
+  r1Raw: number,
+  r2Raw: number,
+  r3Raw: number,
+  evenMiddle: boolean,
+  op: InequalityOp,
+): PolynomialInequalityAnalysis {
+  const r1 = clampRange(r1Raw, -6, 6);
+  const r2 = clampRange(r2Raw, -6, 6);
+  const r3 = clampRange(r3Raw, -6, 6);
+
+  const rawFactors: Array<{ root: number; mult: number }> = [
+    { root: r1, mult: 1 },
+    { root: r2, mult: evenMiddle ? 2 : 1 },
+    { root: r3, mult: 1 },
+  ];
+
+  // Merge equal roots by summing multiplicities and sort ascending
+  const mergedMap = new Map<number, number>();
+  for (const f of rawFactors) {
+    const key = clampZero(Math.round(f.root * 100) / 100);
+    mergedMap.set(key, (mergedMap.get(key) ?? 0) + f.mult);
+  }
+
+  const roots: PolynomialRootGroup[] = Array.from(mergedMap.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([root, multiplicity]) => ({
+      root,
+      multiplicity,
+      isEven: multiplicity % 2 === 0,
+    }));
+
+  const wantsPositive = op === '>' || op === '>=';
+  const allowsZero = op === '<=' || op === '>=';
+
+  const boundaries: number[] = [-Infinity, ...roots.map((g) => g.root), Infinity];
+  const signs: Array<1 | -1> = new Array(roots.length + 1).fill(1);
+  // Rightmost interval has leading coefficient +1 => positive
+  for (let i = roots.length - 1; i >= 0; i--) {
+    signs[i] = roots[i].isEven ? signs[i + 1] : ((signs[i + 1] * -1) as 1 | -1);
+  }
+
+  const regions: SignRegion[] = signs.map((sign, idx) => ({
+    left: boundaries[idx],
+    right: boundaries[idx + 1],
+    sign,
+    isSolution: wantsPositive ? sign === 1 : sign === -1,
+  }));
+
+  const segments: SolutionSegment[] = [];
+  let openSeg: { left: number; right: number; leftClosed: boolean; rightClosed: boolean } | null =
+    null;
+
+  for (let i = 0; i < regions.length; i++) {
+    const reg = regions[i];
+    if (reg.isSolution) {
+      if (openSeg) {
+        openSeg.right = reg.right;
+        openSeg.rightClosed = false;
+      } else {
+        openSeg = {
+          left: reg.left,
+          right: reg.right,
+          leftClosed: i > 0 && allowsZero,
+          rightClosed: false,
+        };
+      }
+    }
+
+    if (i < roots.length) {
+      const rootVal = roots[i].root;
+      const nextRegSol = regions[i + 1].isSolution;
+      if (allowsZero) {
+        if (openSeg) {
+          if (!nextRegSol) {
+            openSeg.rightClosed = true;
+            segments.push({ kind: 'interval', ...openSeg });
+            openSeg = null;
+          }
+        } else if (!nextRegSol) {
+          segments.push({
+            kind: 'point',
+            left: rootVal,
+            right: rootVal,
+            leftClosed: true,
+            rightClosed: true,
+          });
+        }
+      } else if (openSeg) {
+        openSeg.rightClosed = false;
+        segments.push({ kind: 'interval', ...openSeg });
+        openSeg = null;
+      }
+    }
+  }
+  if (openSeg) {
+    segments.push({ kind: 'interval', ...openSeg });
+  }
+
+  const includedRoots = allowsZero ? roots.map((g) => g.root) : [];
+  const excludedRoots = allowsZero ? [] : roots.map((g) => g.root);
+  const expressionLatex = roots.map((g) => formatLinearFactorLatex(g.root, g.multiplicity)).join('');
+  const inequalityLatex = `${expressionLatex} ${inequalityOpToLatex(op)} 0`;
+  const intervalLatex = formatSegmentsLatex(segments);
+  const intervalPlain = formatSegmentsPlain(segments);
+  const signPatternText = regions.map((reg) => (reg.sign === 1 ? '+' : '−')).join('  |  ');
+
+  const evaluateAt = (xRaw: number) => {
+    const x = clampZero(xRaw);
+    let val = 1;
+    for (const g of roots) {
+      val *= Math.pow(x - g.root, g.multiplicity);
+    }
+    const cleanVal = clampZero(val);
+    let isSolution = false;
+    switch (op) {
+      case '<':
+        isSolution = cleanVal < -1e-9;
+        break;
+      case '<=':
+        isSolution = cleanVal <= 1e-9;
+        break;
+      case '>':
+        isSolution = cleanVal > 1e-9;
+        break;
+      case '>=':
+        isSolution = cleanVal >= -1e-9;
+        break;
+    }
+    return { value: cleanVal, isSolution };
+  };
+
+  return {
+    roots,
+    regions,
+    segments,
+    includedRoots,
+    excludedRoots,
+    expressionLatex,
+    inequalityLatex,
+    intervalLatex,
+    intervalPlain,
+    signPatternText,
+    evaluateAt,
+  };
+}
+
+export function analyzeAbsoluteInequality(
+  aRaw: number,
+  rRaw: number,
+  op: InequalityOp,
+): AbsoluteInequalityAnalysis {
+  const a = clampRange(aRaw, -5, 5);
+  const r = clampRange(rRaw, -1, 6);
+  const innerLatex =
+    a === 0
+      ? 'x'
+      : a > 0
+        ? `x - ${fmtNum(a, 2)}`
+        : `x + ${fmtNum(Math.abs(a), 2)}`;
+  const inequalityLatex = `|${innerLatex}| ${inequalityOpToLatex(op)} ${fmtNum(r, 2)}`;
+
+  const segments: SolutionSegment[] = [];
+  const endpoints: Array<{ x: number; closed: boolean }> = [];
+  let equivalentLatex = '';
+
+  if (r < 0) {
+    if (op === '<' || op === '<=') {
+      equivalentLatex = '\\text{ไม่มีคำตอบ เพราะ } |x - a| \\ge 0 \\text{ เสมอ}';
+    } else {
+      segments.push({
+        kind: 'interval',
+        left: -Infinity,
+        right: Infinity,
+        leftClosed: false,
+        rightClosed: false,
+      });
+      equivalentLatex = 'x \\in \\mathbb{R} \\;(\\text{เป็นจริงทุกจำนวนจริง})';
+    }
+  } else if (r === 0) {
+    if (op === '<') {
+      equivalentLatex = '\\text{ไม่มีคำตอบ เพราะ } |x - a| \\ge 0';
+    } else if (op === '<=') {
+      segments.push({ kind: 'point', left: a, right: a, leftClosed: true, rightClosed: true });
+      endpoints.push({ x: a, closed: true });
+      equivalentLatex = `x = ${fmtNum(a, 2)}`;
+    } else if (op === '>') {
+      segments.push(
+        { kind: 'interval', left: -Infinity, right: a, leftClosed: false, rightClosed: false },
+        { kind: 'interval', left: a, right: Infinity, leftClosed: false, rightClosed: false },
+      );
+      endpoints.push({ x: a, closed: false });
+      equivalentLatex = `x \\neq ${fmtNum(a, 2)}`;
+    } else {
+      segments.push({
+        kind: 'interval',
+        left: -Infinity,
+        right: Infinity,
+        leftClosed: false,
+        rightClosed: false,
+      });
+      equivalentLatex = 'x \\in \\mathbb{R}';
+    }
+  } else {
+    const lo = clampZero(a - r);
+    const hi = clampZero(a + r);
+    const closed = op === '<=' || op === '>=';
+    endpoints.push({ x: lo, closed }, { x: hi, closed });
+
+    if (op === '<' || op === '<=') {
+      segments.push({
+        kind: 'interval',
+        left: lo,
+        right: hi,
+        leftClosed: closed,
+        rightClosed: closed,
+      });
+      const sym = closed ? '\\le' : '<';
+      equivalentLatex = `${fmtNum(lo, 2)} ${sym} x ${sym} ${fmtNum(hi, 2)}`;
+    } else {
+      segments.push(
+        { kind: 'interval', left: -Infinity, right: lo, leftClosed: false, rightClosed: closed },
+        { kind: 'interval', left: hi, right: Infinity, leftClosed: closed, rightClosed: false },
+      );
+      const loSym = closed ? '\\le' : '<';
+      const hiSym = closed ? '\\ge' : '>';
+      equivalentLatex = `x ${loSym} ${fmtNum(lo, 2)} \\;\\text{ หรือ }\\; x ${hiSym} ${fmtNum(hi, 2)}`;
+    }
+  }
+
+  const intervalLatex = formatSegmentsLatex(segments);
+  const intervalPlain = formatSegmentsPlain(segments);
+
+  const evaluateAt = (xRaw: number) => {
+    const x = clampZero(xRaw);
+    const distance = clampZero(Math.abs(x - a));
+    let isSolution = false;
+    switch (op) {
+      case '<':
+        isSolution = distance < r - 1e-9;
+        break;
+      case '<=':
+        isSolution = distance <= r + 1e-9;
+        break;
+      case '>':
+        isSolution = distance > r + 1e-9;
+        break;
+      case '>=':
+        isSolution = distance >= r - 1e-9;
+        break;
+    }
+    return { distance, isSolution };
+  };
+
+  return {
+    a,
+    r,
+    op,
+    segments,
+    endpoints,
+    inequalityLatex,
+    equivalentLatex,
+    intervalLatex,
+    intervalPlain,
+    evaluateAt,
+  };
+}
+
+/* --------------------------------------------------------------------------
+   10. Grade 10 (M.4) — Exponential & Logarithmic Inverse Lab (`lab-exp-log`)
+   -------------------------------------------------------------------------- */
+
+export const EXP_LOG_SAFE_BASES = [0.25, 0.33, 0.5, 0.75, 1.5, 2, 2.5, 3, 4] as const;
+
+export interface ExpLogAnalysis {
+  base: number;
+  baseLatex: string;
+  basePlain: string;
+  expLatex: string;
+  logLatex: string;
+  isIncreasing: boolean;
+  monotonicityTh: string;
+  inequalityRuleLatex: string;
+  t: number;
+  expAtT: number;
+  pointP: Point2D;
+  pointPPrime: Point2D;
+  mirrorMidpoint: Point2D;
+}
+
+export function sanitizeExpLogBase(raw: number): number {
+  if (!Number.isFinite(raw) || raw <= 0 || Math.abs(raw - 1) < 1e-4) {
+    return 2;
+  }
+  return clampRange(raw, 0.1, 10);
+}
+
+export function formatExpBaseLatex(aRaw: number): { expBase: string; logSub: string; plain: string } {
+  const a = sanitizeExpLogBase(aRaw);
+  if (Math.abs(a - 0.25) < 1e-6) {
+    return { expBase: '\\left(\\frac{1}{4}\\right)', logSub: '\\frac{1}{4}', plain: '0.25 (1/4)' };
+  }
+  if (Math.abs(a - 0.5) < 1e-6) {
+    return { expBase: '\\left(\\frac{1}{2}\\right)', logSub: '\\frac{1}{2}', plain: '0.5 (1/2)' };
+  }
+  if (Math.abs(a - 0.75) < 1e-6) {
+    return { expBase: '\\left(\\frac{3}{4}\\right)', logSub: '\\frac{3}{4}', plain: '0.75 (3/4)' };
+  }
+  const s = fmtNum(a, 2);
+  const needsParens = s.includes('.');
+  return {
+    expBase: needsParens ? `(${s})` : s,
+    logSub: s,
+    plain: s,
+  };
+}
+
+export function analyzeExpLog(aRaw: number, tRaw: number): ExpLogAnalysis {
+  const base = sanitizeExpLogBase(aRaw);
+  const t = clampRange(tRaw, -2.5, 2.5);
+  const rawPow = Math.pow(base, t);
+  const expAtT = Number.isFinite(rawPow) ? clampZero(rawPow) : 1;
+  const isIncreasing = base > 1;
+  const formatted = formatExpBaseLatex(base);
+
+  const expLatex = `y = ${formatted.expBase}^x`;
+  const logLatex = `y = \\log_{${formatted.logSub}} x`;
+  const monotonicityTh = isIncreasing ? 'ฟังก์ชันเพิ่ม (a > 1)' : 'ฟังก์ชันลด (0 < a < 1)';
+  const inequalityRuleLatex = isIncreasing
+    ? 'a^{x_1} < a^{x_2} \\iff x_1 < x_2'
+    : 'a^{x_1} < a^{x_2} \\iff x_1 > x_2';
+
+  const mid = clampZero((t + expAtT) / 2);
+
+  return {
+    base,
+    baseLatex: formatted.logSub,
+    basePlain: formatted.plain,
+    expLatex,
+    logLatex,
+    isIncreasing,
+    monotonicityTh,
+    inequalityRuleLatex,
+    t,
+    expAtT,
+    pointP: { x: t, y: expAtT },
+    pointPPrime: { x: expAtT, y: t },
+    mirrorMidpoint: { x: mid, y: mid },
+  };
+}
+
+/** Analytically samples y = a^x clipped inside [xMin, xMax] x [yMin, yMax]. */
+export function sampleExpCurve(
+  aRaw: number,
+  xMin: number,
+  xMax: number,
+  yMin: number,
+  yMax: number,
+  samples = 160,
+): Point2D[] {
+  if (
+    !Number.isFinite(xMin) ||
+    !Number.isFinite(xMax) ||
+    !Number.isFinite(yMin) ||
+    !Number.isFinite(yMax) ||
+    xMax <= xMin ||
+    yMax <= yMin
+  ) {
+    return [];
+  }
+  const a = sanitizeExpLogBase(aRaw);
+  const lnA = Math.log(a);
+  if (!Number.isFinite(lnA) || Math.abs(lnA) < 1e-9) return [];
+
+  const yCap = Math.max(1, yMax + 0.5);
+  const xAtCap = Math.log(yCap) / lnA;
+  const lo = a > 1 ? xMin : Math.max(xMin, xAtCap);
+  const hi = a > 1 ? Math.min(xMax, xAtCap) : xMax;
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || hi <= lo) return [];
+
+  const safeSamples = Math.round(clampRange(samples, 16, 600));
+  const pts: Point2D[] = [];
+  for (let i = 0; i <= safeSamples; i++) {
+    const x = clampZero(lo + ((hi - lo) * i) / safeSamples);
+    const y = Math.pow(a, x);
+    if (Number.isFinite(y) && y >= yMin - 0.5 && y <= yCap + 0.1) {
+      pts.push({ x, y: clampZero(y) });
+    }
+  }
+  return pts;
+}
+
+/** Analytically samples y = log_a(x) via x = a^y for smooth asymptote resolution near x -> 0+. */
+export function sampleLogCurve(
+  aRaw: number,
+  xMin: number,
+  xMax: number,
+  yMin: number,
+  yMax: number,
+  samples = 160,
+): Point2D[] {
+  if (
+    !Number.isFinite(xMin) ||
+    !Number.isFinite(xMax) ||
+    !Number.isFinite(yMin) ||
+    !Number.isFinite(yMax) ||
+    xMax <= xMin ||
+    yMax <= yMin
+  ) {
+    return [];
+  }
+  const a = sanitizeExpLogBase(aRaw);
+  const lnA = Math.log(a);
+  if (!Number.isFinite(lnA) || Math.abs(lnA) < 1e-9) return [];
+
+  const xCap = Math.max(1, xMax + 0.5);
+  const yAtCap = Math.log(xCap) / lnA;
+  const yLo = a > 1 ? yMin : Math.max(yMin, yAtCap);
+  const yHi = a > 1 ? Math.min(yMax, yAtCap) : yMax;
+  if (!Number.isFinite(yLo) || !Number.isFinite(yHi) || yHi <= yLo) return [];
+
+  const safeSamples = Math.round(clampRange(samples, 16, 600));
+  const pts: Point2D[] = [];
+  for (let i = 0; i <= safeSamples; i++) {
+    const y = clampZero(yLo + ((yHi - yLo) * i) / safeSamples);
+    const x = Math.pow(a, y);
+    if (Number.isFinite(x) && x > 0 && x <= xCap + 0.1) {
+      pts.push({ x: clampZero(x), y });
+    }
+  }
+  return pts;
+}
+

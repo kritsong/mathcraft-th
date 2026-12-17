@@ -5,16 +5,16 @@ import { useOptionalGrowth } from '../../storage';
 import './growth.css';
 
 const PLAN_LABELS_TH: Record<'free' | 'monthly' | 'term' | 'annual', string> = {
-  free: 'ฟรีตลอดชีพ',
-  monthly: 'Pro รายเดือน',
-  term: 'Pro รายเทอม',
-  annual: 'TCAS All-Pass รายปี',
+  free: 'ใช้งานฟรี',
+  monthly: 'สมาชิก ม.4 รายเดือน',
+  term: 'สมาชิก ม.4 รายเทอม',
+  annual: 'สมาชิก ม.4 ตลอดปี',
 };
 
 /**
- * Compact sidebar conversion & activation block.
- * STRICT INVARIANT: ZERO <h1>..<h6> tags inside SidebarProCard so AppRoutes heading outline
- * always starts cleanly at main <h1>!
+ * Understated sidebar quick-action block for M.4 diagnostic & membership.
+ * STRICT INVARIANT: ZERO <h1>..<h6> tags inside SidebarProCard so page headings
+ * always start cleanly at main <h1>.
  */
 export function SidebarProCard() {
   const growth = useOptionalGrowth();
@@ -31,8 +31,8 @@ export function SidebarProCard() {
       >
         <Compass size={16} strokeWidth={2} aria-hidden="true" />
         <span className="sidebar-diagnostic-btn__copy">
-          <span className="sidebar-diagnostic-btn__title">วัดระดับ 3 นาที (6 ข้อ)</span>
-          <span className="sidebar-diagnostic-btn__sub">รู้คะแนนคาดการณ์ + แผน 14 วัน</span>
+          <span className="sidebar-diagnostic-btn__title">วัดพื้นฐาน ม.4 (3 นาที)</span>
+          <span className="sidebar-diagnostic-btn__sub">เช็กจุดแข็ง-จุดอ่อนครบ 6 บท</span>
         </span>
       </Link>
 
@@ -46,12 +46,12 @@ export function SidebarProCard() {
             {isPro ? (
               <>
                 <CheckCircle2 size={13} strokeWidth={2.2} aria-hidden="true" />
-                <span>Pro Pass ✓</span>
+                <span>สมาชิก ม.4 Pro</span>
               </>
             ) : (
               <>
                 <Crown size={13} strokeWidth={2.2} aria-hidden="true" />
-                <span>Pro Pass · ฿166/ด.</span>
+                <span>MathCraft ม.4 Pro</span>
               </>
             )}
           </span>
@@ -60,19 +60,19 @@ export function SidebarProCard() {
         <p className="sidebar-pro-card__title">
           {isPro
             ? proStatus === 'demo_trial'
-              ? 'โหมดทดลอง Pro Demo เปิดอยู่'
+              ? 'เปิดโหมดทดลอง Pro อยู่'
               : `${PLAN_LABELS_TH[proPlan]} พร้อมใช้งาน`
-            : 'อัปเกรด TCAS All-Pass'}
+            : 'เรียนครบ 6 บท ม.4 แบบไม่จำกัด'}
         </p>
 
         <p className="sidebar-pro-card__desc">
           {isPro
-            ? 'ปลดล็อกแผนเร่งคะแนน 14 วันและสิทธิ์ Pro ครบทุกบทแล้ว'
-            : 'ประหยัดกว่ากวดวิชา 70% · ไม่มีต่ออายุอัตโนมัติ'}
+            ? 'เข้าถึงชุดข้อสอบจำลองและแผนทบทวนครบทุกบทแล้ว'
+            : 'เริ่ม ฿124/ด. · จ่ายครั้งเดียว ไม่มีต่ออายุอัตโนมัติ'}
         </p>
 
         <span className="sidebar-pro-card__cta">
-          <span>{isPro ? 'จัดการแพ็กเกจ Pro' : 'ดูราคาและสิทธิ์ Pro'}</span>
+          <span>{isPro ? 'ดูรายละเอียดสมาชิก' : 'ดูรายละเอียดแพ็กเกจ'}</span>
           <ArrowRight size={13} aria-hidden="true" />
         </span>
       </Link>

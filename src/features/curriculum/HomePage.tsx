@@ -3,14 +3,9 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
-  ClipboardList,
   Compass,
-  Crown,
   FlaskConical,
-  PenTool,
   Sigma,
-  Timer,
 } from 'lucide-react';
 import {
   ROUTES,
@@ -36,7 +31,6 @@ import { computeTopicMastery } from '../../engine';
 import { useProgress } from '../../storage';
 import { DailyChallengeCard } from '../growth/DailyChallengeCard';
 import { HeroInteractiveHook } from './HeroInteractiveHook';
-import { TcasScorePredictor } from './TcasScorePredictor';
 import './curriculum.css';
 import '../growth/growth.css';
 
@@ -48,12 +42,11 @@ const MASTERY_BADGE_VARIANT: Record<'green' | 'amber' | 'red' | 'unrated', 'emer
 };
 
 /**
- * Flagship Home & Curriculum Hub (`/`).
- * Combines a Brilliant-style first-3-seconds interactive math hook, TCAS Target Faculty
- * Score Predictor, and SaveMyExams-style IPST 2560 mastery map across all 4 official strands.
+ * Focused Grade 10 (ม.4) Home & Curriculum Roadmap (`/`).
+ * Clean editorial hierarchy: Calm Hero + interactive warm-up -> ม.4 Term 1 & Term 2 roadmap -> Daily M.4 warm-up.
  */
 export function HomePage() {
-  const { store } = useProgress();
+  const { store, setActiveTrack } = useProgress();
   const activeTrack = getExamTrackById(store.activeTrack);
 
   const visibleTopics = useMemo(
@@ -92,50 +85,47 @@ export function HomePage() {
     );
   }, [visibleTopics]);
 
+  const firstLessonTopic = visibleTopics[0];
+  const firstLessonNotes = firstLessonTopic ? getNotesByTopic(firstLessonTopic.id) : [];
+  const firstLessonUrl =
+    firstLessonTopic && firstLessonNotes[0]
+      ? buildNotePath(firstLessonTopic.id, firstLessonNotes[0].id)
+      : ROUTES.NOTES;
+
   return (
     <div data-testid="home-page">
       <header className="flagship-hero">
         <div className="flagship-hero__grid">
           <div className="flagship-hero__copy">
             <p className="flagship-hero__eyebrow">
-              {activeTrack.curriculumBasisTh} · {activeTrack.titleTh}
+              {activeTrack.curriculumBasisTh}
             </p>
             <h1 data-testid="page-heading" className="flagship-hero__title">
-              พิชิตคณิตศาสตร์ A-Level ด้วยแล็บโต้ตอบ วิธีลัดห้องสอบ และกระดาษคำตอบ OMR จริง
+              เข้าใจคณิตศาสตร์ ม.4 แบบเห็นภาพ ไม่ต้องท่องจำสูตรลอยๆ
             </h1>
-            <p className="flagship-hero__lead">{activeTrack.descriptionTh}</p>
-
-            <ul className="flagship-hero__proofs" aria-label="จุดเด่นสำคัญของ MathCraft TH">
-              <li>
-                <CheckCircle2 size={15} aria-hidden="true" />
-                <span>เรียนแบบโต้ตอบทีละขั้นสไตล์ Brilliant + แอนิเมชันพิสูจน์สูตร 60fps แบบ 3Blue1Brown ครบ 6 บท</span>
-              </li>
-              <li>
-                <PenTool size={15} aria-hidden="true" />
-                <span>เฉลยรหัสเกณฑ์คะแนน SaveMyExams [M1]/[A1] · วิธีลัด 30 วิ · กระดาษทด iPad / Apple Pencil</span>
-              </li>
-              <li>
-                <Timer size={15} aria-hidden="true" />
-                <span>จับเวลาเฉลี่ย 3 นาที/ข้อ และโหมดจำลองสอบ 90 นาทีพร้อมตาราง OMR 0000.00</span>
-              </li>
-            </ul>
+            <p className="flagship-hero__lead">
+              ครบทั้ง 6 บท ม.4 เทอม 1 และเทอม 2 — เรียนรู้ผ่านภาพเคลื่อนไหวอธิบายที่มา
+              ทดลองลากกราฟด้วยตัวเอง แล้วต่อยอดด้วยแบบฝึกหัดและเฉลยละเอียดทีละขั้น
+            </p>
 
             <div className="flagship-hero__actions">
               <Link
-                to={`${buildNotePath('sets', 'sets-operations')}?mode=interactive`}
+                to={firstLessonUrl}
                 className="btn btn--primary btn--md flagship-hero__cta-primary"
-                data-testid="home-start-brilliant-cta"
+                data-testid="home-start-lesson-cta"
               >
                 <BookOpen size={16} strokeWidth={2} aria-hidden="true" />
-                <span>เริ่มเรียน Brilliant</span>
+                <span>
+                  เริ่มเรียนบทที่ {firstLessonTopic?.order ?? 1}: {firstLessonTopic?.titleTh ?? 'เซต'}
+                </span>
               </Link>
-              <Link to={ROUTES.PRACTICE} className="btn btn--md flagship-hero__cta-secondary">
-                <ClipboardList size={16} strokeWidth={2} aria-hidden="true" />
-                <span>คลังโจทย์ &amp; OMR</span>
+              <Link to={ROUTES.DIAGNOSTIC} className="btn btn--md flagship-hero__cta-secondary">
+                <Compass size={16} strokeWidth={2} aria-hidden="true" />
+                <span>วัดพื้นฐาน ม.4 (3 นาที)</span>
               </Link>
               <Link to={ROUTES.LABS} className="btn btn--md flagship-hero__cta-ghost">
                 <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />
-                <span>3b1b &amp; 6 แล็บ</span>
+                <span>ห้องทดลอง 6 บท</span>
               </Link>
             </div>
           </div>
@@ -144,150 +134,63 @@ export function HomePage() {
         </div>
       </header>
 
-      <TcasScorePredictor />
-
-      <DailyChallengeCard />
-
-      <section className="curriculum-stats-row" aria-label="สรุปความก้าวหน้าในสายสอบปัจจุบัน">
+      <section className="curriculum-stats-row" aria-label="สรุปความก้าวหน้าคณิตศาสตร์ ม.4">
         <div className="curriculum-stat-card">
-          <span className="curriculum-stat-card__label">ชีทสรุปที่เรียนจบแล้ว</span>
-          <span className="curriculum-stat-card__value">
-            {completedInTrack} / {visibleNotes.length} บทย่อย
+          <span className="curriculum-stat-card__label">บทเรียนที่เรียนจบแล้ว</span>
+          <span className="curriculum-stat-card__value tabular-nums">
+            {completedInTrack} / {visibleNotes.length} หัวข้อ
           </span>
         </div>
         <div className="curriculum-stat-card">
-          <span className="curriculum-stat-card__label">โจทย์คัดสรรที่ทำแล้ว</span>
-          <span className="curriculum-stat-card__value">
+          <span className="curriculum-stat-card__label">โจทย์ที่ฝึกแล้ว</span>
+          <span className="curriculum-stat-card__value tabular-nums">
             {attemptedInTrack} / {visibleQuestions.length} ข้อ
           </span>
         </div>
         <div className="curriculum-stat-card">
           <span className="curriculum-stat-card__label">แฟลชการ์ดจำสูตร</span>
-          <span className="curriculum-stat-card__value">{visibleFlashcards.length} การ์ด</span>
+          <span className="curriculum-stat-card__value tabular-nums">{visibleFlashcards.length} การ์ด</span>
         </div>
         <div className="curriculum-stat-card">
-          <span className="curriculum-stat-card__label">ข้อผิดพลาดรอทบทวน</span>
-          <span className="curriculum-stat-card__value">{activeMistakes} ข้อ</span>
-        </div>
-      </section>
-
-      <section
-        className="home-roi-strip"
-        data-testid="home-roi-conversion-strip"
-        aria-labelledby="home-roi-heading"
-      >
-        <div className="home-roi-strip__top">
-          <div>
-            <p className="home-roi-strip__eyebrow">
-              คุ้มค่ากว่ากวดวิชาชั้นนำ · จ่ายครั้งเดียว ไม่มีต่ออายุอัตโนมัติ
-            </p>
-            <h2 id="home-roi-heading" className="home-roi-strip__title">
-              เริ่มวัดระดับ 3 นาทีหาจุดอ่อน แล้วปลดล็อก TCAS All-Pass ในราคา ฿166/เดือน
-            </h2>
-          </div>
-
-          <div className="home-roi-strip__actions">
-            <Link to={ROUTES.DIAGNOSTIC} className="btn btn--primary btn--sm">
-              <Compass size={15} aria-hidden="true" />
-              <span>วัดระดับ 3 นาทีฟรี</span>
-            </Link>
-            <Link to={ROUTES.PRICING} className="btn btn--secondary btn--sm">
-              <Crown size={15} aria-hidden="true" />
-              <span>เทียบราคา Pro Pass</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="home-roi-strip__grid">
-          <div className="home-roi-card">
-            <h3 className="home-roi-card__title">ประหยัดกว่ากวดวิชา ฿4,900/คอร์ส</h3>
-            <p className="home-roi-card__desc">
-              TCAS All-Pass รายปีเพียง ฿1,990 ครอบคลุมทั้งคณิต 1 (61) และคณิต 2 (62) เฉลี่ยวันละไม่ถึง 6 บาท
-            </p>
-          </div>
-          <div className="home-roi-card">
-            <h3 className="home-roi-card__title">รู้จุดอ่อนจริงใน 6 ข้อ (3 นาที)</h3>
-            <p className="home-roi-card__desc">
-              ได้กราฟวินิจฉัยรายบทและแผนเร่งสปีด 14 วัน ลิงก์ตรงเข้าโหมด Brilliant และแล็บ SVG ทันที
-            </p>
-          </div>
-          <div className="home-roi-card">
-            <h3 className="home-roi-card__title">ผู้ปกครองสบายใจ 100%</h3>
-            <p className="home-roi-card__desc">
-              รองรับ PromptPay QR และ 7-Eleven ไม่ผูกบัตรต่ออายุอัตโนมัติ พร้อมรับประกันคืนเงินใน 7 วัน
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="editorial-section" aria-labelledby="home-loop-heading">
-        <div className="editorial-section__header">
-          <h2 id="home-loop-heading" className="editorial-section__title">
-            วงจรการฝึกฝนแบบ SaveMyExams × Brilliant × 3Blue1Brown
-          </h2>
-          <Link to={ROUTES.FORMULAS} className="btn btn--secondary btn--sm">
-            <Sigma size={15} strokeWidth={2} aria-hidden="true" />
-            <span>คลังสูตร A-Level</span>
-          </Link>
-        </div>
-
-        <div className="editorial-grid--2">
-          <Link
-            to={`${buildNotePath('sets', 'sets-operations')}?mode=interactive`}
-            className="card card--surface card--pad-md card--interactive study-step-card"
-          >
-            <span className="study-step-card__num tabular-nums">1</span>
-            <h3 className="study-step-card__title">เรียนสรุปแบบ Brilliant Interactive หรือ SaveMyExams</h3>
-            <p className="study-step-card__desc">
-              สลับได้ทั้งโหมดเรียนทีละด่านพร้อมเช็กความเข้าใจ Active Recall และโหมดชีทสรุปครบ {visibleNotes.length} บทย่อย
-            </p>
-          </Link>
-
-          <Link
-            to={ROUTES.LABS}
-            className="card card--surface card--pad-md card--interactive study-step-card"
-          >
-            <span className="study-step-card__num tabular-nums">2</span>
-            <h3 className="study-step-card__title">ดูพิสูจน์สูตร 3Blue1Brown &amp; ทดลองใน 6 แล็บ SVG</h3>
-            <p className="study-step-card__desc">
-              เล่นแอนิเมชันพิสูจน์ที่มาของสูตร 60fps แล้วลงมือลากจุดยอด วงกลมหนึ่งหน่วย เวนน์ ภาคตัดกรวย โค้งปกติ และรีมันน์แบบสดๆ
-            </p>
-          </Link>
-
-          <Link
-            to={ROUTES.PRACTICE}
-            className="card card--surface card--pad-md card--interactive study-step-card"
-          >
-            <span className="study-step-card__num tabular-nums">3</span>
-            <h3 className="study-step-card__title">ฝึกโจทย์เกณฑ์ SaveMyExams [M1]/[A1] &amp; วิธีลัด 30 วิ</h3>
-            <p className="study-step-card__desc">
-              คลังโจทย์ ก/ข/ค และตาราง OMR 0000.00 พร้อมกระดาษทด iPad จับเวลา 3 นาที/ข้อ และวิเคราะห์กับดักช้อยส์หลอก
-            </p>
-          </Link>
-
-          <Link
-            to={ROUTES.MOCK}
-            className="card card--surface card--pad-md card--interactive study-step-card"
-          >
-            <span className="study-step-card__num tabular-nums">4</span>
-            <h3 className="study-step-card__title">จำลองสอบจับเวลาและเทียบเกณฑ์คณะ</h3>
-            <p className="study-step-card__desc">
-              สอบจับเวลา 90 นาที พร้อมข้อ 0 (ชุดข้อสอบ) ระบบปักธงทบทวน และคำนวณคะแนนคาดการณ์เทียบคณะในฝัน
-            </p>
-          </Link>
+          <span className="curriculum-stat-card__label">ข้อที่รอทบทวน</span>
+          <span className="curriculum-stat-card__value tabular-nums">{activeMistakes} ข้อ</span>
         </div>
       </section>
 
       <section className="editorial-section" aria-labelledby="home-curriculum-heading">
         <div className="editorial-section__header">
-          <h2 id="home-curriculum-heading" className="editorial-section__title">
-            {visibleTopics.length} บทแกนหลัก High-ROI · {activeTrack.shortTitleTh} (ครอบคลุม{' '}
-            {visibleStrands.length} สาระ สสวท. 2560)
-          </h2>
-          <Link to={ROUTES.PROGRESS} className="btn btn--secondary btn--sm">
-            <span>ดูวิเคราะห์จุดแข็ง-จุดอ่อน</span>
-          </Link>
+          <div>
+            <h2 id="home-curriculum-heading" className="editorial-section__title">
+              แผนผังบทเรียนคณิตศาสตร์ ม.4 ({visibleTopics.length} บท)
+            </h2>
+          </div>
+
+          <div className="home-term-pills" role="group" aria-label="กรองตามภาคเรียน ม.4">
+            <button
+              type="button"
+              className={`home-term-pill${store.activeTrack === 'm4-all' ? ' is-active' : ''}`}
+              aria-pressed={store.activeTrack === 'm4-all'}
+              onClick={() => setActiveTrack('m4-all')}
+            >
+              ทั้งปี (6 บท)
+            </button>
+            <button
+              type="button"
+              className={`home-term-pill${store.activeTrack === 'm4-term1' ? ' is-active' : ''}`}
+              aria-pressed={store.activeTrack === 'm4-term1'}
+              onClick={() => setActiveTrack('m4-term1')}
+            >
+              เทอม 1 (3 บท)
+            </button>
+            <button
+              type="button"
+              className={`home-term-pill${store.activeTrack === 'm4-term2' ? ' is-active' : ''}`}
+              aria-pressed={store.activeTrack === 'm4-term2'}
+              onClick={() => setActiveTrack('m4-term2')}
+            >
+              เทอม 2 (3 บท)
+            </button>
+          </div>
         </div>
 
         {visibleStrands.map((strand) => {
@@ -295,26 +198,14 @@ export function HomePage() {
             .filter((t) => t.strandId === strand.id)
             .sort((a, b) => a.order - b.order);
 
-          const gridClass =
-            strandTopics.length === 1
-              ? 'chapter-grid--single'
-              : strandTopics.length === 2
-                ? 'chapter-grid--pair'
-                : 'editorial-grid';
-
           return (
             <div key={strand.id} className="strand-section">
               <div className="strand-section__header">
                 <h3 className="strand-section__title">{strand.titleTh}</h3>
-                <span className="strand-section__weight">
-                  น้ำหนักข้อสอบ MyTCAS:{' '}
-                  {store.activeTrack === 'a-level-math2' && strand.aLevelMath2WeightTh
-                    ? strand.aLevelMath2WeightTh
-                    : strand.aLevelMath1WeightTh}
-                </span>
+                <span className="strand-section__weight">{strand.aLevelMath1WeightTh}</span>
               </div>
 
-              <div className={gridClass}>
+              <div className="editorial-grid">
                 {strandTopics.map((topic) => {
                   const notes = getNotesByTopic(topic.id);
                   const doneCount = notes.filter((n) => completedSet.has(n.id)).length;
@@ -323,7 +214,6 @@ export function HomePage() {
                     [...ALL_QUESTIONS],
                     store.questionAttempts,
                   );
-                  const isWideSingle = strandTopics.length === 1;
 
                   return (
                     <Card
@@ -331,21 +221,16 @@ export function HomePage() {
                       as="article"
                       variant="surface"
                       padding="md"
-                      className={`chapter-card${isWideSingle ? ' chapter-card--wide' : ''}`}
+                      className="chapter-card"
                     >
                       <div className="chapter-card__main">
                         <div className="chapter-card__meta">
                           <Badge variant="cobalt" size="sm">
-                            {topic.gradeLevel}
+                            บทที่ {topic.order} · {topic.gradeLevel}
                           </Badge>
                           <Badge variant={MASTERY_BADGE_VARIANT[mastery.status]} size="sm">
                             {mastery.statusLabelTh}
                           </Badge>
-                          {topic.isHighRoi ? (
-                            <Badge variant="emerald" size="sm">
-                              บทน่าเก็บ
-                            </Badge>
-                          ) : null}
                         </div>
 
                         <h4 className="chapter-card__title">{topic.titleTh}</h4>
@@ -354,32 +239,29 @@ export function HomePage() {
                           text={topic.descriptionTh}
                           className="chapter-card__desc"
                         />
-                      </div>
 
-                      {isWideSingle ? (
-                        <div className="chapter-card__subtopics-preview">
-                          <span className="chapter-card__subtopics-label">
-                            บทย่อยในบทนี้ ({notes.length} บทย่อย)
-                          </span>
-                          <div className="chapter-card__subtopic-pills">
-                            {notes.map((n) => (
+                        <ul className="chapter-card__sublist" aria-label={`หัวข้อย่อยบท${topic.titleTh}`}>
+                          {notes.map((n) => (
+                            <li key={n.id}>
                               <Link
-                                key={n.id}
                                 to={buildNotePath(topic.id, n.id)}
-                                className="chapter-card__subtopic-pill"
+                                className={`chapter-card__sublink${completedSet.has(n.id) ? ' is-done' : ''}`}
                               >
-                                <RichMathText text={n.titleTh} />
+                                <span>
+                                  {topic.order}.{n.order} <RichMathText text={n.titleTh} />
+                                </span>
+                                <ArrowRight size={13} aria-hidden="true" />
                               </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ) : null}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
                       <div className="chapter-card__footer">
                         <ProgressBar
                           value={doneCount}
                           max={notes.length}
-                          label={`อ่านสรุปแล้ว ${doneCount}/${notes.length} บทย่อย`}
+                          label={`เรียนแล้ว ${doneCount}/${notes.length} หัวข้อ`}
                           showPercentage={false}
                         />
 
@@ -389,7 +271,7 @@ export function HomePage() {
                               to={buildNotePath(topic.id, notes[0].id)}
                               className="btn btn--primary btn--sm"
                             >
-                              อ่านสรุป
+                              เข้าเรียน
                             </Link>
                           ) : null}
                           {topic.featuredLabId ? (
@@ -397,12 +279,12 @@ export function HomePage() {
                               to={buildLabPath(topic.featuredLabId)}
                               className="btn btn--secondary btn--sm"
                             >
-                              เปิดแล็บ
+                              ทดลองกราฟ
                             </Link>
                           ) : null}
                           <Link
                             to={buildPracticePath({ topic: topic.id })}
-                            className="btn btn--secondary btn--sm"
+                            className="btn btn--ghost btn--sm"
                           >
                             ฝึกโจทย์
                           </Link>
@@ -415,6 +297,52 @@ export function HomePage() {
             </div>
           );
         })}
+      </section>
+
+      <DailyChallengeCard />
+
+      <section className="editorial-section" aria-labelledby="home-tools-heading">
+        <div className="editorial-section__header">
+          <h2 id="home-tools-heading" className="editorial-section__title">
+            เครื่องมือช่วยทบทวนก่อนสอบ ม.4
+          </h2>
+          <Link to={ROUTES.FORMULAS} className="btn btn--secondary btn--sm">
+            <Sigma size={15} strokeWidth={2} aria-hidden="true" />
+            <span>ดูรวมสูตร ม.4</span>
+          </Link>
+        </div>
+
+        <div className="editorial-grid">
+          <Link
+            to={ROUTES.PRACTICE}
+            className="card card--surface card--pad-md card--interactive study-step-card"
+          >
+            <h3 className="study-step-card__title">คลังโจทย์แยกบทและเฉลยละเอียด</h3>
+            <p className="study-step-card__desc">
+              ฝึกโจทย์ ม.4 ครบทั้ง {visibleQuestions.length} ข้อ พร้อมคำใบ้ทีละขั้น เฉลยละเอียด และจุดระวังในห้องสอบ
+            </p>
+          </Link>
+
+          <Link
+            to={ROUTES.MOCK}
+            className="card card--surface card--pad-md card--interactive study-step-card"
+          >
+            <h3 className="study-step-card__title">จำลองสอบกลางภาคและปลายภาค</h3>
+            <p className="study-step-card__desc">
+              จับเวลาทำข้อสอบจริงแยกเทอม 1 เทอม 2 หรือรวมทั้งปี พร้อมสรุปจุดที่ควรทบทวนทันทีหลังส่งคำตอบ
+            </p>
+          </Link>
+
+          <Link
+            to={ROUTES.FLASHCARDS}
+            className="card card--surface card--pad-md card--interactive study-step-card"
+          >
+            <h3 className="study-step-card__title">แฟลชการ์ดทวนนิยามและสูตร</h3>
+            <p className="study-step-card__desc">
+              ทบทวนสูตรและสมบัติสำคัญ ม.4 ทั้ง {visibleFlashcards.length} การ์ดแบบพลิกทวนความจำก่อนเข้าห้องสอบ
+            </p>
+          </Link>
+        </div>
       </section>
     </div>
   );

@@ -9,24 +9,14 @@ import './notes.css';
 
 const TOPIC_TO_LAB: Record<TopicId, LabId> = {
   sets: 'lab-sets',
+  logic: 'lab-logic',
+  'real-numbers': 'lab-real-numbers',
   'functions-quadratic': 'lab-quadratic',
-  trig: 'lab-trig',
+  'exp-log': 'lab-exp-log',
   conics: 'lab-conics',
-  statistics: 'lab-stats',
-  calculus: 'lab-calculus',
 };
 
-// Standard normal CDF approximation (Abramowitz & Stegun) for live Z-curve discovery
-function normalCdf(z: number): number {
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
-  const d = 0.39894228 * Math.exp((-z * z) / 2);
-  const p =
-    d *
-    t *
-    (0.31938153 +
-      t * (-0.35656378 + t * (1.78147794 + t * (-1.82125598 + t * 1.33027443))));
-  return z >= 0 ? 1 - p : p;
-}
+const EXP_BASES = [0.25, 0.5, 2, 3] as const;
 
 export interface GuidedMicroChallengeProps {
   topicId: TopicId;
@@ -34,35 +24,42 @@ export interface GuidedMicroChallengeProps {
 }
 
 /**
- * Brilliant-style Inline Guided Discovery Checkpoint (`ภารกิจทดลองก่อนจำสูตร`).
- * Lets students manipulate a chapter-specific SVG visual right inside the Revision Note
- * before memorizing formulas.
+ * Inline hands-on discovery checkpoint for all 6 Grade 10 (ม.4) chapters.
+ * Lets students directly manipulate a chapter-specific visual right inside the lesson
+ * as a natural next step after viewing the animated explanation.
  */
 export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallengeProps) {
   // Per-topic interactive state
   const [vennSelected, setVennSelected] = useState<string[]>([]);
+  const [logicP, setLogicP] = useState<boolean>(true);
+  const [logicQ, setLogicQ] = useState<boolean>(true);
+  const [realX, setRealX] = useState<number>(0);
   const [quadA, setQuadA] = useState<number>(1);
   const [quadK, setQuadK] = useState<number>(-1);
-  const [trigDeg, setTrigDeg] = useState<number>(30);
+  const [expBaseIdx, setExpBaseIdx] = useState<number>(2); // Starts at a = 2 (increasing)
   const [conicB, setConicB] = useState<number>(4);
-  const [statZ, setStatZ] = useState<number>(0);
-  const [calcX0, setCalcX0] = useState<number>(0);
   const [notifiedSolved, setNotifiedSolved] = useState<boolean>(false);
+
+  const expBase = EXP_BASES[expBaseIdx];
+
+  useEffect(() => {
+    setNotifiedSolved(false);
+  }, [topicId]);
 
   const checkSolved = (): boolean => {
     switch (topicId) {
       case 'sets':
         return vennSelected.length === 1 && vennSelected[0] === 'outside';
+      case 'logic':
+        return logicP === true && logicQ === false;
+      case 'real-numbers':
+        return realX === 4;
       case 'functions-quadratic':
         return quadA < 0 && quadK === 3;
-      case 'trig':
-        return trigDeg === 150;
+      case 'exp-log':
+        return expBase < 1;
       case 'conics':
         return conicB === 3;
-      case 'statistics':
-        return Math.abs(statZ - 1.0) < 1e-6;
-      case 'calculus':
-        return Math.abs(calcX0 - 2.0) < 1e-6;
     }
   };
 
@@ -77,13 +74,29 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
 
   const handleReset = () => {
     setVennSelected([]);
+    setLogicP(true);
+    setLogicQ(true);
+    setRealX(0);
     setQuadA(1);
     setQuadK(-1);
-    setTrigDeg(30);
+    setExpBaseIdx(2);
     setConicB(4);
-    setStatZ(0);
-    setCalcX0(0);
     setNotifiedSolved(false);
+  };
+
+  const getHintText = (): string => {
+    switch (topicId) {
+      case 'sets':
+        return 'คลิกเลือกบริเวณบนแผนภาพเวนน์หรือปุ่มด้านข้างให้ตรงเงื่อนไข';
+      case 'logic':
+        return 'ลองกดสลับค่าความจริงของ p และ q ด้านข้างเพื่อดูผลของ p → q';
+      case 'real-numbers':
+        return 'เลื่อนจุด x บนเส้นจำนวนแล้วสังเกตสีของแถบระยะห่างจากจุด 2';
+      case 'exp-log':
+        return 'ลองปรับฐาน a ให้น้อยกว่า 1 แล้วสังเกตทิศทางของกราฟที่พลิกกลับ';
+      default:
+        return 'ปรับค่าด้านข้างจนเงื่อนไขเป็นจริงเพื่อยืนยันความเข้าใจ';
+    }
   };
 
   const renderInteractiveBody = () => {
@@ -161,7 +174,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
           <div className="guided-discovery__controls">
             <RichMathText
               as="p"
-              text="ภารกิจ: คลิกเลือกบริเวณที่ตรงกับกฎเดอมอร์แกน $(A \cup B)' = A' \cap B'$ เพียงบริเวณเดียว"
+              text="ลองคลิกเลือกบริเวณที่ตรงกับกฎเดอมอร์แกน $(A \cup B)' = A' \cap B'$ เพียงบริเวณเดียว"
               className="guided-discovery__prompt"
             />
             <div className="guided-discovery__chips">
@@ -176,6 +189,264 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
                   {r.label}
                 </button>
               ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (topicId === 'logic') {
+      const impliesVal = !logicP || logicQ;
+      const pColor = logicP ? '#047857' : '#B91C1C';
+      const pBg = logicP ? '#ECFDF5' : '#FEF2F2';
+      const qColor = logicQ ? '#047857' : '#B91C1C';
+      const qBg = logicQ ? '#ECFDF5' : '#FEF2F2';
+      const outColor = impliesVal ? '#047857' : '#B91C1C';
+      const outBg = impliesVal ? '#ECFDF5' : '#FEF2F2';
+
+      return (
+        <div className="guided-discovery__grid">
+          <svg viewBox="0 0 340 185" className="guided-discovery__svg" role="img" aria-label="วงจรค่าความจริงของประพจน์ p แล้ว q">
+            {/* Wires connecting p and q into p -> q gate */}
+            <path d="M 96 58 L 130 58 L 130 80 L 146 80" fill="none" stroke={pColor} strokeWidth="2.4" />
+            <path d="M 96 120 L 130 120 L 130 98 L 146 98" fill="none" stroke={qColor} strokeWidth="2.4" />
+            <line x1="224" y1="89" x2="254" y2="89" stroke={outColor} strokeWidth="2.6" />
+
+            {/* Clickable p node */}
+            <g style={{ cursor: 'pointer' }} onClick={() => setLogicP((prev) => !prev)}>
+              <rect x="20" y="38" width="76" height="40" rx="8" fill={pBg} stroke={pColor} strokeWidth="2" />
+              <text x="58" y="63" fill={pColor} fontSize="14" fontWeight="700" textAnchor="middle">
+                p = {logicP ? 'T' : 'F'}
+              </text>
+            </g>
+
+            {/* Clickable q node */}
+            <g style={{ cursor: 'pointer' }} onClick={() => setLogicQ((prev) => !prev)}>
+              <rect x="20" y="100" width="76" height="40" rx="8" fill={qBg} stroke={qColor} strokeWidth="2" />
+              <text x="58" y="125" fill={qColor} fontSize="14" fontWeight="700" textAnchor="middle">
+                q = {logicQ ? 'T' : 'F'}
+              </text>
+            </g>
+
+            {/* Implication Gate */}
+            <rect x="146" y="62" width="78" height="54" rx="10" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="2.2" />
+            <text x="185" y="94" fill="#14213D" fontSize="15" fontWeight="700" textAnchor="middle">
+              p → q
+            </text>
+
+            {/* Result Output Badge */}
+            <rect x="254" y="62" width="66" height="54" rx="10" fill={outBg} stroke={outColor} strokeWidth="2.4" />
+            <text x="287" y="88" fill={outColor} fontSize="18" fontWeight="800" textAnchor="middle">
+              {impliesVal ? 'T' : 'F'}
+            </text>
+            <text x="287" y="106" fill={outColor} fontSize="10.5" fontWeight="700" textAnchor="middle">
+              {impliesVal ? 'จริง' : 'เท็จ'}
+            </text>
+
+            {/* Equivalence Footer Strip */}
+            <rect x="20" y="152" width="300" height="24" rx="6" fill="#FFFFFF" stroke="#DDD6C9" strokeWidth="1" />
+            <text x="170" y="168" fill="#42526E" fontSize="11.5" fontWeight="600" textAnchor="middle">
+              เทียบกับ ~p ∨ q : ({!logicP ? 'T' : 'F'}) ∨ ({logicQ ? 'T' : 'F'}) = {impliesVal ? 'T' : 'F'}
+            </text>
+          </svg>
+
+          <div className="guided-discovery__controls">
+            <RichMathText
+              as="p"
+              text="ลองปรับค่าความจริงของ $p$ และ $q$ เพื่อหา **กรณีเดียว** ที่ทำให้ประพจน์ $p \to q$ เป็นเท็จ ($F$)"
+              className="guided-discovery__prompt"
+            />
+            <div className="guided-discovery__switches">
+              <div className="guided-discovery__switch-group" role="group" aria-label="กำหนดค่าความจริงของ p">
+                <span className="guided-discovery__switch-label">ค่าความจริง p</span>
+                <div className="guided-discovery__switch-pair">
+                  <button
+                    type="button"
+                    aria-pressed={logicP === true}
+                    className={`guided-discovery__switch-btn is-true ${logicP ? 'is-active' : ''}`}
+                    onClick={() => setLogicP(true)}
+                  >
+                    T (จริง)
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={logicP === false}
+                    className={`guided-discovery__switch-btn is-false ${!logicP ? 'is-active' : ''}`}
+                    onClick={() => setLogicP(false)}
+                  >
+                    F (เท็จ)
+                  </button>
+                </div>
+              </div>
+
+              <div className="guided-discovery__switch-group" role="group" aria-label="กำหนดค่าความจริงของ q">
+                <span className="guided-discovery__switch-label">ค่าความจริง q</span>
+                <div className="guided-discovery__switch-pair">
+                  <button
+                    type="button"
+                    aria-pressed={logicQ === true}
+                    className={`guided-discovery__switch-btn is-true ${logicQ ? 'is-active' : ''}`}
+                    onClick={() => setLogicQ(true)}
+                  >
+                    T (จริง)
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={logicQ === false}
+                    className={`guided-discovery__switch-btn is-false ${!logicQ ? 'is-active' : ''}`}
+                    onClick={() => setLogicQ(false)}
+                  >
+                    F (เท็จ)
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div className="guided-discovery__live-eq">
+              <MathFormula latex={`(${logicP ? 'T' : 'F'} \\to ${logicQ ? 'T' : 'F'}) \\equiv ${impliesVal ? 'T' : 'F'}`} />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (topicId === 'real-numbers') {
+      const a = 2;
+      const r = 3;
+      const dist = Math.abs(realX - a);
+      const inRange = dist < r;
+      const statusColor = inRange ? '#047857' : '#B91C1C';
+      const statusBg = inRange ? '#ECFDF5' : '#FEF2F2';
+
+      const W = 340;
+      const xMin = -4.6;
+      const xMax = 8.6;
+      const yLine = 122;
+      const sx = (val: number) => 14 + ((val - xMin) / (xMax - xMin)) * (W - 28);
+      const xLeftDist = Math.min(sx(a), sx(realX));
+      const distWidth = Math.abs(sx(realX) - sx(a));
+
+      return (
+        <div className="guided-discovery__grid">
+          <svg viewBox="0 0 340 185" className="guided-discovery__svg" role="img" aria-label="เส้นจำนวนทดลองวัดระยะห่างค่าสัมบูรณ์">
+            {/* Target open interval (-1, 5) gentle highlight */}
+            <rect
+              x={sx(-1)}
+              y={yLine - 22}
+              width={sx(5) - sx(-1)}
+              height="22"
+              rx="3"
+              fill="rgba(29, 78, 216, 0.08)"
+            />
+
+            {/* Top Live Status Pill */}
+            <rect x="44" y="14" width="252" height="30" rx="15" fill={statusBg} stroke={statusColor} strokeWidth="1.5" />
+            <text x="170" y="33.5" fill={statusColor} fontSize="11.5" fontWeight="700" textAnchor="middle">
+              |{realX < 0 ? `−${Math.abs(realX)}` : realX} − 2| = {dist}{' '}
+              {inRange ? '< 3 (เป็นจริง)' : dist === r ? '(ไม่น้อยกว่า 3 — เท็จ)' : '> 3 (เท็จ)'}
+            </text>
+
+            {/* Live Distance Bar from 2 to x */}
+            {distWidth > 1 ? (
+              <g>
+                <rect
+                  x={xLeftDist}
+                  y="78"
+                  width={distWidth}
+                  height="10"
+                  rx="5"
+                  fill={statusColor}
+                  fillOpacity="0.24"
+                  stroke={statusColor}
+                  strokeWidth="1.8"
+                />
+                <line x1={sx(a)} y1="88" x2={sx(a)} y2={yLine - 6} stroke="#475569" strokeWidth="1.2" strokeDasharray="3 2" />
+                <line x1={sx(realX)} y1="88" x2={sx(realX)} y2={yLine - 6} stroke={statusColor} strokeWidth="1.4" strokeDasharray="3 2" />
+                <text
+                  x={(sx(a) + sx(realX)) / 2}
+                  y="71"
+                  fill={statusColor}
+                  fontSize="11.5"
+                  fontWeight="700"
+                  textAnchor="middle"
+                >
+                  ระยะ = {dist}
+                </text>
+              </g>
+            ) : (
+              <text x={sx(a)} y="74" fill={statusColor} fontSize="11.5" fontWeight="700" textAnchor="middle">
+                ระยะ = 0
+              </text>
+            )}
+
+            {/* Main Number Line */}
+            <line x1="12" y1={yLine} x2="328" y2={yLine} stroke="#475569" strokeWidth="1.8" />
+
+            {/* Open interval bar (-1, 5) */}
+            <line x1={sx(-1)} y1={yLine} x2={sx(5)} y2={yLine} stroke="#1D4ED8" strokeWidth="3.2" strokeOpacity="0.45" />
+
+            {/* Integer ticks -4..8 */}
+            {[-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => {
+              const isBoundary = tick === -1 || tick === 5;
+              const isCenter = tick === a;
+              return (
+                <g key={tick}>
+                  <line
+                    x1={sx(tick)}
+                    y1={yLine - 5}
+                    x2={sx(tick)}
+                    y2={yLine + 5}
+                    stroke={isCenter ? '#14213D' : isBoundary ? '#1D4ED8' : '#8A8173'}
+                    strokeWidth={isCenter || isBoundary ? '1.8' : '1.1'}
+                  />
+                  <text
+                    x={sx(tick)}
+                    y={yLine + 20}
+                    fill={isCenter ? '#14213D' : isBoundary ? '#1D4ED8' : '#5A677D'}
+                    fontSize="10.5"
+                    fontWeight={isCenter || isBoundary ? '700' : '500'}
+                    textAnchor="middle"
+                  >
+                    {tick < 0 ? `−${Math.abs(tick)}` : tick}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Open hollow endpoints at -1 and 5 */}
+            <circle cx={sx(-1)} cy={yLine} r="5" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="2.2" />
+            <circle cx={sx(5)} cy={yLine} r="5" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="2.2" />
+
+            {/* Center pin a = 2 */}
+            <circle cx={sx(a)} cy={yLine} r="4.5" fill="#14213D" />
+            <text x={sx(a)} y={yLine + 37} fill="#42526E" fontSize="10.5" fontWeight="700" textAnchor="middle">
+              กึ่งกลาง a = 2
+            </text>
+
+            {/* Movable x point */}
+            <circle cx={sx(realX)} cy={yLine} r="6.5" fill={statusColor} stroke="#FFFFFF" strokeWidth="2" />
+          </svg>
+
+          <div className="guided-discovery__controls">
+            <RichMathText
+              as="p"
+              text="ลองเลื่อนจุด $x$ บนเส้นจำนวนเพื่อหาค่าจำนวนเต็มที่มากที่สุดที่ยังทำให้ $|x - 2| < 3$ เป็นจริง"
+              className="guided-discovery__prompt"
+            />
+            <label className="guided-discovery__slider">
+              <span>
+                ตำแหน่งจุด x: <strong className="tabular-nums">{realX}</strong> (ระยะถึง 2 = {dist})
+              </span>
+              <input
+                type="range"
+                min={-4}
+                max={8}
+                step={1}
+                value={realX}
+                onChange={(e) => setRealX(Number(e.target.value))}
+              />
+            </label>
+            <div className="guided-discovery__live-eq">
+              <MathFormula latex={`|${realX} - 2| = ${dist} ${inRange ? '< 3' : '\\ge 3'}`} />
             </div>
           </div>
         </div>
@@ -205,7 +476,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
           <div className="guided-discovery__controls">
             <RichMathText
               as="p"
-              text="ภารกิจ: ปรับ $a$ และ $k$ ของ $f(x) = a(x - 2)^2 + k$ ให้เป็นพาราโบลาคว่ำที่มีค่าสูงสุดเท่ากับ $3$"
+              text="ลองปรับค่า $a$ และ $k$ ของ $f(x) = a(x - 2)^2 + k$ ให้เป็นพาราโบลาคว่ำที่มีค่าสูงสุดเท่ากับ $3$"
               className="guided-discovery__prompt"
             />
             <label className="guided-discovery__slider">
@@ -238,206 +509,153 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
       );
     }
 
-    if (topicId === 'trig') {
-      const rad = (trigDeg * Math.PI) / 180;
-      const cx = 170, cy = 92, r = 68;
-      const px = cx + r * Math.cos(rad);
-      const py = cy - r * Math.sin(rad);
+    if (topicId === 'exp-log') {
+      const W = 340;
+      const H = 185;
+      const xMin = -3;
+      const xMax = 3;
+      const yMin = -0.8;
+      const yMax = 6.2;
+      const sx = (x: number) => ((x - xMin) / (xMax - xMin)) * W;
+      const sy = (y: number) => H - ((y - yMin) / (yMax - yMin)) * H;
+
+      const isDecreasing = expBase < 1;
+      const curveColor = isDecreasing ? '#047857' : '#1D4ED8';
+      const pts: string[] = [];
+      const ghostPts: string[] = [];
+      for (let x = xMin; x <= xMax + 0.001; x += 0.08) {
+        const y = Math.pow(expBase, x);
+        if (y <= yMax + 2) pts.push(`${sx(x).toFixed(1)},${sy(y).toFixed(1)}`);
+        const gy = Math.pow(2, x);
+        if (gy <= yMax + 2) ghostPts.push(`${sx(x).toFixed(1)},${sy(gy).toFixed(1)}`);
+      }
+      const baseLatex = expBase === 0.25 ? '\\tfrac{1}{4}' : expBase === 0.5 ? '\\tfrac{1}{2}' : String(expBase);
+
       return (
         <div className="guided-discovery__grid">
-          <svg viewBox="0 0 340 185" className="guided-discovery__svg" role="img" aria-label="วงกลมหนึ่งหน่วยทดลอง">
-            <line x1="20" y1={cy} x2="320" y2={cy} stroke="#475569" strokeWidth="1.2" />
-            <line x1={cx} y1="12" x2={cx} y2="174" stroke="#475569" strokeWidth="1.2" />
-            <circle cx={cx} cy={cy} r={r} fill="none" stroke="#8A8173" strokeWidth="1.8" />
-            <line x1={cx} y1={cy} x2={px} y2={cy} stroke="#1D4ED8" strokeWidth="3" />
-            <line x1={px} y1={cy} x2={px} y2={py} stroke="#B91C1C" strokeWidth="3" />
-            <line x1={cx} y1={cy} x2={px} y2={py} stroke="#14213D" strokeWidth="2" />
-            <circle cx={px} cy={py} r="5.5" fill="#1D4ED8" />
-            <text x="16" y="26" fill="#42526E" fontSize="12" fontWeight="600">
-              cos = {Math.cos(rad).toFixed(2)} · sin = {Math.sin(rad).toFixed(2)}
+          <svg viewBox={`0 0 ${W} ${H}`} className="guided-discovery__svg" role="img" aria-label="กราฟฟังก์ชันเอกซ์โพเนนเชียลทดลองเปลี่ยนฐาน">
+            {/* Subtle horizontal reference lines */}
+            {[1, 2, 4].map((gy) => (
+              <line key={gy} x1="0" y1={sy(gy)} x2={W} y2={sy(gy)} stroke="#E2DDD3" strokeWidth="1" />
+            ))}
+            {/* Axes */}
+            <line x1="0" y1={sy(0)} x2={W} y2={sy(0)} stroke="#475569" strokeWidth="1.4" />
+            <line x1={sx(0)} y1="0" x2={sx(0)} y2={H} stroke="#475569" strokeWidth="1.4" />
+
+            {/* Ghost y = 2^x reference when flipped */}
+            {isDecreasing ? (
+              <polyline
+                fill="none"
+                stroke="#94A3B8"
+                strokeWidth="1.6"
+                strokeDasharray="4 4"
+                points={ghostPts.join(' ')}
+              />
+            ) : null}
+
+            {/* Active exponential curve y = a^x */}
+            <polyline fill="none" stroke={curveColor} strokeWidth="2.8" strokeLinecap="round" points={pts.join(' ')} />
+
+            {/* Key point (0, 1) always fixed */}
+            <circle cx={sx(0)} cy={sy(1)} r="5" fill="#C2410C" stroke="#FFFFFF" strokeWidth="1.6" />
+            <text x={sx(0) + 9} y={sy(1) + 4} fill="#14213D" fontSize="11" fontWeight="700">
+              (0, 1)
+            </text>
+
+            {/* Point (1, a) showing growth vs decay */}
+            <circle cx={sx(1)} cy={sy(expBase)} r="4.8" fill={curveColor} stroke="#FFFFFF" strokeWidth="1.6" />
+            <text x={sx(1) + 8} y={Math.max(38, sy(expBase) - 6)} fill={curveColor} fontSize="11" fontWeight="700">
+              (1, {expBase})
+            </text>
+
+            {/* Top status pill */}
+            <rect x="12" y="10" width="212" height="24" rx="12" fill="#FFFFFF" fillOpacity="0.94" stroke="#DDD6C9" strokeWidth="1" />
+            <text x="118" y="26" fill={curveColor} fontSize="11.5" fontWeight="700" textAnchor="middle">
+              a = {expBase} · {isDecreasing ? 'ฟังก์ชันลด (0 < a < 1)' : 'ฟังก์ชันเพิ่ม (a > 1)'}
             </text>
           </svg>
+
           <div className="guided-discovery__controls">
             <RichMathText
               as="p"
-              text="ภารกิจ: หมุนมุม $\theta$ ไปยัง $150^\circ$ ในจตุภาคที่ 2 เพื่อสังเกตว่า $\cos\theta < 0$ แต่ $\sin\theta > 0$"
+              text="ลองปรับฐาน $a$ ของกราฟ $y = a^x$ ให้เปลี่ยนจากฟังก์ชันเพิ่มเป็น **ฟังก์ชันลด** (กราฟลาดลงจากซ้ายไปขวา)"
               className="guided-discovery__prompt"
             />
             <label className="guided-discovery__slider">
-              <span>มุม θ: <strong className="tabular-nums">{trigDeg}°</strong></span>
+              <span>
+                ฐาน a: <strong className="tabular-nums">{expBase}</strong> ({isDecreasing ? 'ฟังก์ชันลด' : 'ฟังก์ชันเพิ่ม'})
+              </span>
               <input
                 type="range"
                 min={0}
-                max={360}
-                step={15}
-                value={trigDeg}
-                onChange={(e) => setTrigDeg(Number(e.target.value))}
+                max={EXP_BASES.length - 1}
+                step={1}
+                value={expBaseIdx}
+                onChange={(e) => setExpBaseIdx(Number(e.target.value))}
               />
             </label>
+            <div className="guided-discovery__chips" role="group" aria-label="เลือกค่าฐาน a">
+              {EXP_BASES.map((baseVal, idx) => (
+                <button
+                  key={baseVal}
+                  type="button"
+                  aria-pressed={expBaseIdx === idx}
+                  className={`guided-discovery__chip tabular-nums ${expBaseIdx === idx ? 'is-active' : ''}`}
+                  onClick={() => setExpBaseIdx(idx)}
+                >
+                  a = {baseVal}
+                </button>
+              ))}
+            </div>
+            <div className="guided-discovery__live-eq">
+              <MathFormula latex={isDecreasing ? `y = \\left(${baseLatex}\\right)^x` : `y = ${baseLatex}^x`} />
+            </div>
           </div>
         </div>
       );
     }
 
-    if (topicId === 'conics') {
-      const a = 5;
-      const c = Math.sqrt(Math.max(0, a * a - conicB * conicB));
-      const cx = 170, cy = 92, scale = 22;
-      return (
-        <div className="guided-discovery__grid">
-          <svg viewBox="0 0 340 185" className="guided-discovery__svg" role="img" aria-label="วงรีและโฟกัสทดลอง">
-            <line x1="20" y1={cy} x2="320" y2={cy} stroke="#475569" strokeWidth="1.2" />
-            <line x1={cx} y1="12" x2={cx} y2="174" stroke="#475569" strokeWidth="1.2" />
-            <ellipse
-              cx={cx}
-              cy={cy}
-              rx={a * scale}
-              ry={conicB * scale}
-              fill="rgba(29, 78, 216, 0.08)"
-              stroke="#1D4ED8"
-              strokeWidth="2.5"
-            />
-            <circle cx={cx - c * scale} cy={cy} r="5" fill="#C2410C" />
-            <circle cx={cx + c * scale} cy={cy} r="5" fill="#C2410C" />
-            <text x="16" y="26" fill="#14213D" fontSize="12" fontWeight="700">
-              a = 5, b = {conicB} ⇒ c = {c.toFixed(2)}
-            </text>
-          </svg>
-          <div className="guided-discovery__controls">
-            <RichMathText
-              as="p"
-              text="ภารกิจ: ปรับครึ่งแกนโท $b$ ของวงรี $\frac{x^2}{25} + \frac{y^2}{b^2} = 1$ จนได้ระยะโฟกัส $c = 4$ พอดี"
-              className="guided-discovery__prompt"
-            />
-            <label className="guided-discovery__slider">
-              <span>ครึ่งแกนโท b: <strong className="tabular-nums">{conicB}</strong></span>
-              <input
-                type="range"
-                min={1}
-                max={4.5}
-                step={0.5}
-                value={conicB}
-                onChange={(e) => setConicB(Number(e.target.value))}
-              />
-            </label>
-          </div>
-        </div>
-      );
-    }
-
-    if (topicId === 'statistics') {
-      const W = 340, H = 185;
-      const sx = (z: number) => ((z + 3.2) / 6.4) * (W - 24) + 12;
-      const sy = (val: number) => H - 28 - val * 320;
-      const curvePts: string[] = [];
-      const shadePts: string[] = [`${sx(-3.2).toFixed(1)},${sy(0).toFixed(1)}`];
-      for (let z = -3.2; z <= 3.2; z += 0.1) {
-        const y = 0.39894228 * Math.exp((-z * z) / 2);
-        const pt = `${sx(z).toFixed(1)},${sy(y).toFixed(1)}`;
-        curvePts.push(pt);
-        if (z <= statZ + 1e-6) shadePts.push(pt);
-      }
-      shadePts.push(`${sx(statZ).toFixed(1)},${sy(0).toFixed(1)}`);
-      const area = normalCdf(statZ);
-
-      return (
-        <div className="guided-discovery__grid">
-          <svg viewBox={`0 0 ${W} ${H}`} className="guided-discovery__svg" role="img" aria-label="โค้งปกติมาตรฐานทดลอง">
-            <polygon points={shadePts.join(' ')} fill="rgba(29, 78, 216, 0.25)" />
-            <polyline fill="none" stroke="#1D4ED8" strokeWidth="2.6" points={curvePts.join(' ')} />
-            <line x1="12" y1={sy(0)} x2={W - 12} y2={sy(0)} stroke="#475569" strokeWidth="1.4" />
-            <line x1={sx(statZ)} y1="18" x2={sx(statZ)} y2={sy(0)} stroke="#C2410C" strokeWidth="2" strokeDasharray="4 3" />
-            <text x="16" y="24" fill="#14213D" fontSize="12" fontWeight="700">
-              P(Z ≤ {statZ.toFixed(1)}) ≈ {area.toFixed(4)}
-            </text>
-          </svg>
-          <div className="guided-discovery__controls">
-            <RichMathText
-              as="p"
-              text="ภารกิจ: เลื่อนค่ามาตรฐาน $Z$ ไปที่ $+1.0$ เพื่อดูพื้นที่สะสมใต้โค้งปกติมาตรฐาน $\Phi(1.0) \approx 0.8413$"
-              className="guided-discovery__prompt"
-            />
-            <label className="guided-discovery__slider">
-              <span>ค่ามาตรฐาน Z: <strong className="tabular-nums">{statZ.toFixed(1)}</strong></span>
-              <input
-                type="range"
-                min={-2.5}
-                max={2.5}
-                step={0.5}
-                value={statZ}
-                onChange={(e) => setStatZ(Number(e.target.value))}
-              />
-            </label>
-          </div>
-        </div>
-      );
-    }
-
-    // Calculus: f(x) = x^2 - 4x + 5, vertex at (2, 1), f'(x) = 2x - 4
-    const W = 340, H = 185, xMin = -1, xMax = 5, yMin = -0.5, yMax = 6.5;
-    const sx = (x: number) => ((x - xMin) / (xMax - xMin)) * W;
-    const sy = (y: number) => H - ((y - yMin) / (yMax - yMin)) * H;
-    const f = (x: number) => x * x - 4 * x + 5;
-    const slope = 2 * calcX0 - 4;
-    const y0 = f(calcX0);
-    const pts: string[] = [];
-    for (let x = xMin; x <= xMax; x += 0.1) {
-      const y = f(x);
-      if (y <= yMax + 2) pts.push(`${sx(x).toFixed(1)},${sy(y).toFixed(1)}`);
-    }
-    const tx1 = calcX0 - 1.1;
-    const tx2 = calcX0 + 1.1;
-
+    // Conics: ellipse foci discovery
+    const a = 5;
+    const c = Math.sqrt(Math.max(0, a * a - conicB * conicB));
+    const cx = 170, cy = 92, scale = 22;
     return (
       <div className="guided-discovery__grid">
-        <svg viewBox={`0 0 ${W} ${H}`} className="guided-discovery__svg" role="img" aria-label="กราฟเส้นสัมผัสและอนุพันธ์ทดลอง">
-          <line x1="0" y1={sy(0)} x2={W} y2={sy(0)} stroke="#475569" strokeWidth="1.2" />
-          <line x1={sx(0)} y1="0" x2={sx(0)} y2={H} stroke="#475569" strokeWidth="1.2" />
-          <polyline fill="none" stroke="#1D4ED8" strokeWidth="2.8" points={pts.join(' ')} />
-          <line
-            x1={sx(tx1)}
-            y1={sy(y0 + slope * (tx1 - calcX0))}
-            x2={sx(tx2)}
-            y2={sy(y0 + slope * (tx2 - calcX0))}
-            stroke={isSolved ? '#047857' : '#B91C1C'}
+        <svg viewBox="0 0 340 185" className="guided-discovery__svg" role="img" aria-label="วงรีและโฟกัสทดลอง">
+          <line x1="20" y1={cy} x2="320" y2={cy} stroke="#475569" strokeWidth="1.2" />
+          <line x1={cx} y1="12" x2={cx} y2="174" stroke="#475569" strokeWidth="1.2" />
+          <ellipse
+            cx={cx}
+            cy={cy}
+            rx={a * scale}
+            ry={conicB * scale}
+            fill="rgba(29, 78, 216, 0.08)"
+            stroke="#1D4ED8"
             strokeWidth="2.5"
           />
-          <circle cx={sx(calcX0)} cy={sy(y0)} r="5.5" fill={isSolved ? '#047857' : '#B91C1C'} />
-          <g transform="translate(154, 8)">
-            <rect
-              x="0"
-              y="0"
-              width="174"
-              height="24"
-              rx="12"
-              fill="#FFFFFF"
-              fillOpacity="0.92"
-              stroke="#E2E8F0"
-              strokeWidth="1"
-            />
-            <text x="87" y="16" fill="#14213D" fontSize="11.5" fontWeight="700" textAnchor="middle">
-              ความชัน f&prime;({calcX0.toFixed(1)}) = {slope.toFixed(1)}
-            </text>
-          </g>
+          <circle cx={cx - c * scale} cy={cy} r="5" fill="#C2410C" />
+          <circle cx={cx + c * scale} cy={cy} r="5" fill="#C2410C" />
+          <text x="16" y="26" fill="#14213D" fontSize="12" fontWeight="700">
+            a = 5, b = {conicB} ⇒ c = {c.toFixed(2)}
+          </text>
         </svg>
         <div className="guided-discovery__controls">
           <RichMathText
             as="p"
-            text="ภารกิจ: เลื่อนจุด $x_0$ บน $f(x) = x^2 - 4x + 5$ ไปยังจุดต่ำสุดสัมพัทธ์ที่เส้นสัมผัสเป็นแนวนอน ($f'(x_0) = 0$)"
+            text="ลองปรับครึ่งแกนโท $b$ ของวงรี $\frac{x^2}{25} + \frac{y^2}{b^2} = 1$ จนได้ระยะโฟกัส $c = 4$ พอดี"
             className="guided-discovery__prompt"
           />
           <label className="guided-discovery__slider">
-            <span>จุดสัมผัส x₀: <strong className="tabular-nums">{calcX0.toFixed(1)}</strong></span>
+            <span>ครึ่งแกนโท b: <strong className="tabular-nums">{conicB}</strong></span>
             <input
               type="range"
-              min={0}
-              max={4}
+              min={1}
+              max={4.5}
               step={0.5}
-              value={calcX0}
-              onChange={(e) => setCalcX0(Number(e.target.value))}
+              value={conicB}
+              onChange={(e) => setConicB(Number(e.target.value))}
             />
           </label>
-          <MathFormula latex={`f'(${calcX0.toFixed(1)}) = 2(${calcX0.toFixed(1)}) - 4 = ${slope.toFixed(1)}`} />
         </div>
       </div>
     );
@@ -454,7 +672,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
         <div className="guided-discovery__title-group">
           <Compass size={17} aria-hidden="true" />
           <h2 id="guided-discovery-heading" className="guided-discovery__title">
-            ภารกิจทดลองก่อนจำสูตร (Interactive Discovery)
+            ลองทดลองด้วยตัวเอง
           </h2>
         </div>
         <button type="button" className="guided-discovery__reset" onClick={handleReset}>
@@ -469,14 +687,10 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
         {isSolved ? (
           <div className="guided-discovery__success" role="status">
             <CheckCircle2 size={16} aria-hidden="true" />
-            <span>ปลดล็อกความเข้าใจเชิงภาพแล้ว! สูตรด้านล่างจะจำได้แม่นขึ้นโดยไม่ต้องท่องจำ</span>
+            <span>ปลดล็อกความเข้าใจเชิงภาพแล้ว! สูตรด้านล่างจะเข้าใจได้ทันทีโดยไม่ต้องท่องจำ</span>
           </div>
         ) : (
-          <span className="guided-discovery__hint">
-            {topicId === 'sets'
-              ? 'คลิกเลือกบริเวณบนแผนภาพเวนน์หรือปุ่มด้านบนให้ตรงเงื่อนไขเพื่อปลดล็อกจุดเช็กพอยต์นี้'
-              : 'เลื่อนแถบปรับค่าด้านบนจนเงื่อนไขภารกิจเป็นจริงเพื่อปลดล็อกจุดเช็กพอยต์นี้'}
-          </span>
+          <span className="guided-discovery__hint">{getHintText()}</span>
         )}
         <Link to={buildLabPath(TOPIC_TO_LAB[topicId])} className="btn btn--ghost btn--sm">
           <span>เปิดแล็บเต็มรูปแบบ</span>

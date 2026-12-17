@@ -8,7 +8,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
     titleTh: 'เรขาคณิตวิเคราะห์ ระยะห่างจุดถึงเส้นตรง และสมการวงกลม',
     titleEn: 'Analytic Geometry, Point-to-Line Distance & Circles',
     readTimeMin: 8,
-    examTrack: 'math1',
+    examTrack: 'term2',
     examWeightBadgeTh: 'เครื่องมือพื้นฐานออกสอบร่วมกับทุกภาคตัดกรวย',
     learningObjectivesTh: [
       'คำนวณระยะห่างระหว่างจุดกับเส้นตรงและระยะห่างระหว่างเส้นตรงขนานคู่หนึ่งได้อย่างแม่นยำ',
@@ -103,7 +103,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
         id: 'conics-point-line',
         topicId: 'conics',
         subtopicId: 'analytic-line-circle',
-        examTrack: 'math1',
+        examTrack: 'term2',
         titleTh: 'ระยะห่างจากจุดถึงเส้นตรงและสมการวงกลม',
         latex: 'd = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}},\\qquad (x - h)^2 + (y - k)^2 = r^2',
         variablesTh: [
@@ -129,7 +129,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
     titleTh: 'วงรี (Ellipse) และไฮเพอร์โบลา (Hyperbola) พร้อมเส้นกำกับ',
     titleEn: 'Ellipse, Hyperbola & Asymptotes (IPST 2560)',
     readTimeMin: 10,
-    examTrack: 'math1',
+    examTrack: 'term2',
     examWeightBadgeTh: 'ออกสอบบ่อยที่สุดในกลุ่มภาคตัดกรวย (1–2 ข้อ/ปี)',
     learningObjectivesTh: [
       'ยึดข้อตกลง สสวท. 2560 สำหรับวงรี ($a \\ge b > 0$ เสมอ) และจำแนกแกนเอกแนวนอนเทียบแนวตั้งได้ทันที',
@@ -241,7 +241,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
         id: 'conics-ellipse-hyperbola',
         topicId: 'conics',
         subtopicId: 'ellipse-hyperbola',
-        examTrack: 'math1',
+        examTrack: 'term2',
         titleTh: 'วงรีและไฮเพอร์โบลา: ความสัมพันธ์ $a,b,c$ และเส้นกำกับ (Asymptotes)',
         latex: '\\begin{gathered} \\text{วงรี: } c^2 = a^2 - b^2,\\; PF_1+PF_2=2a \\\\[4pt] \\text{ไฮเพอร์โบลา: } c^2 = a^2 + b^2 \\\\[4pt] \\text{เส้นกำกับ: } y-k = \\pm\\frac{b}{a}(x-h) \\end{gathered}',
         variablesTh: [
@@ -269,7 +269,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
     titleTh: 'พาราโบลาในภาคตัดกรวย ($4c$) โฟกัส และเส้นไดเรกตริกซ์',
     titleEn: 'Conic Parabola (4c Form), Focus & Directrix',
     readTimeMin: 7,
-    examTrack: 'math1',
+    examTrack: 'term2',
     examWeightBadgeTh: 'มักออกเชื่อมโยงกับวงรีหรือไฮเพอร์โบลาร่วมโฟกัส',
     learningObjectivesTh: [
       'จัดรูปสมการพาราโบลาทั้ง $4$ ทิศทางในรูปแบบ สสวท. 2560: $(x-h)^2 = 4c(y-k)$ และ $(y-k)^2 = 4c(x-h)$',
@@ -366,7 +366,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
         id: 'conics-parabola-4c',
         topicId: 'conics',
         subtopicId: 'conic-parabola-focal',
-        examTrack: 'math1',
+        examTrack: 'term2',
         titleTh: 'สมการพาราโบลารูป 4c (สสวท. 2560)',
         latex: '(x - h)^2 = 4c(y - k),\\qquad (y - k)^2 = 4c(x - h),\\qquad \\text{Latus Rectum} = |4c|',
         variablesTh: [

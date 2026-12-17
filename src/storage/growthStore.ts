@@ -51,14 +51,14 @@ export interface GrowthStoreV1 {
 const VALID_PLANS = new Set<string>(['free', 'monthly', 'term', 'annual']);
 const VALID_STATUSES = new Set<string>(['inactive', 'demo_trial', 'active']);
 const VALID_PAYMENTS = new Set<string>(['promptpay', 'seven_eleven', 'card']);
-const VALID_TRACKS = new Set<string>(['a-level-math1', 'a-level-math2']);
+const VALID_TRACKS = new Set<string>(['m4-all', 'm4-term1', 'm4-term2']);
 const VALID_TOPICS = new Set<string>([
   'sets',
+  'logic',
+  'real-numbers',
   'functions-quadratic',
-  'trig',
+  'exp-log',
   'conics',
-  'statistics',
-  'calculus',
 ]);
 
 export function createDefaultGrowthStore(): GrowthStoreV1 {

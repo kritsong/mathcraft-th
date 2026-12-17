@@ -1,22 +1,22 @@
 import type { Difficulty, ProceduralQuestion, TopicId } from '../../types';
-import { generateCalculusQuestion } from './calculus';
 import { generateConicsQuestion } from './conics';
+import { generateExpLogQuestion } from './expLog';
 import { generateQuadraticQuestion } from './functionsQuadratic';
+import { generateLogicQuestion } from './logic';
+import { generateRealNumbersQuestion } from './realNumbers';
 import { generateSetsQuestion } from './sets';
-import { generateStatisticsQuestion } from './statistics';
-import { generateTrigQuestion } from './trig';
 
-/** All 6 flagship curriculum topics supported by procedural drill generators. */
+/** All 6 Grade 10 (ม.4) curriculum topics supported by procedural drill generators. */
 export const PROCEDURAL_TOPIC_IDS: readonly TopicId[] = [
   'sets',
+  'logic',
+  'real-numbers',
   'functions-quadratic',
-  'trig',
+  'exp-log',
   'conics',
-  'statistics',
-  'calculus',
 ] as const;
 
-/** All 3 SaveMyExams-aligned difficulty tiers supported by procedural drill generators. */
+/** All 3 difficulty tiers supported by procedural drill generators. */
 export const PROCEDURAL_DIFFICULTIES: readonly Difficulty[] = [
   'easy',
   'medium',
@@ -26,8 +26,8 @@ export const PROCEDURAL_DIFFICULTIES: readonly Difficulty[] = [
 const VALID_DIFFICULTIES = new Set<string>(PROCEDURAL_DIFFICULTIES);
 
 /**
- * Deterministically generates a mathematically verified, IPST 2560 aligned procedural
- * practice question for any flagship `(topicId, difficulty, seed)` combination.
+ * Deterministically generates a mathematically verified, IPST 2560 aligned ม.4 procedural
+ * practice question for any `(topicId, difficulty, seed)` combination.
  */
 export function generateProceduralQuestion(
   topicId: TopicId,
@@ -41,16 +41,16 @@ export function generateProceduralQuestion(
   switch (topicId) {
     case 'sets':
       return generateSetsQuestion(difficulty, seed);
+    case 'logic':
+      return generateLogicQuestion(difficulty, seed);
+    case 'real-numbers':
+      return generateRealNumbersQuestion(difficulty, seed);
     case 'functions-quadratic':
       return generateQuadraticQuestion(difficulty, seed);
-    case 'trig':
-      return generateTrigQuestion(difficulty, seed);
+    case 'exp-log':
+      return generateExpLogQuestion(difficulty, seed);
     case 'conics':
       return generateConicsQuestion(difficulty, seed);
-    case 'statistics':
-      return generateStatisticsQuestion(difficulty, seed);
-    case 'calculus':
-      return generateCalculusQuestion(difficulty, seed);
     default: {
       const exhaustiveCheck: never = topicId;
       throw new RangeError(`Unsupported procedural topicId: "${String(exhaustiveCheck)}"`);
@@ -60,9 +60,9 @@ export function generateProceduralQuestion(
 
 export {
   generateSetsQuestion,
+  generateLogicQuestion,
+  generateRealNumbersQuestion,
   generateQuadraticQuestion,
-  generateTrigQuestion,
+  generateExpLogQuestion,
   generateConicsQuestion,
-  generateStatisticsQuestion,
-  generateCalculusQuestion,
 };

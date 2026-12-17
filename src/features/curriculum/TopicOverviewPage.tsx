@@ -18,8 +18,8 @@ import { useProgress } from '../../storage';
 import './curriculum.css';
 
 /**
- * Revision Notes Curriculum Overview (`/notes`).
- * Lists all active-track strands, chapters, and subtopics with live completion indicators.
+ * ม.4 Curriculum & Lessons Overview (`/notes`).
+ * Lists all active-semester chapters and subtopics with live completion indicators.
  */
 export function TopicOverviewPage() {
   const { store } = useProgress();
@@ -49,22 +49,22 @@ export function TopicOverviewPage() {
     <div data-testid="notes-overview-page">
       <header className="page-header">
         <p className="page-eyebrow">
-          สรุปเนื้อหาตามหลักสูตร สสวท. 2560 · {activeTrack.shortTitleTh}
+          หลักสูตร สสวท. พ.ศ. 2560 · {activeTrack.shortTitleTh}
         </p>
-        <h1 data-testid="page-heading">สรุปเนื้อหาคณิตศาสตร์ ม.ปลาย ({visibleTopics.length} บท)</h1>
+        <h1 data-testid="page-heading">บทเรียนคณิตศาสตร์ ม.4 ({visibleTopics.length} บท)</h1>
         <p className="page-lead">
-          เลือกอ่านชีทสรุปแต่ละบทย่อยพร้อมตัวอย่างโจทย์เปิดดูทีละขั้น แบบฝึกเช็กความเข้าใจ
-          และห้องทดลองกราฟโต้ตอบในหน้าเดียวกัน
+          เลือกเรียนทีละหัวข้อพร้อมภาพเคลื่อนไหวอธิบายที่มา กิจกรรมทดลองด้วยตัวเอง
+          ตัวอย่างโจทย์ทีละขั้น และห้องทดลองกราฟในหน้าเดียว
         </p>
       </header>
 
       <div className="curriculum-track-banner">
         <div className="curriculum-track-banner__info">
           <p className="curriculum-track-banner__title">
-            ความก้าวหน้าการอ่านในสาย {activeTrack.shortTitleTh}
+            ความก้าวหน้าใน{activeTrack.shortTitleTh}
           </p>
           <p className="curriculum-track-banner__meta">
-            เรียนจบแล้ว {completedCount}/{visibleNotes.length} บทย่อย
+            เรียนจบแล้ว {completedCount}/{visibleNotes.length} หัวข้อย่อย
           </p>
         </div>
         <div style={{ minWidth: '220px', flex: '1 1 220px', maxWidth: '340px' }}>
@@ -87,12 +87,7 @@ export function TopicOverviewPage() {
               <h2 id={`strand-${strand.id}`} className="strand-section__title">
                 {strand.titleTh}
               </h2>
-              <span className="strand-section__weight">
-                น้ำหนักข้อสอบ:{' '}
-                {store.activeTrack === 'a-level-math2' && strand.aLevelMath2WeightTh
-                  ? strand.aLevelMath2WeightTh
-                  : strand.aLevelMath1WeightTh}
-              </span>
+              <span className="strand-section__weight">{strand.aLevelMath1WeightTh}</span>
             </div>
 
             <div className="editorial-stack">
@@ -104,10 +99,10 @@ export function TopicOverviewPage() {
                   <Card key={topic.id} as="article" variant="surface" padding="md">
                     <div className="chapter-card__meta">
                       <Badge variant="cobalt" size="sm">
-                        {topic.gradeLevel}
+                        บทที่ {topic.order} · {topic.gradeLevel}
                       </Badge>
                       <Badge variant={doneInTopic === notes.length ? 'emerald' : 'neutral'} size="sm">
-                        {doneInTopic}/{notes.length} บทย่อย
+                        {doneInTopic}/{notes.length} หัวข้อ
                       </Badge>
                       <span className="strand-section__weight">{topic.aLevelWeightText}</span>
                     </div>
@@ -158,7 +153,7 @@ export function TopicOverviewPage() {
                         to={buildPracticePath({ topic: topic.id })}
                         className="btn btn--ghost btn--sm"
                       >
-                        ฝึกทำโจทย์แยกบท ({topic.titleTh})
+                        ฝึกทำโจทย์บท{topic.titleTh}
                       </Link>
                     </div>
                   </Card>

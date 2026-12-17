@@ -1,40 +1,40 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../app/routes';
 
-/** Editorial site footer with IPST 2560 / TCAS A-Level notice and local-first privacy note. */
+/** Calm editorial site footer focused on Grade 10 (ม.4) IPST 2560 mathematics. */
 export function Footer() {
   return (
     <footer className="app-footer">
       <div className="app-footer__inner">
         <p className="app-footer__meta">
-          <strong>MathCraft TH</strong> · คณิตศาสตร์ ม.ปลาย &amp; TCAS A-Level คณิตศาสตร์ประยุกต์ 1
-          (รหัส 61) และ 2 (รหัส 62) ตามหลักสูตร สสวท. 2560 · บันทึกความก้าวหน้าไว้ในเบราว์เซอร์ของคุณเท่านั้น
+          <strong>MathCraft ม.4</strong> · คณิตศาสตร์ ม.4 เทอม 1 และเทอม 2 ตามหลักสูตร สสวท. พ.ศ. 2560
+          · บันทึกความก้าวหน้าไว้บนเครื่องของคุณอย่างปลอดภัย
         </p>
 
         <nav className="app-footer__links" aria-label="ลิงก์ท้ายหน้า">
-          <Link to={ROUTES.DIAGNOSTIC} className="app-footer__link">
-            วัดระดับ 3 นาที
-          </Link>
-          <Link to={ROUTES.PRICING} className="app-footer__link">
-            ราคา Pro Pass
-          </Link>
           <Link to={ROUTES.NOTES} className="app-footer__link">
-            สรุปเนื้อหา
+            บทเรียน ม.4
           </Link>
           <Link to={ROUTES.LABS} className="app-footer__link">
-            ห้องทดลองโต้ตอบ
+            ห้องทดลองกราฟ
           </Link>
           <Link to={ROUTES.FORMULAS} className="app-footer__link">
-            คลังสูตร
+            รวมสูตร ม.4
           </Link>
           <Link to={ROUTES.PRACTICE} className="app-footer__link">
-            คลังโจทย์
+            ฝึกทำโจทย์
           </Link>
           <Link to={ROUTES.MOCK} className="app-footer__link">
-            จำลองสอบ
+            จำลองสอบ ม.4
+          </Link>
+          <Link to={ROUTES.DIAGNOSTIC} className="app-footer__link">
+            วัดพื้นฐาน 3 นาที
           </Link>
           <Link to={ROUTES.PROGRESS} className="app-footer__link">
             ความก้าวหน้า
+          </Link>
+          <Link to={ROUTES.PRICING} className="app-footer__link">
+            แพ็กเกจสมาชิก
           </Link>
         </nav>
       </div>

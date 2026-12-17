@@ -49,7 +49,7 @@ function makeMockExamResult(sessionId: string, completedAt: string): MockExamRes
     numericMaxScore: 5,
     topicBreakdown: {
       sets: { correct: 1, total: 2, score: 3, maxScore: 6 },
-      calculus: { correct: 1, total: 1, score: 5, maxScore: 5 },
+      'exp-log': { correct: 1, total: 1, score: 5, maxScore: 5 },
     },
     items: [
       {
@@ -71,8 +71,8 @@ function makeMockExamResult(sessionId: string, completedAt: string): MockExamRes
         maxPoints: 3,
       },
       {
-        questionId: 'q-calc-1',
-        topicId: 'calculus',
+        questionId: 'q-explog-1',
+        topicId: 'exp-log',
         userAnswerRaw: '42',
         isCorrect: true,
         flagged: false,
@@ -89,8 +89,8 @@ describe('progressRepository pure reducers & repository factory (F07)', () => {
     const t1 = '2026-12-13T10:01:00.000Z';
     let s = createDefaultProgressStore(t0);
 
-    s = applySetActiveTrack(s, 'a-level-math2', t1);
-    expect(s.activeTrack).toBe('a-level-math2');
+    s = applySetActiveTrack(s, 'm4-term2', t1);
+    expect(s.activeTrack).toBe('m4-term2');
 
     s = applyToggleSubtopicComplete(s, 'sets-1', t1);
     expect(s.completedSubtopics).toEqual(['sets-1']);
@@ -258,7 +258,7 @@ describe('progressRepository pure reducers & repository factory (F07)', () => {
         sessionId: 'sess-main',
         presetId: 'mini-mock',
         titleTh: 'Mini Mock',
-        questionIds: ['q-sets-1', 'q-sets-2', 'q-calc-1'],
+        questionIds: ['q-sets-1', 'q-sets-2', 'q-explog-1'],
         answers: {},
         flaggedIds: [],
         currentIndex: 0,
@@ -278,7 +278,7 @@ describe('progressRepository pure reducers & repository factory (F07)', () => {
     expect(s.mistakeNotebook['q-sets-1']!.resolved).toBe(true); // graduated!
     expect(s.mistakeNotebook['q-sets-1']!.wrongCount).toBe(1); // preserved!
     expect(s.mistakeNotebook['q-sets-2']!.resolved).toBe(false); // auto-enqueued!
-    expect(s.questionAttempts['q-calc-1']!.lastStatus).toBe('correct');
+    expect(s.questionAttempts['q-explog-1']!.lastStatus).toBe('correct');
 
     // Duplicate sessionId submit MUST be idempotent (no duplicate history, no double-count!)
     const afterDup = applyCompleteMockExam(s, result, '2026-12-13T11:01:00.000Z');
@@ -496,12 +496,12 @@ describe('ProgressProvider & useProgress React 19 lifecycle (F07)', () => {
       result.current.toggleSubtopicComplete('sub-1');
       result.current.toggleSubtopicComplete('sub-2');
       result.current.toggleFormulaPin('f-1');
-      result.current.setActiveTrack('a-level-math2');
+      result.current.setActiveTrack('m4-term2');
     });
 
     expect(result.current.store.completedSubtopics).toEqual(['sub-1', 'sub-2']);
     expect(result.current.store.pinnedFormulaIds).toEqual(['f-1']);
-    expect(result.current.store.activeTrack).toBe('a-level-math2');
+    expect(result.current.store.activeTrack).toBe('m4-term2');
     // CORRUPT_RECOVERED persists across successful saves until dismissed
     expect(result.current.storageWarning?.code).toBe('CORRUPT_RECOVERED');
 
@@ -552,7 +552,7 @@ describe('ProgressProvider & useProgress React 19 lifecycle (F07)', () => {
       return (
         <div>
           <span data-testid="track">{store.activeTrack}</span>
-          <button type="button" onClick={() => setActiveTrack('a-level-math2')}>
+          <button type="button" onClick={() => setActiveTrack('m4-term2')}>
             switch
           </button>
         </div>
@@ -564,11 +564,11 @@ describe('ProgressProvider & useProgress React 19 lifecycle (F07)', () => {
         <Consumer />
       </ProgressProvider>,
     );
-    expect(firstMount.getByTestId('track').textContent).toBe('a-level-math1');
+    expect(firstMount.getByTestId('track').textContent).toBe('m4-all');
     act(() => {
       firstMount.getByRole('button', { name: 'switch' }).click();
     });
-    expect(firstMount.getByTestId('track').textContent).toBe('a-level-math2');
+    expect(firstMount.getByTestId('track').textContent).toBe('m4-term2');
     firstMount.unmount();
 
     // Fresh provider mount hydrates persisted track from window.localStorage
@@ -577,7 +577,7 @@ describe('ProgressProvider & useProgress React 19 lifecycle (F07)', () => {
         <Consumer />
       </ProgressProvider>,
     );
-    expect(secondMount.getByTestId('track').textContent).toBe('a-level-math2');
+    expect(secondMount.getByTestId('track').textContent).toBe('m4-term2');
   });
 
   it('invokes real corrupt localStorage recovery strictly once under React 19 <StrictMode> preserving backup and CORRUPT_RECOVERED warning (C2-8)', () => {

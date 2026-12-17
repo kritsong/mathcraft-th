@@ -36,15 +36,15 @@ const QUICK_SUGGESTIONS = [
     id: 'suggest-quad',
     kind: 'note' as const,
     titleTh: 'รูปมาตรฐาน รูปจุดยอด และพาราโบลา',
-    snippetTh: 'บทที่ 2 ฟังก์ชันกำลังสอง — จุดยอด $(h, k)$ และดิสคริมิแนนต์',
+    snippetTh: 'บทที่ 4 ความสัมพันธ์และฟังก์ชัน — จุดยอด $(h, k)$ และดิสคริมิแนนต์',
     route: buildNotePath('functions-quadratic', 'quadratic-vertex-form'),
   },
   {
-    id: 'suggest-calc',
+    id: 'suggest-real',
     kind: 'note' as const,
-    titleTh: 'อนุพันธ์ (ดิฟ) เส้นสัมผัส และค่าสุดขีดสัมพัทธ์',
-    snippetTh: 'บทที่ 6 แคลคูลัสเบื้องต้น — ความชันและจุดวิกฤต',
-    route: buildNotePath('calculus', 'derivatives-tangent'),
+    titleTh: 'อสมการพหุนาม เส้นจำนวน และค่าสัมบูรณ์',
+    snippetTh: 'บทที่ 3 จำนวนจริง — ช่วงคำตอบและระยะห่าง |x - a|',
+    route: buildNotePath('real-numbers', 'real-inequalities-sign-chart'),
   },
   {
     id: 'suggest-lab-sets',
@@ -56,7 +56,7 @@ const QUICK_SUGGESTIONS = [
   {
     id: 'suggest-formulas',
     kind: 'formula' as const,
-    titleTh: 'คลังสูตร A-Level คณิตศาสตร์ (พิมพ์ได้)',
+    titleTh: 'รวมสูตรคณิตศาสตร์ ม.4 (พิมพ์ได้)',
     snippetTh: 'รวมสูตรสำคัญ สสวท. 2560 ครบทั้ง 6 บท',
     route: ROUTES.FORMULAS,
   },
@@ -94,7 +94,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
       isOpen={isOpen}
       onClose={onClose}
       title="ค้นหาเนื้อหา สูตร แล็บ และคลังโจทย์"
-      description="รองรับคำค้นภาษาไทยและอังกฤษ เช่น ดิฟ, อนุพันธ์, เวนน์, asymptote, พาราโบลา หรือ ค่ามาตรฐาน Z"
+      description="รองรับคำค้นภาษาไทยและอังกฤษ เช่น เซต, ตรรกศาสตร์, อสมการ, เวนน์, asymptote, พาราโบลา หรือ log"
       size="lg"
       testId="global-search-modal"
     >
@@ -105,7 +105,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
           className="global-search__input"
           data-testid="global-search-input"
           data-autofocus=""
-          placeholder="พิมพ์คำค้น เช่น ดิฟ, พาราโบลา, เวนน์, asymptote, ค่ามาตรฐาน..."
+          placeholder="พิมพ์คำค้น เช่น เซต, ตรรกศาสตร์, อสมการ, พาราโบลา, เวนน์, log, asymptote..."
           aria-label="ค้นหาเนื้อหาและสูตรคณิตศาสตร์"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -144,8 +144,8 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
           })
         ) : results.length === 0 ? (
           <div className="global-search__empty">
-            ไม่พบเนื้อหาที่ตรงกับคำค้นหา — ลองค้นหาด้วยคำอื่น เช่น ดิฟ, อนุพันธ์, พาราโบลา,
-            เวนน์, asymptote หรือ ค่ามาตรฐาน
+            ไม่พบเนื้อหาที่ตรงกับคำค้นหา — ลองค้นหาด้วยคำอื่น เช่น เซต, ตรรกศาสตร์, อสมการ, พาราโบลา,
+            เวนน์, log หรือ asymptote
           </div>
         ) : (
           results.map((item) => {

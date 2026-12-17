@@ -10,17 +10,17 @@ import { LAB_CATALOG } from '../../features/interactives';
 import { EXAM_TRACKS, STRANDS, getExamTrackById, getStrandById } from './tracks';
 import { TOPICS, getTopicById, getTopicsForTrack, matchesExamTrack } from './topics';
 import { SETS_NOTES } from './notes/sets';
+import { LOGIC_NOTES } from './notes/logic';
+import { REAL_NUMBERS_NOTES } from './notes/realNumbers';
 import { FUNCTIONS_QUADRATIC_NOTES } from './notes/functionsQuadratic';
-import { TRIG_NOTES } from './notes/trig';
+import { EXP_LOG_NOTES } from './notes/expLog';
 import { CONICS_NOTES } from './notes/conics';
-import { STATISTICS_NOTES } from './notes/statistics';
-import { CALCULUS_NOTES } from './notes/calculus';
 import { SETS_QUESTIONS } from './questions/sets';
+import { LOGIC_QUESTIONS } from './questions/logic';
+import { REAL_NUMBERS_QUESTIONS } from './questions/realNumbers';
 import { FUNCTIONS_QUADRATIC_QUESTIONS } from './questions/functionsQuadratic';
-import { TRIG_QUESTIONS } from './questions/trig';
+import { EXP_LOG_QUESTIONS } from './questions/expLog';
 import { CONICS_QUESTIONS } from './questions/conics';
-import { STATISTICS_QUESTIONS } from './questions/statistics';
-import { CALCULUS_QUESTIONS } from './questions/calculus';
 import { ALL_FLASHCARDS } from './flashcards';
 import { ALL_FORMULAS } from './formulas';
 
@@ -28,27 +28,27 @@ export { EXAM_TRACKS, STRANDS, getExamTrackById, getStrandById };
 export { TOPICS, getTopicById, getTopicsForTrack, matchesExamTrack };
 export { ALL_FORMULAS, ALL_FLASHCARDS };
 
-/** All 18 flagship Thai IPST 2560 Revision Notes (3 per chapter × 6 chapters). */
+/** All 18 Grade 10 (ม.4) IPST 2560 Lessons (3 per chapter × 6 chapters across Term 1 & Term 2). */
 export const ALL_NOTES: readonly SubtopicNote[] = [
   ...SETS_NOTES,
+  ...LOGIC_NOTES,
+  ...REAL_NUMBERS_NOTES,
   ...FUNCTIONS_QUADRATIC_NOTES,
-  ...TRIG_NOTES,
+  ...EXP_LOG_NOTES,
   ...CONICS_NOTES,
-  ...STATISTICS_NOTES,
-  ...CALCULUS_NOTES,
 ];
 
-/** All 60 curated Thai A-Level Practice Questions (48 MCQ5 + 12 OMR Numeric Fill-In). */
+/** All 60 curated Grade 10 (ม.4) Practice Questions (48 MCQ5 + 12 Numeric Fill-In). */
 export const ALL_QUESTIONS: readonly Question[] = [
   ...SETS_QUESTIONS,
+  ...LOGIC_QUESTIONS,
+  ...REAL_NUMBERS_QUESTIONS,
   ...FUNCTIONS_QUADRATIC_QUESTIONS,
-  ...TRIG_QUESTIONS,
+  ...EXP_LOG_QUESTIONS,
   ...CONICS_QUESTIONS,
-  ...STATISTICS_QUESTIONS,
-  ...CALCULUS_QUESTIONS,
 ];
 
-/** Complete search corpus fed into M2's `searchCurriculum(query, SEARCH_CORPUS)`. */
+/** Complete ม.4 search corpus fed into `searchCurriculum(query, SEARCH_CORPUS)`. */
 export const SEARCH_CORPUS: SearchCorpus = {
   topics: [...TOPICS],
   notes: [...ALL_NOTES],

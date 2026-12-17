@@ -197,7 +197,7 @@ export function FlashcardDeckPage() {
         <p className="page-eyebrow">
           Active Recall Flashcards · {ALL_FLASHCARDS.length} การ์ดสูตรครบทั้ง 6 บท
         </p>
-        <h1 data-testid="page-heading">แฟลชการ์ดจำสูตรคณิตศาสตร์ A-Level</h1>
+        <h1 data-testid="page-heading">แฟลชการ์ดจำสูตรคณิตศาสตร์ ม.4</h1>
         <p className="page-lead">
           ฝึกจำสูตรและสมบัติสำคัญแบบ Active Recall โดยไม่ต้องพึ่งใบสูตรในห้องสอบ
           ประเมินความจำ 3 ระดับและทบทวนซ้ำเฉพาะการ์ดที่ยังลังเลได้ทันที

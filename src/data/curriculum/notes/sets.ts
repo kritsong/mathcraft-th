@@ -8,7 +8,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
     titleTh: 'สับเซต พาวเวอร์เซต และการดำเนินการของเซต',
     titleEn: 'Subsets, Power Sets & Set Operations',
     readTimeMin: 8,
-    examTrack: 'both',
+    examTrack: 'term1',
     examWeightBadgeTh: 'ออกสอบบ่อย 1 ข้อ/ปี (คณิต 1 & 2)',
     learningObjectivesTh: [
       'แยกแยะความหมายของสัญลักษณ์ $\\in$ (เป็นสมาชิก) และ $\\subset$ (เป็นสับเซต) ได้อย่างถูกต้องแม่นยำ',
@@ -136,7 +136,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
         id: 'sets-powerset-count',
         topicId: 'sets',
         subtopicId: 'sets-operations',
-        examTrack: 'both',
+        examTrack: 'term1',
         titleTh: 'จำนวนสมาชิกของพาวเวอร์เซตและสับเซตแท้',
         latex: 'n(P(A)) = 2^{n(A)},\\qquad \\text{จำนวนสับเซตแท้} = 2^{n(A)} - 1',
         variablesTh: [
@@ -151,7 +151,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
         id: 'sets-diff-identity',
         topicId: 'sets',
         subtopicId: 'sets-operations',
-        examTrack: 'both',
+        examTrack: 'term1',
         titleTh: 'เอกลักษณ์แปลงผลต่างของเซต',
         latex: 'A - B = A \\cap B\' = A - (A \\cap B)',
         variablesTh: [
@@ -177,7 +177,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
     titleTh: 'แผนภาพเวนน์ กฎเดอมอร์แกน และผลต่างสมมาตร',
     titleEn: 'Venn Diagrams, De Morgan Laws & Symmetric Difference',
     readTimeMin: 7,
-    examTrack: 'both',
+    examTrack: 'term1',
     examWeightBadgeTh: 'เครื่องมือหลักแก้นิพจน์เซตใน A-Level',
     learningObjectivesTh: [
       'อ่านและแรเงาบริเวณย่อยของแผนภาพเวนน์แบบ $2$ เซต ($4$ บริเวณ) และ $3$ เซต ($8$ บริเวณ) ได้อย่างแม่นยำ',
@@ -302,7 +302,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
         id: 'sets-demorgan',
         topicId: 'sets',
         subtopicId: 'sets-venn-demorgan',
-        examTrack: 'both',
+        examTrack: 'term1',
         titleTh: 'กฎเดอมอร์แกน (De Morgan\'s Laws)',
         latex: '(A \\cup B)\' = A\' \\cap B\',\\qquad (A \\cap B)\' = A\' \\cup B\'',
         variablesTh: [
@@ -328,7 +328,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
     titleTh: 'หลักการรวมเข้า-ตัดออก และโจทย์ปัญหาจำนวนสมาชิก',
     titleEn: 'Inclusion-Exclusion Principle & Cardinality Word Problems',
     readTimeMin: 9,
-    examTrack: 'both',
+    examTrack: 'term1',
     examWeightBadgeTh: 'แนวข้อสอบจริง TCAS68 ข้อ 29 (5 คะแนน)',
     learningObjectivesTh: [
       'ใช้สูตรจำนวนสมาชิกของ $2$ เซต และ $3$ เซต (Inclusion-Exclusion Principle) ได้อย่างถูกต้อง',

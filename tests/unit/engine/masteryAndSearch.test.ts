@@ -188,56 +188,56 @@ describe('masteryCalc (F06)', () => {
     const topics: Topic[] = [
       {
         id: 'sets',
-        strandId: 'number-algebra',
+        strandId: 'term-1',
         order: 1,
         titleTh: 'เซต',
         titleEn: 'Sets',
         gradeLevel: 'ม.4',
-        examTrack: 'both',
-        aLevelWeightText: '2 ข้อ',
-        aLevelAvgQuestions: 2,
+        examTrack: 'term1',
+        aLevelWeightText: 'บทที่ 1 เทอม 1',
+        aLevelAvgQuestions: 3,
         isHighRoi: true,
         descriptionTh: '',
         subtopicIds: ['sets-1'],
       },
       {
-        id: 'calculus',
-        strandId: 'calculus',
-        order: 6,
-        titleTh: 'แคลคูลัส',
-        titleEn: 'Calculus',
-        gradeLevel: 'ม.6',
-        examTrack: 'math1',
-        aLevelWeightText: '3 ข้อ',
+        id: 'exp-log',
+        strandId: 'term-2',
+        order: 5,
+        titleTh: 'ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม',
+        titleEn: 'Exponential & Logarithmic Functions',
+        gradeLevel: 'ม.4',
+        examTrack: 'term2',
+        aLevelWeightText: 'บทที่ 5 เทอม 2',
         aLevelAvgQuestions: 3,
         isHighRoi: false,
         descriptionTh: '',
-        subtopicIds: ['calc-1'],
+        subtopicIds: ['exp-1'],
       },
       {
-        id: 'statistics',
-        strandId: 'statistics-probability',
-        order: 5,
-        titleTh: 'สถิติ',
-        titleEn: 'Statistics',
-        gradeLevel: 'ม.6',
-        examTrack: 'both',
-        aLevelWeightText: '3 ข้อ',
+        id: 'logic',
+        strandId: 'term-1',
+        order: 2,
+        titleTh: 'ตรรกศาสตร์',
+        titleEn: 'Logic',
+        gradeLevel: 'ม.4',
+        examTrack: 'term1',
+        aLevelWeightText: 'บทที่ 2 เทอม 1',
         aLevelAvgQuestions: 3,
         isHighRoi: true,
         descriptionTh: '',
-        subtopicIds: ['stats-1'],
+        subtopicIds: ['logic-1'],
       },
       {
         id: 'conics',
-        strandId: 'geometry-measurement',
-        order: 4,
+        strandId: 'term-2',
+        order: 6,
         titleTh: 'ภาคตัดกรวย',
         titleEn: 'Conics',
         gradeLevel: 'ม.4',
-        examTrack: 'math1',
-        aLevelWeightText: '2 ข้อ',
-        aLevelAvgQuestions: 2,
+        examTrack: 'term2',
+        aLevelWeightText: 'บทที่ 6 เทอม 2',
+        aLevelAvgQuestions: 3,
         isHighRoi: false,
         descriptionTh: '',
         subtopicIds: ['conics-1'],
@@ -245,8 +245,8 @@ describe('masteryCalc (F06)', () => {
     ];
 
     const questions = [
-      ...['sets', 'calculus', 'statistics', 'conics'].flatMap((tid) =>
-        [1, 2, 3, 4].map((n) => makeQuestion(`q-${tid}-${n}`, tid as TopicId)),
+      ...(['sets', 'exp-log', 'logic', 'conics'] as const).flatMap((tid) =>
+        [1, 2, 3, 4].map((n) => makeQuestion(`q-${tid}-${n}`, tid)),
       ),
     ];
 
@@ -255,20 +255,20 @@ describe('masteryCalc (F06)', () => {
       'q-sets-1': makeAttempt('q-sets-1', 'correct', 'high'),
       'q-sets-2': makeAttempt('q-sets-2', 'correct', 'high'),
       'q-sets-3': makeAttempt('q-sets-3', 'correct', 'high'),
-      // calculus -> red (0%)
-      'q-calculus-1': makeAttempt('q-calculus-1', 'wrong', 'low'),
-      'q-calculus-2': makeAttempt('q-calculus-2', 'wrong', 'low'),
-      'q-calculus-3': makeAttempt('q-calculus-3', 'wrong', 'low'),
+      // exp-log -> red (0%)
+      'q-exp-log-1': makeAttempt('q-exp-log-1', 'wrong', 'low'),
+      'q-exp-log-2': makeAttempt('q-exp-log-2', 'wrong', 'low'),
+      'q-exp-log-3': makeAttempt('q-exp-log-3', 'wrong', 'low'),
       // conics -> amber (50%)
       'q-conics-1': makeAttempt('q-conics-1', 'correct'),
       'q-conics-2': makeAttempt('q-conics-2', 'correct'),
       'q-conics-3': makeAttempt('q-conics-3', 'wrong'),
       'q-conics-4': makeAttempt('q-conics-4', 'wrong'),
-      // statistics -> unrated (high ROI)
+      // logic -> unrated (high ROI)
     };
 
     const summaries = computeAllTopicsMastery(
-      ['sets', 'calculus', 'statistics', 'conics'],
+      ['sets', 'exp-log', 'logic', 'conics'],
       questions,
       attempts,
     );
@@ -278,11 +278,11 @@ describe('masteryCalc (F06)', () => {
     expect(readiness.readinessStatus).toBe('amber');
 
     const weak = getWeakTopicIds(summaries);
-    expect(weak).toEqual(['calculus', 'conics']);
+    expect(weak).toEqual(['exp-log', 'conics']);
 
     const recs = recommendHighRoiTopics(topics, summaries);
-    // Order: red (calculus) -> amber (conics) -> unrated high-ROI (statistics) -> green (sets)
-    expect(recs.map((r) => r.topicId)).toEqual(['calculus', 'conics', 'statistics', 'sets']);
+    // Order: red (exp-log) -> amber (conics) -> unrated high-ROI (logic) -> green (sets)
+    expect(recs.map((r) => r.topicId)).toEqual(['exp-log', 'conics', 'logic', 'sets']);
     expect(recs[0]!.actionKind).toBe('remediate');
     expect(recs[1]!.actionKind).toBe('strengthen');
     expect(recs[2]!.actionKind).toBe('start_high_roi');
@@ -296,52 +296,52 @@ describe('masteryCalc (F06)', () => {
 describe('searchEngine (F06)', () => {
   const sampleTopics: Topic[] = [
     {
-      id: 'calculus',
-      strandId: 'calculus',
-      order: 6,
-      titleTh: 'แคลคูลัสเบื้องต้น',
-      titleEn: 'Introductory Calculus',
-      gradeLevel: 'ม.6',
-      examTrack: 'math1',
-      aLevelWeightText: '2–3 ข้อ',
-      descriptionTh: 'ลิมิต ความต่อเนื่อง การประยุกต์อนุพันธ์ของฟังก์ชัน และปริพันธ์จำกัดเขต',
-      subtopicIds: ['derivatives-tangent'],
+      id: 'exp-log',
+      strandId: 'term-2',
+      order: 5,
+      titleTh: 'ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม',
+      titleEn: 'Exponential & Logarithmic Functions',
+      gradeLevel: 'ม.4',
+      examTrack: 'term2',
+      aLevelWeightText: 'บทที่ 5 เทอม 2',
+      descriptionTh: 'เลขยกกำลัง การประยุกต์ลอการิทึมของฟังก์ชัน และสมการเอกซ์โพเนนเชียล',
+      subtopicIds: ['log-properties-graphs'],
     },
     {
       id: 'functions-quadratic',
-      strandId: 'number-algebra',
-      order: 2,
-      titleTh: 'ความสัมพันธ์และฟังก์ชันกำลังสอง',
-      titleEn: 'Quadratic Functions & Horizontal Size',
+      strandId: 'term-2',
+      order: 4,
+      titleTh: 'ความสัมพันธ์และฟังก์ชัน',
+      titleEn: 'Quadratic Functions & Abstract Catalog',
       gradeLevel: 'ม.4',
-      examTrack: 'both',
-      aLevelWeightText: '2 ข้อ',
-      descriptionTh: 'พาราโบลา จุดยอด และ distance formula standard',
+      examTrack: 'term2',
+      aLevelWeightText: 'บทที่ 4 เทอม 2',
+      descriptionTh: 'พาราโบลา จุดยอด และ catalog outline abstract',
       subtopicIds: ['quadratic-vertex-form'],
     },
   ];
 
   const sampleNotes: SubtopicNote[] = [
     {
-      id: 'derivatives-tangent',
-      topicId: 'calculus',
-      order: 1,
-      titleTh: 'อนุพันธ์และความชันเส้นสัมผัส',
-      titleEn: 'Derivatives and Tangent Slope',
+      id: 'log-properties-graphs',
+      topicId: 'exp-log',
+      order: 2,
+      titleTh: 'ลอการิทึมและกราฟผกผัน',
+      titleEn: 'Logarithms and Inverse Graphs',
       readTimeMin: 8,
-      examTrack: 'math1',
-      learningObjectivesTh: ['เข้าใจการประยุกต์อนุพันธ์ของฟังก์ชัน'],
+      examTrack: 'term2',
+      learningObjectivesTh: ['เข้าใจการประยุกต์ลอการิทึมของฟังก์ชัน'],
       sections: [
         {
           id: 'sec-1',
-          headingTh: 'นิยามอนุพันธ์',
-          blocks: [{ type: 'paragraph', content: 'การหาอนุพันธ์ $f\'(x)$ และความชันเส้นสัมผัส' }],
+          headingTh: 'สมบัติลอการิทึม',
+          blocks: [{ type: 'paragraph', content: 'การหาค่า $\\log_a x$ และลอการิทึมธรรมชาติ ln' }],
         },
       ],
       workedExamples: [],
       conceptChecks: [],
       formulaCards: [],
-      keywords: ['อนุพันธ์', 'ความชัน'],
+      keywords: ['ลอการิทึม', 'อินเวอร์ส'],
     },
     {
       id: 'hyperbola-asymptote',
@@ -350,7 +350,7 @@ describe('searchEngine (F06)', () => {
       titleTh: 'ไฮเพอร์โบลาและเส้นกำกับ',
       titleEn: 'Hyperbola and Asymptotes',
       readTimeMin: 9,
-      examTrack: 'math1',
+      examTrack: 'term2',
       learningObjectivesTh: ['หาสมการเส้นกำกับของไฮเพอร์โบลาได้'],
       sections: [],
       workedExamples: [],
@@ -358,28 +358,28 @@ describe('searchEngine (F06)', () => {
       formulaCards: [],
     },
     {
-      id: 'normal-z-note',
-      topicId: 'statistics',
+      id: 'real-abs-note',
+      topicId: 'real-numbers',
       order: 3,
-      titleTh: 'ค่ามาตรฐานและการแจกแจงปกติมาตรฐาน',
-      titleEn: 'Standard Normal Z-Score',
+      titleTh: 'ค่าสัมบูรณ์และระยะห่างบนเส้นจำนวน',
+      titleEn: 'Absolute Value abs and Intervals',
       readTimeMin: 10,
-      examTrack: 'both',
-      learningObjectivesTh: ['คำนวณค่า z จากสูตร $z = (x - \\mu)/\\sigma$'],
+      examTrack: 'term1',
+      learningObjectivesTh: ['แก้อสมการค่าสัมบูรณ์ abs $|x - a| < r$'],
       sections: [],
       workedExamples: [],
       conceptChecks: [],
       formulaCards: [],
     },
     {
-      id: 'trapezoid-size-note',
+      id: 'catalog-outline-note',
       topicId: 'conics',
       order: 3,
-      titleTh: 'ระยะห่างมาตรฐานและรูปสี่เหลี่ยมคางหมู',
-      titleEn: 'Standard Distance and Trapezoid Horizontal Size',
+      titleTh: 'บทความทดสอบขอบเขตคำภาษาอังกฤษ',
+      titleEn: 'Catalog Dialogue Outline Abstract Setup',
       readTimeMin: 5,
-      examTrack: 'math1',
-      learningObjectivesTh: ['distance formula standard constant trapezoid horizontal size'],
+      examTrack: 'term2',
+      learningObjectivesTh: ['catalog dialogue outline abstract table'],
       sections: [],
       workedExamples: [],
       conceptChecks: [],
@@ -389,20 +389,20 @@ describe('searchEngine (F06)', () => {
 
   const sampleFormulas: FormulaCard[] = [
     {
-      id: 'f-tan-1',
-      topicId: 'trig',
-      subtopicId: 'unit-circle-trig',
-      titleTh: 'อัตราส่วนตรีโกณมิติ tan',
-      latex: '\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}',
-      variablesTh: ['ค่า tan ของมุม'],
+      id: 'f-log-1',
+      topicId: 'exp-log',
+      subtopicId: 'log-properties-graphs',
+      titleTh: 'สมบัติลอการิทึม log ฐาน a',
+      latex: '\\log_a(MN) = \\log_a M + \\log_a N',
+      variablesTh: ['ค่า log ฐาน $a > 0, a \\neq 1$'],
     },
     {
-      id: 'f-int-1',
-      topicId: 'calculus',
-      subtopicId: 'definite-integrals-area',
-      titleTh: 'ปริพันธ์จำกัดเขต',
-      latex: '\\int_a^b f(x)\\,dx = F(b) - F(a)',
-      variablesTh: ['ปฏิยานุพันธ์ F(x)'],
+      id: 'f-logic-1',
+      topicId: 'logic',
+      subtopicId: 'logic-equivalence-tautology',
+      titleTh: 'สัจนิรันดร์และสมมูลสำคัญ',
+      latex: 'p \\to q \\equiv \\sim p \\lor q',
+      variablesTh: ['ตรวจสอบสัจนิรันดร์และประพจน์สมมูล'],
     },
   ];
 
@@ -411,13 +411,13 @@ describe('searchEngine (F06)', () => {
       id: 'lab-sets',
       slug: 'sets',
       topicId: 'sets',
-      examTrack: 'both',
+      examTrack: 'term1',
       gradeLevel: 'ม.4',
       titleTh: 'แล็บแผนภาพเวนน์และเซต',
       titleEn: 'Venn Diagram & Set Operations Lab',
       shortDescriptionTh: 'สำรวจเซต 2 วงและ 3 วง พร้อมกฎเดอมอร์แกน',
       highlightsTh: ['ตรวจสอบ $n(A \\cup B)$'],
-      presets: [{ id: 'p1', labelTh: 'TCAS68 ข้อ 29' }],
+      presets: [{ id: 'p1', labelTh: 'โจทย์แผนภาพเวนน์ 3 เซต' }],
     },
   ];
 
@@ -443,16 +443,16 @@ describe('searchEngine (F06)', () => {
   });
 
   it('supports unspaced Thai substrings and bidirectional Thai/English/colloquial synonyms', () => {
-    // Colloquial 'ดิฟ' -> matches 'อนุพันธ์' note & calculus topic
-    const diffResults = searchCurriculum('ดิฟ', corpus);
-    expect(diffResults.some((r) => r.id === 'derivatives-tangent')).toBe(true);
+    // Colloquial 'ลอก' -> matches 'ลอการิทึม' note & exp-log topic
+    const logResults = searchCurriculum('ลอก', corpus);
+    expect(logResults.some((r) => r.id === 'log-properties-graphs')).toBe(true);
 
-    // Unspaced Thai substring 'อนุพันธ์' inside 'การประยุกต์อนุพันธ์ของฟังก์ชัน'
-    const unspaced = searchCurriculum('อนุพันธ์', corpus);
-    expect(unspaced.some((r) => r.id === 'derivatives-tangent')).toBe(true);
-    expect(unspaced.some((r) => r.id === 'calculus')).toBe(true);
-    // Exact title hit on 'derivatives-tangent' outranks body-only hit on 'calculus'
-    expect(unspaced[0]!.id).toBe('derivatives-tangent');
+    // Unspaced Thai substring 'ลอการิทึม' inside 'การประยุกต์ลอการิทึมของฟังก์ชัน'
+    const unspaced = searchCurriculum('ลอการิทึม', corpus);
+    expect(unspaced.some((r) => r.id === 'log-properties-graphs')).toBe(true);
+    expect(unspaced.some((r) => r.id === 'exp-log')).toBe(true);
+    // Exact title prefix hit on 'log-properties-graphs' outranks broader topic title
+    expect(unspaced[0]!.id).toBe('log-properties-graphs');
 
     // English 'asymptote' <-> Thai 'เส้นกำกับ'
     expect(searchCurriculum('asymptote', corpus).some((r) => r.id === 'hyperbola-asymptote')).toBe(true);
@@ -462,34 +462,40 @@ describe('searchEngine (F06)', () => {
     expect(searchCurriculum('venn', corpus).some((r) => r.id === 'lab-sets')).toBe(true);
     expect(searchCurriculum('เวนน์', corpus).some((r) => r.id === 'q-sets-venn-1')).toBe(true);
 
-    // 'อินทิเกรต' <-> 'ปริพันธ์'
-    expect(searchCurriculum('อินทิเกรต', corpus).some((r) => r.id === 'f-int-1')).toBe(true);
+    // 'tautology' <-> 'สัจนิรันดร์'
+    expect(searchCurriculum('tautology', corpus).some((r) => r.id === 'f-logic-1')).toBe(true);
 
-    // Unspaced Thai compound 'ดิฟพหุนาม' expands via embedded 'ดิฟ'
-    const expanded = expandSearchTerms('ดิฟพหุนาม');
-    expect(expanded.synonymTerms).toContain('อนุพันธ์');
-    expect(expanded.synonymTerms).toContain('derivative');
+    // Unspaced Thai compound 'สมการลอการิทึม' expands via embedded 'ลอการิทึม'
+    const expanded = expandSearchTerms('สมการลอการิทึม');
+    expect(expanded.synonymTerms).toContain('ลอการิทึม');
+    expect(expanded.synonymTerms).toContain('logarithm');
+    expect(expanded.synonymTerms).toContain('log');
   });
 
-  it('protects short ASCII tokens (z, tan) from false substring matches in unrelated English words', () => {
-    const zResults = searchCurriculum('z', corpus);
-    expect(zResults.some((r) => r.id === 'normal-z-note')).toBe(true);
-    // Must NOT match 'trapezoid', 'horizontal', 'size', or 'quadratic'
-    expect(zResults.some((r) => r.id === 'trapezoid-size-note')).toBe(false);
-    expect(zResults.some((r) => r.id === 'functions-quadratic')).toBe(false);
+  it('protects short ASCII tokens (ln, log, abs) from false substring matches in unrelated English words', () => {
+    const lnResults = searchCurriculum('ln', corpus);
+    expect(lnResults.some((r) => r.id === 'log-properties-graphs')).toBe(true);
+    // Must NOT match 'outline' or 'catalog'
+    expect(lnResults.some((r) => r.id === 'catalog-outline-note')).toBe(false);
+    expect(lnResults.some((r) => r.id === 'functions-quadratic')).toBe(false);
 
-    // Thai 'แทนเจนต์' expands to synonym 'tan' -> matches f-tan-1, NOT 'distance' or 'standard'
-    const tanResults = searchCurriculum('แทนเจนต์', corpus);
-    expect(tanResults.some((r) => r.id === 'f-tan-1')).toBe(true);
-    expect(tanResults.some((r) => r.id === 'trapezoid-size-note')).toBe(false);
-    expect(tanResults.some((r) => r.id === 'functions-quadratic')).toBe(false);
+    // Thai 'ลอก' expands to synonym 'log' -> matches f-log-1, NOT 'catalog' or 'dialogue'
+    const logResults = searchCurriculum('ลอก', corpus);
+    expect(logResults.some((r) => r.id === 'f-log-1')).toBe(true);
+    expect(logResults.some((r) => r.id === 'catalog-outline-note')).toBe(false);
+    expect(logResults.some((r) => r.id === 'functions-quadratic')).toBe(false);
+
+    // Thai 'ค่าสัมบูรณ์' expands to synonym 'abs' -> matches real-abs-note, NOT 'abstract'
+    const absResults = searchCurriculum('ค่าสัมบูรณ์', corpus);
+    expect(absResults.some((r) => r.id === 'real-abs-note')).toBe(true);
+    expect(absResults.some((r) => r.id === 'catalog-outline-note')).toBe(false);
   });
 
   it('emits HashRouter-relative routes starting with / (never #/) for every result kind', () => {
     const allResults = [
-      ...searchCurriculum('อนุพันธ์', corpus),
+      ...searchCurriculum('ลอการิทึม', corpus),
       ...searchCurriculum('venn', corpus),
-      ...searchCurriculum('อินทิเกรต', corpus),
+      ...searchCurriculum('tautology', corpus),
     ];
     expect(allResults.length).toBeGreaterThan(0);
 
@@ -503,67 +509,53 @@ describe('searchEngine (F06)', () => {
     expect(labHit?.route).toBe('/labs/lab-sets');
     const noteHit = searchCurriculum('เส้นกำกับ', corpus).find((r) => r.kind === 'note');
     expect(noteHit?.route).toBe('/notes/conics/hyperbola-asymptote');
-    const formulaHit = searchCurriculum('อินทิเกรต', corpus).find((r) => r.kind === 'formula');
-    expect(formulaHit?.route).toBe('/formulas?topic=calculus');
+    const formulaHit = searchCurriculum('tautology', corpus).find((r) => r.kind === 'formula');
+    expect(formulaHit?.route).toBe('/formulas?topic=logic');
     const questionHit = searchCurriculum('เดอมอร์แกน', corpus).find((r) => r.kind === 'question');
     expect(questionHit?.route).toBe('/practice?topic=sets&subtopic=sets-sub');
   });
 
-  it('enforces multi-word/hyphenated ASCII boundaries, inverse matrix synonym, Thai SARA AM, and spoiler-free snippets (C1-3)', () => {
+  it('enforces multi-word/hyphenated ASCII boundaries, truth-table/inverse synonyms, Thai SARA AM, and spoiler-free snippets (C1-3)', () => {
     const trapCorpus: SearchCorpus = {
       topics: [],
       notes: [
         {
-          id: 'trap-quiz-score',
-          topicId: 'statistics',
-          order: 1,
-          titleTh: 'ระบบติดตามคะแนนสอบย่อย',
-          titleEn: 'Classroom Quiz Score and Quiz-Score Tracker',
-          readTimeMin: 5,
-          examTrack: 'both',
-          learningObjectivesTh: ['Evaluate classroom quiz score averages'],
-          sections: [],
-          workedExamples: [],
-          conceptChecks: [],
-          formulaCards: [],
-        },
-        {
           id: 'trap-multiword-boundary',
           topicId: 'sets',
-          order: 2,
+          order: 1,
           titleTh: 'บทความทดสอบขอบเขตคำ',
-          titleEn: 'Inbox Plotter Code Morgan Superpower Setup',
+          titleEn: 'Code Morgan Superpower Setup Untruth Tablet',
           readTimeMin: 5,
-          examTrack: 'both',
-          learningObjectivesTh: ['inbox plotter and code morgan with superpower setup'],
+          examTrack: 'term1',
+          learningObjectivesTh: ['code morgan with superpower setup and untruth tablet'],
           sections: [],
           workedExamples: [],
           conceptChecks: [],
           formulaCards: [],
         },
         {
-          id: 'calc-sara-am',
-          topicId: 'calculus',
-          order: 3,
+          id: 'conics-sara-am',
+          topicId: 'conics',
+          order: 2,
           titleTh: 'คำนวณความชันและปริมาณน้ำ',
-          titleEn: 'Derivatives and Tangent Slope',
+          titleEn: 'Parabola Slope and Distance',
           readTimeMin: 6,
-          examTrack: 'math1',
-          learningObjectivesTh: ['คำนวณความชันเส้นสัมผัสและอัตราการเปลี่ยนแปลงของน้ำ'],
+          examTrack: 'term2',
+          learningObjectivesTh: ['คำนวณความชันเส้นตรงและระดับน้ำในถัง'],
           sections: [],
           workedExamples: [],
           conceptChecks: [],
           formulaCards: [],
         },
         {
-          id: 'matrix-inv-note',
-          topicId: 'functions-quadratic',
-          order: 4,
-          titleTh: 'เมทริกซ์ผกผันและการแก้ระบบสมการ',
-          titleEn: 'Inverse Matrix Formula',
+          id: 'logic-truth-table-note',
+          topicId: 'logic',
+          order: 3,
+          titleTh: 'ตารางค่าความจริงของตัวเชื่อมประพจน์',
+          titleEn: 'Truth Table Reference',
           readTimeMin: 7,
-          examTrack: 'math1',
-          learningObjectivesTh: ['หาเมทริกซ์ผกผันขนาด 2x2'],
+          examTrack: 'term1',
+          learningObjectivesTh: ['สร้างตารางค่าความจริง 2^n กรณี'],
           sections: [],
           workedExamples: [],
           conceptChecks: [],
@@ -574,46 +566,46 @@ describe('searchEngine (F06)', () => {
       labs: [],
       questions: [
         {
-          ...makeQuestion('q-spoiler-check', 'calculus', 'จงหาค่า $f\'(2)$ ของพหุนาม'),
-          workedSolutionSummaryTh: 'คำตอบลับพิเศษ secretmarker คือ 42',
+          ...makeQuestion('q-spoiler-check', 'real-numbers', 'จงแก้อสมการ $|x - 2| < 5$'),
+          workedSolutionSummaryTh: 'คำตอบลับพิเศษ secretmarker คือ (-3, 7)',
         },
       ],
     };
 
     // Multi-word/hyphenated ASCII synonym boundary protection
-    expect(searchCurriculum('z', trapCorpus)).toEqual([]);
-    expect(searchCurriculum('ค่ามาตรฐาน', trapCorpus)).toEqual([]);
-    expect(searchCurriculum('box plot', trapCorpus)).toEqual([]);
-    expect(searchCurriculum('แผนภาพกล่อง', trapCorpus)).toEqual([]);
     expect(searchCurriculum('de morgan', trapCorpus)).toEqual([]);
     expect(searchCurriculum('เดอมอร์แกน', trapCorpus)).toEqual([]);
     expect(searchCurriculum('power set', trapCorpus)).toEqual([]);
     expect(searchCurriculum('เพาเวอร์เซต', trapCorpus)).toEqual([]);
 
-    // Direct ASCII prefix matching STILL works ('deriv' -> 'Derivatives')
-    expect(searchCurriculum('deriv', trapCorpus).map((r) => r.id)).toContain('calc-sara-am');
+    // Direct ASCII prefix matching STILL works ('parab' -> 'Parabola')
+    expect(searchCurriculum('parab', trapCorpus).map((r) => r.id)).toContain('conics-sara-am');
 
-    // Survey 1 §7.2 inverse matrix synonym group
-    expect(expandSearchTerms('เมทริกซ์ผกผัน').synonymTerms).toContain('inverse matrix');
-    expect(expandSearchTerms('inverse matrix').synonymTerms).toContain('เมทริกซ์ผกผัน');
-    expect(searchCurriculum('เมทริกซ์ผกผัน', trapCorpus).map((r) => r.id)).toContain('matrix-inv-note');
-    expect(searchCurriculum('inverse matrix', trapCorpus).map((r) => r.id)).toContain('matrix-inv-note');
+    // Bilingual M.4 truth-table synonym group (and boundary check vs 'untruth tablet')
+    expect(expandSearchTerms('ตารางค่าความจริง').synonymTerms).toContain('truth table');
+    expect(expandSearchTerms('truth table').synonymTerms).toContain('ตารางค่าความจริง');
+    expect(searchCurriculum('ตารางค่าความจริง', trapCorpus).map((r) => r.id)).toEqual([
+      'logic-truth-table-note',
+    ]);
+    expect(searchCurriculum('truth table', trapCorpus).map((r) => r.id)).toEqual([
+      'logic-truth-table-note',
+    ]);
 
     // Thai SARA AM compatibility decomposition normalization (\u0E4D\u0E32 and tone-mark variants -> \u0E33)
     expect(searchCurriculum('ค\u0E4D\u0E32นวณความชัน', trapCorpus).map((r) => r.id)).toContain(
-      'calc-sara-am',
+      'conics-sara-am',
     );
     expect(searchCurriculum('น\u0E49\u0E4D\u0E32', trapCorpus).map((r) => r.id)).toContain(
-      'calc-sara-am',
+      'conics-sara-am',
     );
     expect(searchCurriculum('น\u0E4D\u0E49\u0E32', trapCorpus).map((r) => r.id)).toContain(
-      'calc-sara-am',
+      'conics-sara-am',
     );
 
     // Question snippet spoiler hygiene: matching workedSolutionSummaryTh displays stemTh, not solution
     const qHits = searchCurriculum('secretmarker', trapCorpus);
     expect(qHits).toHaveLength(1);
     expect(qHits[0]!.snippetTh).not.toContain('secretmarker');
-    expect(qHits[0]!.snippetTh).toContain('จงหาค่า');
+    expect(qHits[0]!.snippetTh).toContain('จงแก้อสมการ');
   });
 });

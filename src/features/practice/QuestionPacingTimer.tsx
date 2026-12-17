@@ -60,7 +60,7 @@ export function QuestionPacingTimer({
     <span
       className={`pacing-pill pacing-pill--${paceState}`}
       data-testid="practice-pacing-timer"
-      title="เกณฑ์เวลาสอบจริง A-Level คณิตศาสตร์ เฉลี่ยข้อละ 3 นาที (90 นาที / 30 ข้อ)"
+      title="เกณฑ์เวลาฝึกทำข้อสอบ ม.4 แนะนำเฉลี่ยข้อละ 3 นาที"
     >
       <Timer size={13} aria-hidden="true" />
       <span className="tabular-nums">

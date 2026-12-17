@@ -102,11 +102,11 @@ function generateReadinessPngDataUrl(data: ReadinessSnapshot): string | null {
   // Brand header
   ctx.fillStyle = '#FDE68A';
   ctx.font = `700 28px ${fontStack}`;
-  ctx.fillText('TCAS A-LEVEL READINESS CARD', 88, 152);
+  ctx.fillText('M.4 MATH READINESS CARD', 88, 152);
 
   ctx.fillStyle = '#FAF8F4';
   ctx.font = `700 54px ${fontStack}`;
-  ctx.fillText('MathCraft TH', 88, 224);
+  ctx.fillText('MathCraft ม.4', 88, 224);
 
   ctx.fillStyle = '#CBD5E1';
   ctx.font = `500 30px ${fontStack}`;
@@ -122,7 +122,7 @@ function generateReadinessPngDataUrl(data: ReadinessSnapshot): string | null {
 
   ctx.fillStyle = '#CBD5E1';
   ctx.font = `600 30px ${fontStack}`;
-  ctx.fillText('คะแนนคาดการณ์ A-Level คณิตศาสตร์', 136, 404);
+  ctx.fillText('คะแนนประเมินพื้นฐานคณิต ม.4', 136, 404);
 
   ctx.fillStyle = '#FAF8F4';
   ctx.font = `700 132px ${fontStack}`;
@@ -138,8 +138,8 @@ function generateReadinessPngDataUrl(data: ReadinessSnapshot): string | null {
   ctx.font = `700 30px ${fontStack}`;
   ctx.fillText(
     gap === 0
-      ? `ถึงเป้าคณะ ${data.targetScore}+ แล้ว!`
-      : `อีก ${gap} คะแนน ถึงเกณฑ์เป้าคณะ ${data.targetScore}+`,
+      ? `ถึงเป้าหมาย ${data.targetScore}%+ แล้ว!`
+      : `อีก ${gap} คะแนน ถึงเป้าหมาย ${data.targetScore}%+`,
     136,
     610,
   );
@@ -327,16 +327,16 @@ export function ShareReadinessCard({
   const shareText = useMemo(() => {
     const gapLine =
       gapToTarget === 0
-        ? `ถึงเป้า ${snapshot.targetScore}+ แล้ว!`
-        : `อีก ${gapToTarget} คะแนนถึงเป้า ${snapshot.targetScore}+`;
+        ? `ถึงเป้า ${snapshot.targetScore}%+ แล้ว!`
+        : `อีก ${gapToTarget} คะแนนถึงเป้า ${snapshot.targetScore}%+`;
     return [
-      '📊 อัปเดตความพร้อม A-Level คณิตศาสตร์ (MathCraft TH)',
+      '📊 อัปเดตความพร้อมคณิตศาสตร์ ม.4 (MathCraft ม.4)',
       `🎯 เป้าหมาย: ${snapshot.facultyLabelTh} (${gapLine})`,
-      `📈 คะแนนคาดการณ์: ${snapshot.predictedScore}/100 คะแนน`,
+      `📈 คะแนนประเมินพื้นฐาน ม.4: ${snapshot.predictedScore}/100 คะแนน`,
       `🔥 สตรีค: ${snapshot.streakDays} วันติด | ⚡ ${snapshot.xpTotal} XP (เลเวล ${snapshot.level})`,
       `✅ บทที่แกร่งที่สุด: ${snapshot.strongestChapterTh}`,
-      `🚀 บทโฟกัสถัดไป: ${snapshot.nextFocusChapterTh}`,
-      `ฝึกคณิต A-Level ฟรี + วัดระดับ 3 นาทีได้ที่ ${SHARE_SITE_URL}`,
+      `🚀 บทที่ควรทบทวนต่อ: ${snapshot.nextFocusChapterTh}`,
+      `เรียนคณิต ม.4 แบบเห็นภาพครบ 6 บทได้ที่ ${SHARE_SITE_URL}`,
     ].join('\n');
   }, [gapToTarget, snapshot]);
 
@@ -378,7 +378,7 @@ export function ShareReadinessCard({
       try {
         const link = document.createElement('a');
         link.href = dataUrl;
-        link.download = 'mathcraft-tcas-readiness.png';
+        link.download = 'mathcraft-m4-readiness.png';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -404,20 +404,20 @@ export function ShareReadinessCard({
         <div>
           <p className="share-readiness-section__eyebrow">
             <Share2 size={14} aria-hidden="true" />
-            <span>แชร์การ์ดความพร้อม TCAS · ส่งอวดเพื่อน Studygram / LINE หรือส่งให้ผู้ปกครอง</span>
+            <span>แชร์การ์ดสรุปความพร้อม ม.4 · บันทึกไว้ดูพัฒนาการหรือส่งให้ผู้ปกครอง</span>
           </p>
           <HeadingTag id={headingId} className="share-readiness-section__title">
-            การ์ดสรุปความพร้อม A-Level ของคุณ
+            การ์ดสรุปความพร้อมคณิตศาสตร์ ม.4 ของคุณ
           </HeadingTag>
         </div>
       </div>
 
       <div className="share-readiness-layout">
         {/* Live Oxford Navy Editorial Preview Card */}
-        <div className="share-readiness-preview" aria-label="ตัวอย่างการ์ดความพร้อม TCAS">
+        <div className="share-readiness-preview" aria-label="ตัวอย่างการ์ดความพร้อม ม.4">
           <div className="share-readiness-preview__top-bar" aria-hidden="true" />
           <div className="share-readiness-preview__header">
-            <span className="share-readiness-preview__brand">MathCraft TH · mathcraft-th</span>
+            <span className="share-readiness-preview__brand">MathCraft ม.4 · mathcraft-th</span>
             <span className="share-readiness-preview__faculty">
               <Target size={13} aria-hidden="true" />
               <span>{snapshot.facultyLabelTh}</span>
@@ -426,7 +426,7 @@ export function ShareReadinessCard({
 
           <div className="share-readiness-preview__score-row">
             <div>
-              <span className="share-readiness-preview__score-label">คะแนนคาดการณ์ A-Level</span>
+              <span className="share-readiness-preview__score-label">คะแนนประเมินพื้นฐาน ม.4</span>
               <div className="share-readiness-preview__score-val tabular-nums">
                 {snapshot.predictedScore}
                 <span> / 100</span>

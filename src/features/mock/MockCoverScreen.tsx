@@ -16,12 +16,11 @@ export interface MockCoverScreenProps {
 }
 
 /**
- * Authentic TCAS A-Level Mock Exam Cover Screen with 4 blueprint presets,
- * Question 0 exam-set selector (`ชุดที่ 1` / `ชุดที่ 2`), and no-calculator/no-formula rules.
+ * Grade 10 (ม.4) Timed Mock Exam Cover Screen with Full Year / Term 1 / Term 2 / Mini / Custom presets.
  */
 export function MockCoverScreen({ onStart }: MockCoverScreenProps) {
   const [selectedPresetId, setSelectedPresetId] =
-    useState<MockPresetDefinition['id']>('math1-full');
+    useState<MockPresetDefinition['id']>('m4-full');
   const [examSetChoice, setExamSetChoice] = useState<'1' | '2'>('1');
   const [customCount, setCustomCount] = useState<number>(10);
   const [customMinutes, setCustomMinutes] = useState<number>(25);
@@ -32,17 +31,17 @@ export function MockCoverScreen({ onStart }: MockCoverScreenProps) {
   return (
     <div data-testid="mock-cover-screen">
       <header className="page-header">
-        <p className="page-eyebrow">Timed Mock Exam Simulator · เสมือนห้องสอบจริง TCAS A-Level</p>
-        <h1 data-testid="page-heading">โหมดจำลองสอบเสมือนจริง A-Level</h1>
+        <p className="page-eyebrow">จำลองสอบจับเวลา · คณิตศาสตร์ ม.4 สสวท. 2560</p>
+        <h1 data-testid="page-heading">โหมดจำลองสอบ ม.4</h1>
         <p className="page-lead">
-          ฝึกบริหารเวลาทำข้อสอบจริงโดยไม่แสดงคำใบ้หรือเฉลยระหว่างสอบ พร้อมระบบจับเวลาแบบอ้างอิงนาฬิกาจริง
-          บันทึกคำตอบอัตโนมัติ และรายงานวิเคราะห์คะแนนเทียบค่าเฉลี่ยประเทศ
+          ฝึกบริหารเวลาทำข้อสอบกลางภาค ปลายภาค หรือรวมทั้งปี ม.4 โดยไม่แสดงคำใบ้ระหว่างสอบ
+          พร้อมบันทึกคำตอบอัตโนมัติและวิเคราะห์จุดที่ควรทบทวนทันทีหลังส่งข้อสอบ
         </p>
       </header>
 
       <section aria-labelledby="mock-preset-heading">
         <h2 id="mock-preset-heading" className="editorial-section__title" style={{ marginBottom: 'var(--space-3)' }}>
-          1. เลือกชุดจำลองสอบ
+          1. เลือกชุดจำลองสอบ ม.4
         </h2>
 
         <div className="mock-presets-grid" role="group" aria-label="ตัวเลือกชุดจำลองสอบ">
@@ -103,15 +102,14 @@ export function MockCoverScreen({ onStart }: MockCoverScreenProps) {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-2)' }}>
           <ShieldAlert size={18} aria-hidden="true" />
           <h2 id="mock-q0-heading" style={{ margin: 0, fontSize: 'var(--text-base)' }}>
-            2. คำชี้แจงข้อ 0: เลือกระบายชุดข้อสอบ (เสมือนกระดาษคำตอบ TCAS จริง)
+            2. เลือกชุดข้อสอบ (ชุดที่ 1 หรือ ชุดที่ 2)
           </h2>
           <Badge variant="amber" size="sm">
-            สำคัญมากในห้องสอบจริง
+            ฝึกความรอบคอบก่อนเริ่มสอบ
           </Badge>
         </div>
         <p className="note-prose-p" style={{ fontSize: 'var(--text-sm)' }}>
-          ในข้อสอบ TCAS A-Level จริง ผู้เข้าสอบต้องตรวจสอบและระบายรหัสชุดข้อสอบใน <strong>ข้อ 0</strong>{' '}
-          ให้ตรงกับหน้าปกข้อสอบ มิฉะนั้นเครื่องตรวจกระดาษคำตอบจะไม่สามารถตรวจคะแนนได้
+          ก่อนลงมือทำข้อสอบจริง ให้ตรวจสอบและเลือกชุดข้อสอบใน <strong>ข้อ 0</strong> ให้ตรงกับหน้าปกทุกครั้ง
         </p>
 
         <div className="mock-q0-choices" role="group" aria-label="เลือกชุดข้อสอบข้อ 0">
